@@ -1,0 +1,273 @@
+# Build guide
+
+## 0. Safety
+
+This amplifier contains up to **380 V DC** and mains voltage. The filter capacitors stay charged after the plug is pulled.
+
+- Unplug, wait five minutes, then measure B+0 (C12 positive) to chassis before touching anything. It must read under 10 V.
+  R33/R34 bleed the supply, but never rely on a bleeder you have not measured.
+- Work with one hand when the amp is live. Clip the meter's black lead to the chassis first.
+- Never run the amp without a speaker (or an 8 Ω 10 W dummy load) connected.
+- The tubes are exposed and run hot enough to burn (the 6V6 and 5Y3 exceed 150 °C). Keep the head where children, pets and
+  curtains cannot reach it.
+- If you have not built a mains-powered project before, have someone who has check the mains and earth wiring before first
+  power-up.
+
+## 1. Drawings
+
+Everything is in `drawings/` as SVG (source), PDF (true size on one large page) and, for templates,
+`*_letter_tiles.pdf` (US Letter pages with 10 mm overlap). Print at 100 % and check the 100 mm scale bar on every sheet.
+
+| File | What it is |
+|---|---|
+| `schematic.pdf` | Schematic (KiCad source in `kicad/`) |
+| `wiring_layout.pdf` | Underside wiring view: boards, sockets, pots, jacks, every wire |
+| `board_main_layout.pdf`, `board_power_layout.pdf` | Board component placement, 1:1 |
+| `board_main_drill.pdf`, `board_power_drill.pdf` | Board drilling templates, 1:1 |
+| `chassis_top_template.pdf` | Top plate holes, seen from above, with coordinate table |
+| `chassis_front_template.pdf`, `chassis_rear_template.pdf`, `chassis_end_template.pdf` | Panel holes, seen from outside |
+| `wood_parts.pdf` | Fascia, deck and cheek patterns |
+| `view_top.pdf`, `view_front.pdf` | Finished appearance, 1:1 |
+
+![wiring](img/wiring_layout.png)
+
+Orientation: the wiring view shows the chassis upside-down with the front panel towards you, so it is the mirror image of the
+finished amp seen from the front. V1 and the INPUT jack are on the left of the wiring view and on the **right** of the finished amp.
+The chassis templates are drawn from the outside, so they are already the right way round for marking out.
+
+## 2. Check these against the real parts before cutting
+
+These dimensions could not be confirmed from manufacturer drawings:
+
+| Item | Template assumes | Check |
+|---|---|---|
+| 9-pin socket screw spacing | 28 mm | Belton lists 28 mm and 1-1/8 in in different places. Mark the two screw holes through the socket. |
+| Octal socket hole | 30.2 mm (1-3/16 in) | Listing says 1-3/16 to 1-1/4 in. Test in scrap or open the hole gradually. |
+| Can capacitor hole and clamp screws | 41.3 mm hole, 50.8 mm screw spacing | Measure the JJ can (nominal 40 mm) and mark the clamp holes from the clamp. |
+| Toroid centre bolt | 6.5 mm hole | Antek supplies the bolt, dish washer and two rubber pads; drill to suit the bolt. |
+| Hammond 125DSE core width | 68.8 mm | The drawing repeats the smaller 125CSE's figure. Only the 90.4 mm bolt spacing matters for drilling. |
+| Chassis bottom flange | about 10 mm lip all round | Affects only how you get the boards in; they go in at an angle. |
+| Turret drill size | 2.6 mm for S-HTUR-SG-3S | Drill one hole in an offcut and stake a turret before drilling the boards. |
+| SW2 terminal numbering | Carling 2M1-DP6: 1-2-3 one pole, 4-5-6 the other, 2 and 5 common | Confirm with a meter which outer terminal connects in which lever position. |
+
+## 3. Tools
+
+Step drill (to 32 mm) or chassis punches (3/4 in, 1-3/16 in), drill bits 2.6 / 3 / 3.2 / 3.5 / 3.7 / 4.4 / 4.8 / 6.4 / 9.5 / 11.2 / 12 / 12.7 / 17.5 mm,
+41 mm hole saw, nibbler or jigsaw and file for the IEC cut-out, centre punch, deburring tool, turret staking tool,
+40–60 W temperature-controlled iron, multimeter rated for 600 V DC, a "dim bulb" tester (60 W incandescent lamp in series with the mains)
+or a variac, and an 8 Ω 10 W resistor as a dummy load.
+
+## 4. Metalwork
+
+1. Tape the top template to the chassis, front edge to front edge. Centre-punch every crosshair. Do the same for the front, rear and
+   both end panels.
+2. Drill 3 mm pilots everywhere, then open each hole to size (sizes are on the templates and in their tables). Large holes: tube
+   sockets 19 mm and 30.2 mm, can 41.3 mm, grommets 12.7 mm.
+3. Cut the IEC opening (27.5 × 31.5 mm) and drill its two M3 holes 36 mm apart.
+4. F2's holder wants a 12.7 mm hole with a flat (12.0 mm across). Drill 12 mm and file to fit so it cannot rotate.
+5. Deburr both sides. Scrape or sand the inside surface bare around the input jack hole and the earth bolt hole so they make
+   metal-to-metal contact.
+6. Fit grommets in G1–G3.
+
+## 5. Woodwork
+
+Patterns are on `wood_parts.pdf`.
+
+- **Fascia** (3.2 mm): drill using the front panel pattern; holes are 0.3–0.5 mm oversize. Finish it, then bond it to the chassis
+  front with contact adhesive or high-bond tape. The pot, jack, lamp and switch nuts clamp it as well. Dry-transfer or engraved
+  legends go on before the final clear coat.
+- **Deck** (6.4 mm): drill the ten 9 mm × 3 mm relief pockets in its underside for the stand-off screw heads. Chamfer or round the
+  rear edge (the one facing the tubes). Bond it after the boards are in and tested, so the screws stay accessible until then.
+- **Cheeks** (19 mm): fit three #8-32 brass inserts in each, pull them up with #8-32 × 1 in screws from inside the chassis ends.
+  Fit the right-hand cheek (wiring view) before the toroid goes in, or use a stubby screwdriver.
+- Snap off the pots' anti-rotation tabs; the nut and a star washer hold them.
+
+## 6. Turret boards
+
+1. Cut two boards from 3 mm G-10: main 281.0 × 76.2 mm, power 119.0 × 76.2 mm.
+2. Tape on the drilling templates, centre-punch, drill turret holes 2.6 mm and stand-off holes 3.7 mm. Main board: 61 turrets,
+   6 stand-offs. Power board: 19 turrets, 4 stand-offs.
+3. Stake the turrets from the component side.
+4. Run the ground bus (bare 20 AWG, doubled, or 18 AWG) along the lower row of bus turrets on each board.
+5. Fit the bare links between adjacent turrets that share a net (shown as copper-coloured links on the layout), and the ground
+   drops from each grounded bottom-row turret to the bus.
+6. Fit the under-board wires **before** mounting the boards, leaving 150 mm tails where they leave the board: the B+3 link between
+   R18 and R22, the N25 link from C10's lower turret to R25's upper turret, and every dashed wire in the wiring view.
+7. Load the components as drawn. Electrolytic polarity: positive (the grooved end, marked +) to the **upper** row on every board
+   capacitor (C1, C3, C6, C11, C12, C13, C18).
+
+![main board](img/board_main_layout.png)
+
+![power board](img/board_power_layout.png)
+
+Parts that are **not** on the boards:
+
+| Part | Where |
+|---|---|
+| R1 1 M | across J1 tip and sleeve lugs |
+| R2 33 k, R5 100 k | on V1 pins 2 and 7 (the other end is the free joint to the shielded cable) |
+| R10 47 k | on V2 pin 2 |
+| D1 1N4007 | V2 pin 7 (plain end) to pin 8 (banded end) |
+| R16 1 M | across J3 tip and sleeve |
+| R17 10 k, R21 10 k | on V3 pins 2 and 7 |
+| R26 5.6 k | V4 pin 1 (used as a tie point) to pin 5 |
+| R28 470 Ω 2 W | on V4 pin 4; its free end is the B+2 joint |
+| R30, R31, R32 | across the can capacitor lugs |
+| R35, R36 10 M | on SW2, each from an outer terminal to its common |
+| R37, R38 100 Ω | pilot lamp lugs to the HEL wire |
+| C19 47 pF | P1 lug 3 to lug 2 |
+
+## 7. Assembly order
+
+1. Sockets (orientation below), can clamp and can, grommets, output transformer and choke (leads through the grommets), earth bolt.
+2. Rear panel: jacks J2–J6 in their insulating shoulder washers (check with a meter that each sleeve is isolated from the chassis),
+   fuse holder, IEC inlet.
+3. Heater wiring first: a tightly twisted pair from socket to socket, pressed into the corner behind the sockets.
+4. Toroid on its rubber pads with the dish washer and bolt. **The bolt must touch the chassis at one end only** (top plate). A metal
+   path from the bottom of the bolt back to the chassis forms a shorted turn and will burn out the transformer.
+5. Boards on 1/2 in stand-offs.
+6. Front panel parts, then the wiring in the order of the list in §9.
+
+### Socket orientation (seen from below, as in the wiring view)
+
+| Socket | Orientation | Pins towards the board |
+|---|---|---|
+| V1, V2, V3 (9-pin) | gap between pins 1 and 9 towards the front panel | 1 and 9 at the front, 4 and 5 at the rear |
+| V4 (octal) | key towards the left (towards V3) | 5 and 8 towards the front, 3 and 4 towards the rear |
+| V5 (octal) | key towards the front-right; pins 2 and 8 towards the front | 4 and 6 towards the rear |
+
+Pin use: 12AX7: 1/2/3 = plate/grid/cathode of the first triode, 6/7/8 of the second, heater 4+5 (joined) and 9.
+6V6GT: 2 and 7 heater, 3 plate, 4 screen, 5 grid, 8 cathode. 5Y3GT: 2 and 8 filament (8 is also the B+ output), 4 and 6 plates.
+
+## 8. Power transformer leads
+
+| Lead | Goes to |
+|---|---|
+| BLACK + BLACK | power switch SW1 (switched live) |
+| RED + RED | IEC neutral tab |
+| PURPLE | safety-earth bolt |
+| YELLOW (winding 1) | V5 pin 4 |
+| WHITE (winding 2) | V5 pin 6 |
+| WHITE (winding 1) + YELLOW (winding 2), joined | fuse F2, then to the ground bus at C12 |
+| BROWN + BROWN | heater pair (V4 pins 2 and 7, then on to V3, V2, V1, and to the pilot lamp) |
+| BLUE | V5 pin 2 |
+| ORANGE | V5 pin 8 |
+| GREEN | not used: cut short, insulate with heat-shrink |
+
+Identify the two high-voltage windings with an ohmmeter first (each yellow/white pair reads about 136 Ω; there is no continuity
+between pairs). The series connection must be yellow-to-white. Test it in §10 step 2 before the rectifier goes in.
+
+## 9. Wire list
+
+Colours are those used in the wiring view. "Shielded" = single-conductor shielded cable, shield connected at the first-named end only
+and insulated at the other.
+
+| # | From | To | Wire |
+|---|---|---|---|
+| 1 | IEC L | SW1 | black 18–20 AWG, twisted with #3 |
+| 2 | SW1 | T1 black + black | – |
+| 3 | IEC N | T1 red + red | white |
+| 4 | IEC E | earth bolt (ring lug, star washer, own nut) | green, 18 AWG |
+| 5 | T1 purple | earth bolt | – |
+| 6 | T1 HV, 5 V, heater leads | as in §8 | transformer leads |
+| 7 | F2 | ground bus, power-board end | black |
+| 8 | V5 pin 8 | C12 + (B+0) | red |
+| 9 | L1 lead 1 | C12 + (B+0) | choke lead |
+| 10 | L1 lead 2 | C13 + (B+1) | choke lead |
+| 11 | T2 brown | B+1 turret (R29 top) | OT lead |
+| 12 | T2 blue | V4 pin 3 | OT lead |
+| 13 | B+2 turret (R29 bottom, under board) | free end of R28 at V4 | red |
+| 14 | free end of R28 | can 40 µF lug | red |
+| 15 | can 20 µF lug "B+3" | R18 lower turret (under board) | red |
+| 16 | can 20 µF lug "B+4" | V2 pin 6, and on to R11 lower turret (under board) | red |
+| 17 | can 20 µF lug "B+5" | R3 lower turret (under board) | red |
+| 18 | can ground lug | ground bus, input end | black |
+| 19 | J2 sleeve, J3 sleeve | can ground lug | black |
+| 20 | main-board bus | power-board bus | bare / black, short |
+| 21 | HEL turret (R33/R34/C18, under board) | junction of R37 + R38 at the pilot lamp | orange |
+| 22 | heater pair | V4 2/7, V3, V2, V1 (4+5 and 9), pilot lamp lugs | green twisted pair |
+| 23 | J1 tip | R2 at V1 pin 2 | shielded; shield to J1 sleeve |
+| 24 | J1 sleeve + switch lug | ground bus, input end | black |
+| 25 | V1 pin 1 / 3 / 6 / 8 | A1A / K1A / A1B / K1B turrets | blue / yellow / blue / yellow |
+| 26 | P1T turret (C2 lower) | P1 lug 3 | violet |
+| 27 | P1 lug 2 | R5 at V1 pin 7 | shielded; shield to P1 lug 1 |
+| 28 | P1 lug 1 | ground bus | black |
+| 29 | N9 turret | R10 at V2 pin 2 | violet |
+| 30 | V2 pin 1 / 3 / 8 | A2A / K2A / K2B turrets | blue / yellow / yellow |
+| 31 | V2 pin 1 | V2 pin 7 | short bare or blue link |
+| 32 | SEND turret | J3 switch lug, and on to J2 tip | violet |
+| 33 | J3 tip | R17 at V3 pin 2 | shielded; shield to J3 sleeve |
+| 34 | V3 pin 1 / 3 / 6 / 8 | A3A / K3A / A3B / K3B turrets | blue / yellow / blue / yellow |
+| 35 | TST turret (C7 lower) | P2 lug 3 | violet |
+| 36 | TSB turret (C8 upper, under board) | P2 lug 1 and P3 lug 1 | blue |
+| 37 | TSM turret (C9 upper, under board) | P3 lug 3 (linked to lug 2), on to P4 lug 3 (linked to lug 2), on to SW2 terminals 2 and 5 | green |
+| 38 | SW2A turret (C20 upper, under board) | SW2 terminal 4 | orange |
+| 39 | SW2B turret (C21 upper, under board) | SW2 terminal 1 | pink |
+| 40 | P4 lug 1 | ground bus | black |
+| 41 | P2 lug 2 | P5 lug 3 | violet |
+| 42 | P5 lug 2 | R21 at V3 pin 7 | shielded; shield to P5 lug 1 |
+| 43 | P5 lug 1 | ground bus (power board) | black |
+| 44 | N25 turret (R25 upper) | V4 pin 1 (R26 to pin 5) | violet |
+| 45 | V4 pin 8 | K6 turret (R27 / C11 upper) | yellow |
+| 46 | T2 green / yellow / white | J4 / J5 / J6 tips | OT leads |
+| 47 | T2 black | J4 + J5 + J6 sleeves (linked) | OT lead |
+| 48 | J4–J6 sleeve link | ground bus near R23 (under board) | black |
+| 49 | J5 tip | NFB turret (R24 lower, under board) | white |
+| 50 | T2 orange | not used: insulate | – |
+
+Lead dress: keep the blue T2 plate lead and the speaker leads away from V1 and the input cable; cross signal wires over the heater
+pair at right angles; keep grid wires short and close to the chassis.
+
+## 10. First power-up
+
+Use the dim-bulb tester (or a variac) for steps 2–5. Meter black lead on the chassis.
+
+1. **No tubes, not plugged in.** Earth pin of the mains plug to chassis: under 0.5 Ω. Each mains pin to chassis: open circuit.
+   B+0 to chassis: rises towards about 270 kΩ as the meter charges the capacitors (not a short). Speaker jack sleeves to chassis:
+   a few ohms (via the bus and input jack), and open if you lift the bus wire from J1 (one bond only).
+2. **No tubes, power on.** Lamp lights. AC between V5 pins 4 and 6: about 520 V; each to chassis: about 260 V. If you read near zero
+   between pins 4 and 6, the two HV windings are in opposition: swap the yellow and white of one winding at the centre-tap joint.
+   AC between V5 pins 2 and 8: 5.2–5.6 V unloaded. Heaters: 6.6–7.2 V unloaded at any socket (pins 4/5 to 9), pilot lamp lit.
+3. **5Y3 only.** B+0 rises to about 360–380 V DC (no load). All B+ nodes follow. HEL about 60 V. Switch off and watch the bleeder
+   bring B+0 down; under 10 V within a few minutes.
+4. **All tubes, speaker or dummy load connected, MASTER and GAIN at 0.** The lamp glows dimly then fades. No hum bar, no smoke.
+5. Remove the dim bulb. Measure:
+
+| Point | Expected (120 V mains) | Acceptable |
+|---|---|---|
+| B+0 (C12 +) | 263 V | 240–290 V |
+| B+1 (C13 +) | 254 V | 230–280 V |
+| B+2 (can 40 µF) | 246 V | 225–270 V |
+| B+3 / B+4 / B+5 | 237 / 230 / 224 V | ±10 % |
+| V4 pin 3 (plate) | 249 V | 225–275 V |
+| V4 pin 4 (screen) | 245 V | 225–270 V |
+| V4 pin 8 (cathode) | 11.7 V | 10.5–13.5 V |
+| V1 pin 1 / pin 3 | 153 V / 1.07 V | ±15 % |
+| V1 pin 6 / pin 8 | 159 V / 1.17 V | ±15 % |
+| V2 pin 1 / pin 3 | 136 V / 0.77 V | ±15 % |
+| V2 pin 8 (follower cathode) | 137 V | ±15 % |
+| V3 pin 1 / pin 3 | 161 V / 1.13 V | ±15 % |
+| V3 pin 6 / pin 8 | 159 V / 1.18 V | ±15 % |
+| HEL | 43 V | 38–50 V |
+| Heaters (AC, pin to pin) | 6.3 V | 5.9–6.9 V |
+| 5Y3 filament (AC, pin 2 to 8; both pins are at B+!) | 5.0 V | 4.7–5.4 V |
+
+6. **6V6 dissipation check.** Cathode current = V(pin 8) / 270 Ω. Plate dissipation ≈ (V pin 3 − V pin 8) × (cathode current − 2 mA).
+   Expected 9.75 W. If it exceeds 12 W (high mains, or a low-drop rectifier such as the Sovtek 5Y3GT), change R27 to 330 Ω.
+7. **Heater voltage.** The 6.3 V winding is loaded to 75 % and US mains is usually above the 115 V the primary is wound for, so the
+   heaters may read high. If they exceed 6.9 V with all tubes in, add a 0.22–0.47 Ω 2 W resistor in series with each brown lead.
+8. Plug in a guitar. If the amp howls or motorboats as MASTER is raised, the feedback is positive: swap T2's blue and brown leads.
+
+## 11. If something is wrong
+
+| Symptom | Likely cause |
+|---|---|
+| F1 blows at switch-on | mains wiring error, toroid bolt forming a shorted turn, or a fast-blow fuse fitted by mistake |
+| F2 blows | reversed electrolytic, shorted rectifier, or a B+ wire touching the chassis |
+| No B+, heaters fine | HV windings in opposition (see §10 step 2), F2 open, 5Y3 filament not lit |
+| B+ about 30 V high, 6V6 cathode at 0 V | 6V6 not conducting: no screen voltage (R28) or open cathode resistor |
+| Loud hum that does not change with MASTER | power-supply ground order, reversed C13, or OT too close to the heater leads |
+| Hum that follows MASTER | heater pair not twisted, HEL not connected, a jack sleeve touching the chassis (second ground bond) |
+| Squeal with GAIN up | shield missing on a grid run, grid wire near the blue OT lead, or R5/R10 not at the socket |
+| Pop when SHIFT is switched | R35/R36 missing |
+| Loop silent with nothing plugged in | J3 is not the switched type, or the send wire is on the wrong J3 lug |

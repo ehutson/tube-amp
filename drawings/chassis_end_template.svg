@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="314.000mm" height="162.200mm" viewBox="0.000 0.000 314.000 162.200" font-family="Helvetica, Arial, sans-serif">
+<title>End wall template</title>
+<defs></defs>
+<rect x="0" y="0" width="314.0" height="162.2" fill="#fff"/>
+<text x="20.000" y="9.000" font-size="4.6" fill="#111" text-anchor="start" font-weight="bold" >END WALLS (both) - CHEEK SCREW HOLES  1:1</text>
+<text x="20.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >254.0 x 76.2 mm, seen from outside.  The pattern is symmetrical front-to-back, so it serves both ends.</text>
+<text x="20.000" y="18.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >Clearance holes for #8-32 machine screws that pull the wood cheeks against the chassis (brass inserts in the wood).</text>
+<rect x="20.000" y="42.000" width="254.000" height="76.200" rx="0" fill="#f4f5f6" stroke="#000" stroke-width="0.35" />
+<circle cx="50.000" cy="100.000" r="2.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="46.300" y1="100.000" x2="53.700" y2="100.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="50.000" y1="96.300" x2="50.000" y2="103.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="50.000" y="95.800" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >E1  X 30 / Z 58</text>
+<circle cx="147.000" cy="100.000" r="2.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="143.300" y1="100.000" x2="150.700" y2="100.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="147.000" y1="96.300" x2="147.000" y2="103.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="147.000" y="95.800" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >E2  X 127 / Z 58</text>
+<circle cx="244.000" cy="100.000" r="2.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="240.300" y1="100.000" x2="247.700" y2="100.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="244.000" y1="96.300" x2="244.000" y2="103.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="244.000" y="95.800" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >E3  X 224 / Z 58</text>
+<text x="147.000" y="48.000" font-size="2.4" fill="#555" text-anchor="middle" font-weight="normal" >TOP PLATE EDGE</text>
+<line x1="20.000" y1="128.200" x2="120.000" y2="128.200" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
+<line x1="20.000" y1="125.700" x2="20.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="30.000" y1="126.700" x2="30.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="40.000" y1="126.700" x2="40.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="50.000" y1="126.700" x2="50.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="60.000" y1="126.700" x2="60.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="70.000" y1="125.700" x2="70.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="80.000" y1="126.700" x2="80.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="90.000" y1="126.700" x2="90.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="100.000" y1="126.700" x2="100.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="110.000" y1="126.700" x2="110.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="120.000" y1="125.700" x2="120.000" y2="128.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<text x="70.000" y="132.200" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" >SCALE CHECK: this bar must measure exactly 100 mm (3.937 in). Print at 100 % / 'actual size'.</text>
+</svg>

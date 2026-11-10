@@ -1,0 +1,409 @@
+"""Wiring / layout view (underside of chassis, walls folded flat) and 1:1 board drawings."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import amp_geom as G  # noqa: E402
+import layout_parts as LP  # noqa: E402
+import parts as P  # noqa: E402
+import svg as S  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drawings")
+os.makedirs(OUT, exist_ok=True)
+
+OX, OY = 28.0, 34.0 + G.H
+
+
+def pl(x, y):            # top plate (underside), B coordinates
+    return OX + x, OY + (G.D - y)
+
+
+def fw(x, z):            # front wall folded towards the viewer
+    return OX + x, OY + G.D + z
+
+
+def rw(x, z):            # rear wall folded away
+    return OX + x, OY - z
+
+
+def main_mp(u, v):
+    return pl(G.MAIN_ORIGIN[0] + u, G.MAIN_ORIGIN[1] + v)
+
+
+def power_mp(u, v):
+    return pl(G.POWER_ORIGIN[0] + u, G.POWER_ORIGIN[1] + v)
+
+
+def wiring_view(path):
+    Wd, Hd = G.W + 2 * OX, G.D + 2 * G.H + 34 + 62
+    s = S.Svg(Wd, Hd, "#ffffff", "Wiring layout - underside view")
+    reg = LP.Reg()
+    alu = s.lingrad([(0, "#e4e7ea"), (1, "#cdd2d7")])
+    # chassis surfaces
+    x0, y0 = pl(0, G.D)
+    s.rect(x0, y0 - G.H, G.W, G.H, alu, LP.ALU_EDGE, 0.35)           # rear wall
+    s.rect(x0, y0, G.W, G.D, alu, LP.ALU_EDGE, 0.35)                 # top plate underside
+    s.rect(x0, y0 + G.D, G.W, G.H, alu, LP.ALU_EDGE, 0.35)           # front wall
+    for yy in (y0, y0 + G.D):
+        s.line(x0, yy, x0 + G.W, yy, "#7b848c", 0.3, dash="3 1.5")
+    s.text(x0 + G.W / 2, y0 - G.H - 3, "REAR PANEL (inside face, folded flat)", 3.0, "#444", weight="bold")
+    s.text(x0 + G.W / 2, y0 + G.D + G.H + 5.5, "FRONT PANEL (inside face, folded flat)", 3.0, "#444", weight="bold")
+    s.text(x0 - 6, y0 + G.D / 2, "UNDERSIDE OF TOP PLATE", 3.0, "#444", weight="bold", rot=-90)
+    s.text(OX, 9, "5 W SE 6V6 HEAD - WIRING LAYOUT", 5.0, "#111", anchor="start", weight="bold")
+    s.text(OX, 15, "View: chassis upside-down, front panel towards you. Tube pins count CLOCKWISE in this view. "
+           "Dashed wires run under the turret boards.", 2.8, "#333", anchor="start")
+    s.text(OX, 19.5, "Left/right are mirrored relative to the finished amp seen from the front (V1 / INPUT are on the right of the finished amp).",
+           2.8, "#333", anchor="start")
+
+    # iron mounting nuts, grommets, toroid, can
+    for d in (G.OT, G.CHOKE):
+        for sx in (-1, 1):
+            LP.nut(s, *pl(d["x"] + sx * d["mount"] / 2, d["y"]))
+        cx, cy = pl(d["x"], d["y"])
+        s.rect(cx - d["core_w"] / 2, cy - d["depth"] / 2, d["core_w"], d["depth"], "none", "#8b949b", 0.3, dash="2 1.5")
+        s.text(cx, cy + d["depth"] / 2 - 3, ("T2 output transformer" if d is G.OT else "L1 choke") + " (on top side)", 2.2, "#6a737a")
+    LP.grommet(s, *pl(*G.GROMMETS["OT_PRI"]), "T2 primary")
+    LP.grommet(s, *pl(*G.GROMMETS["OT_SEC"]), "T2 secondary")
+    LP.grommet(s, *pl(*G.GROMMETS["CHOKE"]), "L1 leads")
+    LP.toroid(s, *pl(G.PT["x"], G.PT["y"]), reg)
+    LP.can_cap(s, *pl(G.CAN["x"], G.CAN["y"]), reg)
+
+    # boards
+    LP.draw_board(s, main_mp, G.MAIN, G.MAIN_L, G.MAIN_MOUNTS, "M", reg, "MAIN BOARD")
+    LP.draw_board(s, power_mp, G.POWER, G.POWER_L, G.POWER_MOUNTS, "W", reg, "POWER BOARD")
+
+    # sockets
+    for name, t in G.TUBES.items():
+        cx, cy = pl(t["x"], t["y"])
+        LP.socket(s, cx, cy, name, reg, pl)
+        LP.tube_label(s, cx + (17 if t["kind"] == "noval" else 22), cy + (15.5 if t["kind"] == "noval" else 20), name, 0)
+
+    # front wall parts
+    for ref, d in G.FRONT.items():
+        cx, cy = fw(d["x"], G.ZC)
+        if d["kind"] == "pot":
+            LP.pot(s, cx, cy, ref, reg, d["label"], d["value"])
+        elif d["kind"] == "jack":
+            LP.jack(s, cx, cy, ref, reg, d["label"], switched=True)
+        elif d["kind"] == "mini":
+            LP.mini_dpdt(s, cx, cy, ref, reg)
+        elif d["kind"] == "pilot":
+            LP.pilot(s, cx, cy, ref, reg)
+        elif d["kind"] == "toggle":
+            LP.toggle(s, cx, cy, ref, reg)
+    # rear wall parts
+    for ref, d in G.REAR.items():
+        cx, cy = rw(d["x"], G.ZC)
+        if d["kind"] == "jack":
+            LP.jack(s, cx, cy, ref, reg, d["label"].replace("FX ", "").replace("SPKR ", ""), switched=(ref == "J3"), flip=False)
+        elif d["kind"] == "fuse":
+            LP.fuseholder(s, cx, cy, ref, reg)
+        elif d["kind"] == "iec":
+            LP.iec(s, cx, cy, ref, reg)
+        elif d["kind"] == "earth":
+            LP.earth_stud(s, cx, cy, reg)
+    # cheek screws on the end walls are not visible in this view
+
+    R = reg
+
+    def tb(board, net, row, i=0):
+        """turret position in B coordinates"""
+        X, Y = reg.turret(board, net, row, i)
+        return X - OX, G.D - (Y - OY)
+
+    def W(color, *toks, sw=1.2, r=3.0):
+        """routed wire; tokens are page points, 'U' toggles under-board (dashed)."""
+        seg, under = [], False
+        for tk in toks:
+            if tk == "U":
+                if len(seg) > 1:
+                    S.route(s, seg, color, sw, r, under=under)
+                seg = seg[-1:]
+                under = not under
+            else:
+                seg.append(tk)
+        if len(seg) > 1:
+            S.route(s, seg, color, sw, r, under=under)
+
+    def w(color, pts, sw=1.2):
+        S.wire(s, pts, color, sw)
+
+    def dot(p):
+        S.solder(s, p[0], p[1], 1.0)
+
+    def lab(x, y, txt, size=1.8, col="#222", rot=0, anchor="middle", wt="bold"):
+        X, Y = pl(x, y)
+        LP.dtext(s, X, Y, txt, size, col, rot=rot, anchor=anchor, weight=wt, halo="#fff")
+
+    BUSY = 40.0     # y of the ground bus (both boards)
+    ptx, pty, ptr = R["PT"]
+
+    def ptlead(deg, rr=1.0):
+        return S.polar(ptx, pty, ptr * rr, deg)
+
+    # ======================= under-board links ====================================
+    a, b = tb("M", "B3", "B", 0), tb("M", "B3", "B", 1)
+    W("red", pl(*a), "U", pl(a[0] + 5, a[1] - 9), pl(b[0] - 5, b[1] - 9), pl(*b))
+    W("violet", pl(*tb("M", "N25", "B")), "U", pl(*tb("M", "N25G", "T")))
+
+    # ======================= power supply ==========================================
+    # mains
+    W("black", R["IEC.L"], rw(325.5, 8), pl(325.5, 247), pl(426.5, 247), pl(426.5, 6), fw(426.5, 32), R["SW1.A"], sw=1.4)
+    W("black", R["SW1.B"], fw(423, 44), pl(423, 12), pl(423, 190), ptlead(90), sw=1.4)
+    W("white", R["IEC.N"], rw(310.5, 12), pl(310.5, 243), pl(395, 243), ptlead(27), sw=1.4)
+    W("green", R["IEC.E"], rw(318, 60), rw(352, 60), R["EARTH"], sw=1.6)
+    W("violet", ptlead(12), pl(384, 250), rw(366, 14), rw(352, 30), R["EARTH"], sw=1.0)
+    lab(418.5, 120, "mains: BLK+BLK = switched live, RED+RED = neutral (twist together)", 1.7, "#333", rot=-90, wt="normal")
+    lab(400, 251, "PUR shield", 1.6, "#5b2a91", wt="normal")
+    # HV secondary to rectifier
+    w("white", [ptlead(262), pl(327, 176), R["V5.6"]])
+    w("yellow", [ptlead(272), pl(318, 188), pl(307, 174), R["V5.4"]])
+    ct = pl(322, 219)
+    w("white", [ptlead(290), ct])
+    w("yellow", [ptlead(298), ct])
+    dot(ct)
+    lab(321, 203, "HV centre tap", 1.6, "#333", anchor="end", wt="normal")
+    lab(321, 200, "(WHT 1 + YEL 2)", 1.6, "#333", anchor="end", wt="normal")
+    W("black", ct, pl(322, 239), pl(286.6, 239), rw(286.6, 20), R["F2.B"])
+    W("black", R["F2.A"], rw(280, 0), pl(280, 117), pl(294.5, 117), pl(294.5, BUSY + 1.2), (R["W.BUS.L"][0], R["W.BUSY"]))
+    # 5 V filament
+    w("orange", [ptlead(234), pl(333, 150), R["V5.8"]])
+    w("blue", [ptlead(224), pl(340, 138), pl(318, 135.5), R["V5.2"]])
+    lab(352, 140, "5 V: ORG + BLU", 1.6, "#333", anchor="start", wt="normal")
+    # B+0, choke, B+1
+    b0, b1a, b1b = tb("W", "B0", "T"), tb("W", "B1", "T", 0), tb("W", "B1", "T", 1)
+    w("red", [R["V5.8"], pl(334, 128), pl(b0[0] + 1.5, 112), pl(b0[0] + 1.0, b0[1] + 1)])
+    ck = G.GROMMETS["CHOKE"]
+    W("black", pl(*ck), pl(289, ck[1] - 3), pl(289, 126), pl(b0[0] - 2, 126), pl(b0[0] - 1.5, b0[1] + 1), sw=1.1)
+    W("black", pl(*ck), pl(292, ck[1] + 2), pl(292, 130), pl(b1a[0] - 2, 130), pl(b1a[0] - 1.5, b1a[1] + 1), sw=1.1)
+    otp = G.GROMMETS["OT_PRI"]
+    W("brown", pl(*otp), pl(otp[0] + 6, 197), pl(276, 197), pl(276, 134), pl(b1b[0] - 2, 134), pl(b1b[0] - 1, b1b[1] + 1))
+    lab(238, 199.5, "BRN = B+1", 1.6, "#5a3210", wt="normal")
+    # B+2: power board -> screen resistor -> can
+    b2 = tb("W", "B2", "B", 0)
+    r28 = pl(273, 161)
+    LP.small_res(s, R["V4.4"], r28, "R28", 470, watts=2, lab_off=(11, 3.4))
+    W("red", pl(*b2), "U", pl(b2[0] - 4, 56), pl(b2[0] - 4, 112), "U", pl(b2[0] - 4, 122), pl(285, 122), pl(285, 161), r28)
+    W("red", r28, pl(273, 181), pl(74, 181), pl(74, 220.5), R["CAN.40"])
+    dot(r28)
+    # can droppers
+    for a_, b_, ref, ohm in (("40", "20a", "R30", 2.2e3), ("20a", "20b", "R31", 2.2e3), ("20b", "20c", "R32", 4.7e3)):
+        LP.small_res(s, R[f"CAN.{a_}"], R[f"CAN.{b_}"], ref, ohm, watts=2, label=False)
+    for k in ("40", "20a", "20b", "20c"):
+        dot(R[f"CAN.{k}"])
+    lab(69, 212, "R30 2.2k", 1.6, "#111", rot=-90)
+    lab(45, 196.5, "R31 2.2k", 1.6, "#111")
+    lab(21.5, 212, "R32 4.7k", 1.6, "#111", rot=-90)
+    # B+3 / B+4 / B+5 from the can to the stages
+    b3 = tb("M", "B3", "B", 0)
+    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(144, 188), pl(144, 116), pl(152.8, 116), pl(152.8, 112), "U", pl(152.8, 58), pl(b3[0] - 5, 58), pl(*b3))
+    b4 = tb("M", "B3B", "B", 0)
+    W("red", R["CAN.20b"], pl(36.5, 193), pl(129, 193), pl(129, 159.3), R["V2.6"])
+    W("red", pl(129, 159.3), pl(129, 116), pl(116, 116), pl(116, 112), "U", pl(116, 56), pl(*b4))
+    dot(pl(129, 159.3))
+    b5 = tb("M", "B4", "B", 0)
+    W("red", R["CAN.20c"], pl(17, 220.5), pl(17, 116), pl(29.6, 116), pl(29.6, 112), "U", pl(29.6, 56), pl(*b5))
+    lab(100, 190.2, "B+3", 1.5, "#a01818", wt="normal")
+    lab(100, 195.2, "B+4", 1.5, "#a01818", wt="normal")
+    lab(100, 183.2, "B+2", 1.5, "#a01818", wt="normal")
+    lab(19.5, 135, "B+5", 1.5, "#a01818", rot=-90, wt="normal")
+    # grounds: can -> bus, FX sleeves -> can
+    W("black", R["CAN.G"], pl(45, 228), pl(9, 228), pl(9, 31), pl(23.5, 31), (R["M.BUS.L"][0] + 0.5, R["M.BUSY"]))
+    w("black", [R["J2.S"], rw(31.5, 6), pl(33, 240), pl(42, 230), R["CAN.G"]])
+    w("black", [R["J3.S"], rw(66.5, 6), pl(62, 240), pl(49, 230), R["CAN.G"]])
+    W("black", R["M.BUS.R"], R["W.BUS.L"], sw=1.6)
+    # heater elevation to pilot-lamp centre-tap resistors
+    hel = tb("W", "HEL", "T", 1)
+    hj = fw(372, 64)
+    LP.small_res(s, R["PL1.A"], hj, "R37", 100, label=False)
+    LP.small_res(s, R["PL1.B"], hj, "R38", 100, label=False)
+    dot(hj)
+    s.text(hj[0], hj[1] + 4.6, "R37 + R38 100Ω to HEL", 1.8, "#111", weight="bold", halo="#fff")
+    W("orange", hj, fw(391, 64), pl(391, 22), pl(hel[0] + 4.5, 30), "U", pl(hel[0] + 4.5, 92), pl(*hel))
+
+    # ======================= heaters ================================================
+    hy = 176.0
+    S.twisted(s, [ptlead(206), pl(346, hy + 1), pl(300, hy), pl(58, hy)], "green", "green")
+    lab(300, hy + 3.2, "6.3 V: BRN + BRN from T1, then green twisted pair", 1.6, "#14602b", wt="normal")
+    w("green", [pl(243, hy), R["V4.2"]], sw=1.0)
+    w("green", [pl(237, hy), pl(230, 166), pl(229.5, 147), pl(236, 139.5), R["V4.7"]], sw=1.0)
+    for tube, x in (("V3", 172), ("V2", 110), ("V1", 48)):
+        w("green", [pl(x, hy), R[f"{tube}.5"]], sw=1.0)
+        w("green", [R[f"{tube}.5"], R[f"{tube}.4"]], sw=0.9)
+        w("green", [pl(x + 6, hy), pl(x + 12.5, 166), pl(x + 12.5, 149), R[f"{tube}.9"]], sw=1.0)
+    S.twisted(s, [ptlead(197), pl(357, 138), pl(349, 118), pl(347.6, 112)], "green", "green", sw=0.9)
+    S.twisted(s, [pl(347.6, 34), pl(348, 12), fw(360, 8), fw(372, 20)], "green", "green", sw=0.9)
+    W("green", pl(347.6, 112), "U", pl(347.6, 34), sw=1.6)
+    W("green", fw(372, 20), fw(361, 24), fw(361, 49.2), R["PL1.A"], sw=1.0)
+    W("green", fw(372, 20), fw(383, 24), fw(383, 49.2), R["PL1.B"], sw=1.0)
+    w("green", [ptlead(180), pl(374, 139)], sw=1.0)
+    lab(374, 135.5, "GRN (6.3 V tap) unused: insulate", 1.6, "#14602b", wt="normal")
+
+    # ======================= V1 =======================================================
+    w("blue", [R["V1.1"], pl(42, 122), pl(*tb("M", "A1A", "T", 1))])
+    w("yellow", [R["V1.3"], pl(30, 150), pl(24, 124), pl(*tb("M", "K1A", "T"))])
+    w("blue", [R["V1.6"], pl(63, 157), pl(64, 138), pl(61, 118), pl(*tb("M", "A1B", "T", 1))])
+    w("yellow", [R["V1.8"], pl(72, 132), pl(*tb("M", "K1B", "T"))])
+    r2 = pl(29.5, 158.5)
+    LP.small_res(s, R["V1.2"], r2, "R2", 33e3, lab_off=(-4, -3.6))
+    W("shield", R["J1.T"], fw(36, 62), fw(5, 62), pl(5, 166), pl(23, 166), r2, sw=2.0)
+    dot(r2)
+    lab(2.2, 60, "shielded input cable", 1.6, "#444", rot=-90, wt="normal")
+    r5 = pl(68.5, 160.5)
+    LP.small_res(s, R["V1.7"], r5, "R5", 100e3, lab_off=(3, -3.4))
+    W("shield", R["P1.2"], fw(86, 64), fw(103, 64), pl(103, 6), pl(80, 6), pl(79.6, 6), pl(79.6, 34), "U", pl(79.6, 112), "U", pl(79.6, 166), pl(72, 166), r5, sw=2.0)
+    dot(r5)
+    # ======================= V2 =======================================================
+    r10 = pl(90.5, 157.5)
+    LP.small_res(s, R["V2.2"], r10, "R10", 47e3, lab_off=(-3, -3.6))
+    w("violet", [pl(*tb("M", "N9", "T", 1)), pl(78, 120), pl(87, 142), r10])
+    dot(r10)
+    w("blue", [R["V2.1"], pl(108, 122), pl(*tb("M", "A2A", "T"))])
+    w("yellow", [R["V2.3"], pl(95, 149), pl(99, 124), pl(*tb("M", "K2A", "T"))])
+    s.line(*R["V2.1"], *R["V2.7"], "#111", 1.25)
+    s.line(*R["V2.1"], *R["V2.7"], S.WIRE["blue"], 0.9)
+    w("yellow", [R["V2.8"], pl(121.5, 124), pl(*tb("M", "K2B", "T", 0))])
+    d7, d8 = pl(124.5, 156.2), pl(124.5, 147.8)
+    s.line(*R["V2.7"], *d7, "#aab1b7", 0.6)
+    s.line(*R["V2.8"], *d8, "#aab1b7", 0.6)
+    S.diode(s, d7, d8, "D1")
+    lab(131.5, 145.0, "D1 1N4007", 1.6, "#111", anchor="start")
+    lab(131.5, 142.2, "band to pin 8", 1.5, "#333", anchor="start", wt="normal")
+    # ======================= V3 =======================================================
+    r17 = pl(152.5, 157.5)
+    LP.small_res(s, R["V3.2"], r17, "R17", 10e3, lab_off=(-3, -3.6))
+    W("shield", R["J3.T"], rw(75, 4), pl(75, 250), pl(139, 250), pl(139, 161), pl(148, 161), r17, sw=2.0)
+    dot(r17)
+    lab(107, 252.3, "shielded return cable", 1.5, "#444", wt="normal")
+    w("blue", [R["V3.1"], pl(171, 122), pl(*tb("M", "A3A", "T", 0))])
+    w("yellow", [R["V3.3"], pl(157, 149), pl(161, 124), pl(*tb("M", "K3A", "T"))])
+    w("blue", [R["V3.6"], pl(189, 161), pl(197, 138), pl(238, 119), pl(*tb("M", "A3B", "T", 0))])
+    w("yellow", [R["V3.8"], pl(200, 133), pl(262, 117), pl(*tb("M", "K3B", "T", 0))])
+    r21 = pl(191.5, 160.5)
+    LP.small_res(s, R["V3.7"], r21, "R21", 10e3, lab_off=(2, -3.4))
+    W("shield", R["P5.2"], fw(320, 66), fw(337, 66), pl(337, 22), pl(243.4, 22), pl(243.4, 34), "U", pl(243.4, 112), "U",
+      pl(243.4, 126), pl(209.5, 126), pl(209.5, 166), pl(196, 166), r21, sw=2.0)
+    dot(r21)
+    # ======================= V4 =======================================================
+    LP.small_res(s, R["V4.1"], R["V4.5"], "R26", 5.6e3, label=False)
+    lab(248, 143.2, "R26 5.6k", 1.6, "#111")
+    w("violet", [pl(*tb("M", "N25G", "T")), pl(259, 122), pl(232, 134), pl(228.5, 152), R["V4.1"]])
+    w("yellow", [R["V4.8"], pl(239, 128), pl(296, 115), pl(*tb("W", "K6", "T", 0))])
+    w("blue", [R["V4.3"], pl(251, 188), pl(224, 201), pl(*otp)])
+    lab(232, 192.5, "BLU = plate", 1.6, "#1b3f97", wt="normal")
+
+    # ======================= FX loop ===================================================
+    snd = tb("M", "SEND", "T", 0)
+    W("violet", pl(*snd), pl(snd[0], 118), pl(134, 126), pl(134, 246), pl(83.5, 246), rw(83.5, 20), R["J3.SW"])
+    W("violet", R["J3.SW"], rw(88.5, 32.5), rw(88.5, 12), rw(40, 12), R["J2.T"], sw=1.0)
+    LP.small_res(s, R["J3.T"], R["J3.S"], "R16", 1e6, label=False)
+    X, Y = rw(75, 62)
+    s.text(X, Y, "R16 1M across T-S", 1.7, "#111", weight="bold", halo="#fff")
+    X, Y = rw(57, 8.5)
+    s.text(X, Y, "send normalled to return switch", 1.5, "#333", halo="#fff")
+
+    # ======================= tone stack / pots ==========================================
+    p1t = tb("M", "P1T", "B")
+    W("violet", pl(*p1t), pl(p1t[0], 30), pl(71.5, 30), fw(71.5, 54.2), R["P1.3"])
+    S.mica_cap(s, R["P1.3"], R["P1.2"], "C19", "47p")
+    X, Y = fw(86, 70.5)
+    s.text(X, Y, "C19 47pF across lugs 3-2", 1.7, "#111", weight="bold", halo="#fff")
+    tst = tb("M", "TST", "B")
+    W("violet", pl(*tst), pl(tst[0], 26), pl(255.5, 26), fw(255.5, 54.2), R["P2.3"])
+    tsb = tb("M", "TSB", "T")
+    W("blue", pl(*tsb), "U", pl(tsb[0] - 5.4, tsb[1] - 5), pl(tsb[0] - 5.4, 35), "U", pl(tsb[0] - 5.4, 18), pl(284.5, 18), fw(284.5, 54.2), R["P2.1"])
+    W("blue", pl(*tsb), "U", pl(tsb[0] - 7.2, tsb[1] - 5), pl(tsb[0] - 7.2, 35), "U", pl(tsb[0] - 7.2, 14), pl(150.5, 14), fw(150.5, 54.2), R["P3.1"])
+    tsm = tb("M", "TSM", "T")
+    W("green", pl(*tsm), "U", pl(tsm[0] - 5.3, tsm[1] - 5), pl(tsm[0] - 5.3, 35), "U", pl(tsm[0] - 5.3, 10), pl(121.5, 10), fw(121.5, 54.2), R["P3.3"])
+    W("bare", R["P3.3"], R["P3.2"], sw=0.9)
+    W("green", R["P3.2"], fw(136, 66), fw(171.5, 66), fw(171.5, 54.2), R["P4.3"])
+    W("bare", R["P4.3"], R["P4.2"], sw=0.9)
+    W("green", R["P4.2"], fw(186, 62), fw(213, 62), fw(213, 38), R["SW2.2"])
+    W("bare", R["SW2.2"], R["SW2.5"], sw=0.9)
+    swb, swa = tb("M", "SW2B", "T"), tb("M", "SW2A", "T")
+    W("pink", pl(*swb), "U", pl(swb[0] - 5.9, swb[1] - 5), pl(swb[0] - 5.9, 35), "U", pl(swb[0] - 5.9, 10), pl(225.3, 3), R["SW2.1"])
+    W("orange", pl(*swa), "U", pl(swa[0] - 4.8, swa[1] - 5), pl(swa[0] - 4.8, 35), "U", pl(swa[0] - 4.8, 10), pl(230.7, 3), R["SW2.4"])
+    # anti-pop bleeders on the switch lugs
+    for ref, la, lb, sx in (("R36", "SW2.1", "SW2.2", -1), ("R35", "SW2.4", "SW2.5", 1)):
+        a_, b_ = R[la], R[lb]
+        xo = a_[0] + sx * 9.5
+        s.path(f"M{a_[0]},{a_[1]} L{xo},{a_[1] - 4} M{b_[0]},{b_[1]} L{xo},{b_[1] + 5}", stroke="#aab1b7", sw=0.6)
+        S.resistor(s, (xo, a_[1] - 4.5), (xo, b_[1] + 5.5), 10e6, ref, "10M", 0.5)
+        s.text(xo + sx * 2.6, a_[1] + 8.5, f"{ref} 10M", 1.6, "#111", weight="bold", anchor="start" if sx > 0 else "end", halo="#fff")
+    W("violet", R["P2.2"], fw(270, 62), fw(312.4, 62), R["P5.3"])
+    # pot grounds
+    W("black", R["P1.1"], fw(100.5, 54.2), pl(100.5, 34), pl(100.5, BUSY))
+    W("black", R["P4.1"], fw(200.5, 54.2), pl(200.5, 34), pl(200.5, BUSY))
+    W("black", R["P5.1"], fw(334.5, 54.2), pl(334.5, 34), pl(334.5, BUSY))
+    for x_ in (100.5, 200.5, 334.5):
+        dot(pl(x_, BUSY))
+    # input jack
+    LP.small_res(s, R["J1.T"], R["J1.S"], "R1", 1e6, label=False)
+    X, Y = fw(36, 22.5)
+    s.text(X, Y - 3.4, "R1 1M across T-S", 1.7, "#111", weight="bold", halo="#fff")
+    W("black", R["J1.S"], fw(19, 42), fw(19, 12), pl(27, 6), pl(27, BUSY))
+    dot(pl(27, BUSY))
+    W("black", R["J1.SW"], fw(44.5, 48), fw(27.5, 48), R["J1.S"], sw=1.0)
+
+    # ======================= speaker jacks / NFB =========================================
+    ots = G.GROMMETS["OT_SEC"]
+    W("green", pl(*ots), pl(ots[0] - 4, 247), pl(120, 247), R["J4.T"])
+    W("yellow", pl(*ots), pl(ots[0] - 6, 244), pl(150, 244), R["J5.T"])
+    W("white", pl(*ots), pl(180, 241), R["J6.T"])
+    lab(226, 244.5, "GRN 4\u03a9, YEL 8\u03a9, WHT 16\u03a9, BLK common,", 1.5, "#333", anchor="start", wt="normal")
+    lab(226, 241.8, "ORG unused (insulate)", 1.5, "#333", anchor="start", wt="normal")
+    for j in ("J4", "J5", "J6"):
+        x_ = G.REAR[j]["x"]
+        W("bare", R[f"{j}.S"], rw(x_ - 12.5, 34), rw(x_ - 12.5, 52), sw=1.0, r=1.5)
+    W("bare", rw(107.5, 52), rw(193, 52), sw=1.2)
+    W("black", pl(*ots), pl(193, 240), rw(193, 52))
+    W("black", rw(190, 52), rw(190, 0), pl(190, 226), pl(215, 226), pl(215, 116), pl(250.6, 116), pl(250.6, 112), "U", pl(250.6, BUSY))
+    dot(rw(190, 52))
+    nfb = tb("M", "NFB", "B")
+    W("white", R["J5.T"], rw(160, 18), rw(160, 0), pl(160, 230.5), pl(220, 230.5), pl(220, 120), pl(278, 120), pl(278, 112), "U", pl(278, 56), pl(*nfb))
+    lab(176, 232.6, "NFB from 8Ω tip", 1.5, "#333", wt="normal")
+
+    LP.flush(s)
+    # legend
+    ly = y0 + G.D + G.H + 14
+    items = [("red", "B+ (HT)"), ("blue", "plates"), ("yellow", "cathodes"), ("violet", "signal / grids"),
+             ("green", "tone-stack mid node / heaters (twisted)"), ("black", "ground"), ("shield", "shielded cable (shield grounded at jack end only)")]
+    x = OX
+    for col, lab in items:
+        S.wire(s, [(x, ly), (x + 14, ly)], col, 1.3 if col != "shield" else 2.2)
+        s.text(x + 16, ly + 0.9, lab, 2.5, "#222", anchor="start")
+        x += 22 + len(lab) * 1.35
+    notes = [
+        "Resistors shown on tube sockets / pots / jacks are soldered directly to those lugs (grid stoppers go right at the socket pin).",
+        "Pot lugs are numbered 1 = counter-clockwise end, 2 = wiper, 3 = clockwise end (seen from the knob side).  "
+        "All rear jacks sit in insulating shoulder washers; only the INPUT jack bonds circuit ground to the chassis.",
+        "Mains safety earth: IEC earth tab to its own ring terminal and bolt on the chassis - nothing else under that bolt except the transformer shield (purple).",
+    ]
+    for i, n in enumerate(notes):
+        s.text(OX, ly + 7 + i * 4.2, n, 2.5, "#333", anchor="start")
+    s.save(path)
+    return reg
+
+
+def board_drawing(path, cols, L, mounts, title):
+    m = 22.0
+    s = S.Svg(L + 2 * m, G.BOARD_W + 2 * m + 12, "#ffffff", title)
+
+    def mp(u, v):
+        return m + u, m + 8 + (G.BOARD_W - v)
+    reg = LP.Reg()
+    LP.draw_board(s, mp, cols, L, mounts, "X", reg)
+    LP.flush(s)
+    s.text(m, 9, title + "  -  component side, scale 1:1", 4.0, "#111", anchor="start", weight="bold")
+    s.text(m, 14.5, "Top edge faces the tube sockets, bottom edge (ground bus) faces the front panel.  "
+           f"Board {L:.0f} x {G.BOARD_W:.1f} mm ({L/G.IN:.2f} x 3.00 in), 3 mm G-10.", 2.6, "#333", anchor="start")
+    s.dim_h(m, m + L, m + 8 + G.BOARD_W + 7, f"{L:.1f} mm")
+    s.dim_v(m + 8, m + 8 + G.BOARD_W, m - 6, f"{G.BOARD_W:.1f} mm")
+    s.save(path)
+
+
+if __name__ == "__main__":
+    wiring_view(os.path.join(OUT, "wiring_layout.svg"))
+    board_drawing(os.path.join(OUT, "board_main_layout.svg"), G.MAIN, G.MAIN_L, G.MAIN_MOUNTS, "MAIN BOARD")
+    board_drawing(os.path.join(OUT, "board_power_layout.svg"), G.POWER, G.POWER_L, G.POWER_MOUNTS, "POWER BOARD")
+    G.describe()

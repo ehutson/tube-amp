@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="471.800mm" height="437.900mm" viewBox="0.000 0.000 471.800 437.900" font-family="Helvetica, Arial, sans-serif">
+<title>Wood parts</title>
+<defs></defs>
+<rect x="0" y="0" width="471.8" height="437.9" fill="#fff"/>
+<text x="20.000" y="9.000" font-size="4.6" fill="#111" text-anchor="start" font-weight="bold" >WOOD PARTS - CUTTING / DRILLING PATTERNS  1:1</text>
+<text x="20.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >Grain runs along the long dimension.  Finish all faces (oil / shellac / lacquer) before assembly; keep finish out of the insert holes.</text>
+<text x="20.000" y="31.000" font-size="2.9" fill="#111" text-anchor="start" font-weight="bold" >A. FRONT FASCIA  431.8 x 83.9 x 3.2 mm (1/8 in) - seen from the FRONT.  Holes line up with the chassis front panel.</text>
+<rect x="20.000" y="34.000" width="431.800" height="83.900" rx="0" fill="#f3e6d3" stroke="#000" stroke-width="0.35" />
+<line x1="20.000" y1="78.500" x2="451.800" y2="78.500" stroke="#888" stroke-width="0.12" stroke-linecap="round" stroke-dasharray="4 1.5 1 1.5" />
+<line x1="20.000" y1="40.400" x2="451.800" y2="40.400" stroke="#a07a4a" stroke-width="0.15" stroke-linecap="round" stroke-dasharray="2 1" />
+<text x="23.000" y="39.200" font-size="2.0" fill="#8a6030" text-anchor="start" font-weight="normal" >chassis top edge (deck thickness above this line)</text>
+<circle cx="415.800" cy="78.500" r="5.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="409.300" y1="78.500" x2="422.300" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="415.800" y1="72.000" x2="415.800" y2="85.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="415.800" y="71.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J1 Ø10</text>
+<text x="415.800" y="88.700" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 395.8</text>
+<circle cx="365.800" cy="78.500" r="5.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="359.300" y1="78.500" x2="372.300" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="365.800" y1="72.000" x2="365.800" y2="85.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="365.800" y="71.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P1 Ø10</text>
+<text x="365.800" y="88.700" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 345.8</text>
+<circle cx="315.800" cy="78.500" r="5.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="309.300" y1="78.500" x2="322.300" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="315.800" y1="72.000" x2="315.800" y2="85.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="315.800" y="71.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P3 Ø10</text>
+<text x="315.800" y="88.700" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 295.8</text>
+<circle cx="265.800" cy="78.500" r="5.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="259.300" y1="78.500" x2="272.300" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="265.800" y1="72.000" x2="265.800" y2="85.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="265.800" y="71.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P4 Ø10</text>
+<text x="265.800" y="88.700" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 245.8</text>
+<circle cx="223.800" cy="78.500" r="3.350" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="218.950" y1="78.500" x2="228.650" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="223.800" y1="73.650" x2="223.800" y2="83.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="223.800" y="73.150" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >SW2 Ø6.7</text>
+<text x="223.800" y="87.050" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 203.8</text>
+<circle cx="181.800" cy="78.500" r="5.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="175.300" y1="78.500" x2="188.300" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="181.800" y1="72.000" x2="181.800" y2="85.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="181.800" y="71.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P2 Ø10</text>
+<text x="181.800" y="88.700" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 161.8</text>
+<circle cx="131.800" cy="78.500" r="5.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="125.300" y1="78.500" x2="138.300" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="131.800" y1="72.000" x2="131.800" y2="85.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="131.800" y="71.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P5 Ø10</text>
+<text x="131.800" y="88.700" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 111.8</text>
+<circle cx="79.800" cy="78.500" r="8.900" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="69.400" y1="78.500" x2="90.200" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="79.800" y1="68.100" x2="79.800" y2="88.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="79.800" y="67.600" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >PL1 Ø17.8</text>
+<text x="79.800" y="92.600" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 59.8</text>
+<circle cx="45.800" cy="78.500" r="6.150" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="38.150" y1="78.500" x2="53.450" y2="78.500" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="45.800" y1="70.850" x2="45.800" y2="86.150" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="45.800" y="70.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >SW1 Ø12.3</text>
+<text x="45.800" y="89.850" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal" >X 25.8</text>
+<line x1="457.800" y1="34.000" x2="457.800" y2="78.500" stroke="#b00020" stroke-width="0.18" stroke-linecap="round" />
+<path d="M457.800,34.000 L457.300,35.600 L458.300,35.600 Z" fill="#b00020" stroke="none" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M457.800,78.500 L457.300,76.900 L458.300,76.900 Z" fill="#b00020" stroke="none" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<text x="457.000" y="56.250" font-size="2.3" fill="#b00020" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 457.000 56.250)" stroke="#fff" stroke-width="0.64" paint-order="stroke" stroke-linejoin="round" >44.5</text>
+<text x="20.000" y="140.900" font-size="2.9" fill="#111" text-anchor="start" font-weight="bold" >B. TOP FRONT DECK  431.8 x 114 x 6.4 mm (1/4 in) - UNDERSIDE shown.  9 mm x 3 mm deep relief pockets clear the stand-off screw heads.</text>
+<rect x="20.000" y="143.900" width="431.800" height="114.000" rx="0" fill="#f3e6d3" stroke="#000" stroke-width="0.35" />
+<text x="235.900" y="254.900" font-size="2.4" fill="#8a6030" text-anchor="middle" font-weight="normal" >FRONT EDGE (flush with the fascia face)</text>
+<text x="235.900" y="148.900" font-size="2.4" fill="#8a6030" text-anchor="middle" font-weight="normal" >REAR EDGE - chamfer / round over, faces the tubes</text>
+<circle cx="35.500" cy="213.900" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="29.500" y1="213.900" x2="41.500" y2="213.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="35.500" y1="207.900" x2="35.500" y2="219.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="35.500" y="207.400" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >15.5 / 44.0</text>
+<circle cx="35.500" cy="153.700" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="29.500" y1="153.700" x2="41.500" y2="153.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="35.500" y1="147.700" x2="35.500" y2="159.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="35.500" y="147.200" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >15.5 / 104.2</text>
+<circle cx="307.500" cy="213.900" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="301.500" y1="213.900" x2="313.500" y2="213.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="307.500" y1="207.900" x2="307.500" y2="219.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="307.500" y="207.400" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >287.5 / 44.0</text>
+<circle cx="307.500" cy="153.700" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="301.500" y1="153.700" x2="313.500" y2="153.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="307.500" y1="147.700" x2="307.500" y2="159.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="307.500" y="147.200" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >287.5 / 104.2</text>
+<circle cx="116.500" cy="184.800" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="110.500" y1="184.800" x2="122.500" y2="184.800" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="116.500" y1="178.800" x2="116.500" y2="190.800" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="116.500" y="178.300" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >96.5 / 73.1</text>
+<circle cx="177.500" cy="184.800" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="171.500" y1="184.800" x2="183.500" y2="184.800" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="177.500" y1="178.800" x2="177.500" y2="190.800" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="177.500" y="178.300" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >157.5 / 73.1</text>
+<circle cx="321.500" cy="213.900" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="315.500" y1="213.900" x2="327.500" y2="213.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="321.500" y1="207.900" x2="321.500" y2="219.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="321.500" y="207.400" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >301.5 / 44.0</text>
+<circle cx="321.500" cy="153.700" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="315.500" y1="153.700" x2="327.500" y2="153.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="321.500" y1="147.700" x2="321.500" y2="159.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="321.500" y="147.200" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >301.5 / 104.2</text>
+<circle cx="431.500" cy="213.900" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="425.500" y1="213.900" x2="437.500" y2="213.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="431.500" y1="207.900" x2="431.500" y2="219.900" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="431.500" y="207.400" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >411.5 / 44.0</text>
+<circle cx="431.500" cy="153.700" r="4.500" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="425.500" y1="153.700" x2="437.500" y2="153.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="431.500" y1="147.700" x2="431.500" y2="159.700" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="431.500" y="147.200" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >411.5 / 104.2</text>
+<text x="20.000" y="262.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >Pocket positions: X from the left edge of this (underside) view / Y from the front edge.  The deck front edge sits flush with the chassis front face; the fascia covers its end grain.</text>
+<text x="20.000" y="284.900" font-size="2.9" fill="#111" text-anchor="start" font-weight="bold" >C. SIDE CHEEKS (2 off, mirror pair)  270 x 96 x 19 mm (3/4 in) - INSIDE face shown.  Drill 6.4 mm (1/4 in) x 12 mm deep for E-Z LOK 400-008 #8-32 brass inserts.</text>
+<rect x="20.000" y="287.900" width="270.000" height="96.000" rx="6" fill="#f3e6d3" stroke="#000" stroke-width="0.35" />
+<rect x="28.000" y="302.300" width="254.000" height="77.500" rx="0" fill="none" stroke="#888" stroke-width="0.15" stroke-dasharray="2 1" />
+<text x="155.000" y="310.300" font-size="2.2" fill="#888" text-anchor="middle" font-weight="normal" >chassis end wall outline (254 x 77.5)</text>
+<circle cx="58.000" cy="360.300" r="3.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="53.300" y1="360.300" x2="62.700" y2="360.300" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="58.000" y1="355.600" x2="58.000" y2="365.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="58.000" y="355.100" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >38 / 72.4</text>
+<circle cx="155.000" cy="360.300" r="3.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="150.300" y1="360.300" x2="159.700" y2="360.300" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="155.000" y1="355.600" x2="155.000" y2="365.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="155.000" y="355.100" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >135 / 72.4</text>
+<circle cx="252.000" cy="360.300" r="3.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="247.300" y1="360.300" x2="256.700" y2="360.300" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="252.000" y1="355.600" x2="252.000" y2="365.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="252.000" y="355.100" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >232 / 72.4</text>
+<line x1="20.000" y1="388.900" x2="28.000" y2="388.900" stroke="#b00020" stroke-width="0.18" stroke-linecap="round" />
+<path d="M20.000,388.900 L21.600,388.400 L21.600,389.400 Z" fill="#b00020" stroke="none" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M28.000,388.900 L26.400,388.400 L26.400,389.400 Z" fill="#b00020" stroke="none" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<text x="24.000" y="388.200" font-size="2.3" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fff" stroke-width="0.64" paint-order="stroke" stroke-linejoin="round" >8</text>
+<line x1="296.000" y1="287.900" x2="296.000" y2="302.300" stroke="#b00020" stroke-width="0.18" stroke-linecap="round" />
+<path d="M296.000,287.900 L295.500,289.500 L296.500,289.500 Z" fill="#b00020" stroke="none" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M296.000,302.300 L295.500,300.700 L296.500,300.700 Z" fill="#b00020" stroke="none" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<text x="295.200" y="295.100" font-size="2.3" fill="#b00020" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 295.200 295.100)" stroke="#fff" stroke-width="0.64" paint-order="stroke" stroke-linejoin="round" >14.4</text>
+<text x="304.000" y="299.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >Front edge of the cheek is at the LEFT.</text>
+<text x="304.000" y="304.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >Insert positions: mm from the front edge /</text>
+<text x="304.000" y="309.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >mm from the top edge.</text>
+<text x="304.000" y="317.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >Cheeks stand 8 mm proud of the deck and</text>
+<text x="304.000" y="322.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >4.8 mm proud of the fascia; 6 mm round-over</text>
+<text x="304.000" y="327.900" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >on the outer edges.  Shape the top edge to taste.</text>
+<line x1="20.000" y1="399.900" x2="120.000" y2="399.900" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
+<line x1="20.000" y1="397.400" x2="20.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="30.000" y1="398.400" x2="30.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="40.000" y1="398.400" x2="40.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="50.000" y1="398.400" x2="50.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="60.000" y1="398.400" x2="60.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="70.000" y1="397.400" x2="70.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="80.000" y1="398.400" x2="80.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="90.000" y1="398.400" x2="90.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="100.000" y1="398.400" x2="100.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="110.000" y1="398.400" x2="110.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="120.000" y1="397.400" x2="120.000" y2="399.900" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<text x="70.000" y="403.900" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" >SCALE CHECK: this bar must measure exactly 100 mm (3.937 in). Print at 100 % / 'actual size'.</text>
+</svg>

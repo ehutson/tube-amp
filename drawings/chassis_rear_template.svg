@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="471.800mm" height="194.200mm" viewBox="0.000 0.000 471.800 194.200" font-family="Helvetica, Arial, sans-serif">
+<title>REAR panel template</title>
+<defs></defs>
+<rect x="0" y="0" width="471.8" height="194.2" fill="#fff"/>
+<text x="20.000" y="9.000" font-size="4.6" fill="#111" text-anchor="start" font-weight="bold" >REAR PANEL - DRILLING TEMPLATE (seen from OUTSIDE)  1:1</text>
+<text x="20.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >431.8 x 76.2 mm.  The TOP edge of the sheet is the top plate edge.  X from the LEFT edge as seen from outside, Z down from the top edge.  All centres are on the centre line Z = 38.1 mm unless noted.</text>
+<rect x="20.000" y="42.000" width="431.800" height="76.200" rx="0" fill="#f4f5f6" stroke="#000" stroke-width="0.35" />
+<line x1="20.000" y1="80.100" x2="451.800" y2="80.100" stroke="#888" stroke-width="0.12" stroke-linecap="round" stroke-dasharray="4 1.5 1 1.5" />
+<circle cx="60.000" cy="80.100" r="5.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="52.900" y1="80.100" x2="67.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="60.000" y1="73.000" x2="60.000" y2="87.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="60.000" y="72.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J2</text>
+<text x="60.000" y="91.200" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >FX SEND</text>
+<circle cx="95.000" cy="80.100" r="5.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="87.900" y1="80.100" x2="102.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="95.000" y1="73.000" x2="95.000" y2="87.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="95.000" y="72.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J3</text>
+<text x="95.000" y="91.200" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >FX RETURN</text>
+<circle cx="140.000" cy="80.100" r="5.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="132.900" y1="80.100" x2="147.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="140.000" y1="73.000" x2="140.000" y2="87.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="140.000" y="72.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J4</text>
+<text x="140.000" y="91.200" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >SPKR 4Ω</text>
+<circle cx="170.000" cy="80.100" r="5.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="162.900" y1="80.100" x2="177.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="170.000" y1="73.000" x2="170.000" y2="87.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="170.000" y="72.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J5</text>
+<text x="170.000" y="91.200" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >SPKR 8Ω</text>
+<circle cx="200.000" cy="80.100" r="5.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="192.900" y1="80.100" x2="207.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="200.000" y1="73.000" x2="200.000" y2="87.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="200.000" y="72.500" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J6</text>
+<text x="200.000" y="91.200" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >SPKR 16Ω</text>
+<circle cx="300.000" cy="80.100" r="6.350" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="292.150" y1="80.100" x2="307.850" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="300.000" y1="72.250" x2="300.000" y2="87.950" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="300.000" y="71.750" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >F2</text>
+<text x="300.000" y="91.950" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >HT FUSE T250mA</text>
+<rect x="324.250" y="64.350" width="27.500" height="31.500" rx="1.5" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="332.000" y1="80.100" x2="344.000" y2="80.100" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="338.000" y1="74.100" x2="338.000" y2="86.100" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="338.000" y="62.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >IEC cut-out 27.5 x 31.5</text>
+<circle cx="320.000" cy="80.100" r="1.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="316.900" y1="80.100" x2="323.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="320.000" y1="77.000" x2="320.000" y2="83.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<circle cx="356.000" cy="80.100" r="1.600" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="352.900" y1="80.100" x2="359.100" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="356.000" y1="77.000" x2="356.000" y2="83.200" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<circle cx="372.000" cy="80.100" r="2.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="368.300" y1="80.100" x2="375.700" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="372.000" y1="76.400" x2="372.000" y2="83.800" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="372.000" y="75.900" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >EARTH</text>
+<rect x="20.000" y="134.200" width="148.000" height="5.000" rx="0" fill="#eceff1" stroke="#555" stroke-width="0.2" />
+<text x="21.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >Hole</text>
+<text x="41.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >X mm</text>
+<text x="57.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >Z mm</text>
+<text x="73.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >Dia mm (drill)</text>
+<text x="107.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >For</text>
+<rect x="20.000" y="139.200" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >J2</text>
+<text x="41.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >40.0</text>
+<text x="57.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >11.2 (7/16")</text>
+<text x="107.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Switchcraft jack in S1029 shoulder washer</text>
+<rect x="20.000" y="143.400" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >J3</text>
+<text x="41.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >75.0</text>
+<text x="57.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >11.2 (7/16")</text>
+<text x="107.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Switchcraft jack in S1029 shoulder washer</text>
+<rect x="20.000" y="147.600" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >J4</text>
+<text x="41.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >120.0</text>
+<text x="57.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >11.2 (7/16")</text>
+<text x="107.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Switchcraft jack in S1029 shoulder washer</text>
+<rect x="20.000" y="151.800" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >J5</text>
+<text x="41.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >150.0</text>
+<text x="57.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >11.2 (7/16")</text>
+<text x="107.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Switchcraft jack in S1029 shoulder washer</text>
+<rect x="20.000" y="156.000" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >J6</text>
+<text x="41.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >180.0</text>
+<text x="57.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >11.2 (7/16")</text>
+<text x="107.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Switchcraft jack in S1029 shoulder washer</text>
+<rect x="20.000" y="160.200" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >F2</text>
+<text x="41.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >280.0</text>
+<text x="57.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12.7 (1/2")</text>
+<text x="107.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Schurter FEF fuse holder (12.7 with 12.0 flat)</text>
+<rect x="20.000" y="164.400" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >IEC a/b</text>
+<text x="41.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >300.0 / 336.0</text>
+<text x="57.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.2 (1/8")  M3</text>
+<text x="107.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >inlet screws (36 mm centres)</text>
+<rect x="20.000" y="168.600" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >IEC</text>
+<text x="41.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >318.0</text>
+<text x="57.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >27.5 x 31.5 cut-out, R1.5</text>
+<text x="107.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Schurter 6200.2300 inlet</text>
+<rect x="20.000" y="172.800" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >EARTH</text>
+<text x="41.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >352.0</text>
+<text x="57.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.4 (11/64")</text>
+<text x="107.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >safety-earth bolt #8-32</text>
+<line x1="200.000" y1="140.200" x2="300.000" y2="140.200" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
+<line x1="200.000" y1="137.700" x2="200.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="210.000" y1="138.700" x2="210.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="220.000" y1="138.700" x2="220.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="230.000" y1="138.700" x2="230.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="240.000" y1="138.700" x2="240.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="250.000" y1="137.700" x2="250.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="260.000" y1="138.700" x2="260.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="270.000" y1="138.700" x2="270.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="280.000" y1="138.700" x2="280.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="290.000" y1="138.700" x2="290.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="300.000" y1="137.700" x2="300.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<text x="250.000" y="144.200" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" >SCALE CHECK: this bar must measure exactly 100 mm (3.937 in). Print at 100 % / 'actual size'.</text>
+<text x="200.000" y="154.200" font-size="2.6" fill="#333" text-anchor="start" font-weight="normal" >Jack holes are 7/16 in so the S1029 shoulder washers isolate the jacks from the chassis.</text>
+</svg>

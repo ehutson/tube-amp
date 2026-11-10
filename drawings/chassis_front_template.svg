@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="471.800mm" height="194.200mm" viewBox="0.000 0.000 471.800 194.200" font-family="Helvetica, Arial, sans-serif">
+<title>FRONT panel template</title>
+<defs></defs>
+<rect x="0" y="0" width="471.8" height="194.2" fill="#fff"/>
+<text x="20.000" y="9.000" font-size="4.6" fill="#111" text-anchor="start" font-weight="bold" >FRONT PANEL - DRILLING TEMPLATE (seen from OUTSIDE)  1:1</text>
+<text x="20.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >431.8 x 76.2 mm.  The TOP edge of the sheet is the top plate edge.  X from the LEFT edge as seen from outside, Z down from the top edge.  All centres are on the centre line Z = 38.1 mm unless noted.</text>
+<rect x="20.000" y="42.000" width="431.800" height="76.200" rx="0" fill="#f4f5f6" stroke="#000" stroke-width="0.35" />
+<line x1="20.000" y1="80.100" x2="451.800" y2="80.100" stroke="#888" stroke-width="0.12" stroke-linecap="round" stroke-dasharray="4 1.5 1 1.5" />
+<circle cx="415.800" cy="80.100" r="4.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="409.550" y1="80.100" x2="422.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="415.800" y1="73.850" x2="415.800" y2="86.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="415.800" y="73.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >J1</text>
+<text x="415.800" y="90.350" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >INPUT</text>
+<circle cx="365.800" cy="80.100" r="4.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="359.550" y1="80.100" x2="372.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="365.800" y1="73.850" x2="365.800" y2="86.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="365.800" y="73.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P1</text>
+<text x="365.800" y="90.350" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >GAIN</text>
+<circle cx="315.800" cy="80.100" r="4.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="309.550" y1="80.100" x2="322.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="315.800" y1="73.850" x2="315.800" y2="86.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="315.800" y="73.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P3</text>
+<text x="315.800" y="90.350" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >BASS</text>
+<circle cx="265.800" cy="80.100" r="4.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="259.550" y1="80.100" x2="272.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="265.800" y1="73.850" x2="265.800" y2="86.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="265.800" y="73.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P4</text>
+<text x="265.800" y="90.350" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >MIDDLE</text>
+<circle cx="223.800" cy="80.100" r="3.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="219.100" y1="80.100" x2="228.500" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="223.800" y1="75.400" x2="223.800" y2="84.800" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="223.800" y="74.900" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >SW2</text>
+<text x="223.800" y="88.800" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >SHIFT</text>
+<circle cx="181.800" cy="80.100" r="4.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="175.550" y1="80.100" x2="188.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="181.800" y1="73.850" x2="181.800" y2="86.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="181.800" y="73.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P2</text>
+<text x="181.800" y="90.350" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >TREBLE</text>
+<circle cx="131.800" cy="80.100" r="4.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="125.550" y1="80.100" x2="138.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="131.800" y1="73.850" x2="131.800" y2="86.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="131.800" y="73.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >P5</text>
+<text x="131.800" y="90.350" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >MASTER</text>
+<circle cx="79.800" cy="80.100" r="8.750" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="69.550" y1="80.100" x2="90.050" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="79.800" y1="69.850" x2="79.800" y2="90.350" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="79.800" y="69.350" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >PL1</text>
+<circle cx="45.800" cy="80.100" r="6.000" fill="#ffffff" stroke="#000" stroke-width="0.2" />
+<line x1="38.300" y1="80.100" x2="53.300" y2="80.100" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<line x1="45.800" y1="72.600" x2="45.800" y2="87.600" stroke="#000" stroke-width="0.12" stroke-linecap="round" />
+<text x="45.800" y="72.100" font-size="2.0" fill="#b00020" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="0.56" paint-order="stroke" stroke-linejoin="round" >SW1</text>
+<text x="45.800" y="91.600" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal" >POWER</text>
+<rect x="20.000" y="134.200" width="148.000" height="5.000" rx="0" fill="#eceff1" stroke="#555" stroke-width="0.2" />
+<text x="21.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >Hole</text>
+<text x="41.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >X mm</text>
+<text x="57.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >Z mm</text>
+<text x="73.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >Dia mm (drill)</text>
+<text x="107.200" y="137.800" font-size="2.3" fill="#111" text-anchor="start" font-weight="bold" >For</text>
+<rect x="20.000" y="139.200" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >SW1</text>
+<text x="41.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >25.8</text>
+<text x="57.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12 (15/32")</text>
+<text x="107.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Carling 110 toggle</text>
+<rect x="20.000" y="143.400" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >PL1</text>
+<text x="41.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >59.8</text>
+<text x="57.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >17.5 (11/16")</text>
+<text x="107.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Fender-style pilot lamp</text>
+<rect x="20.000" y="147.600" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >P5</text>
+<text x="41.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >111.8</text>
+<text x="57.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >9.5 (3/8")</text>
+<text x="107.200" y="150.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CTS 450 pot</text>
+<rect x="20.000" y="151.800" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >P2</text>
+<text x="41.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >161.8</text>
+<text x="57.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >9.5 (3/8")</text>
+<text x="107.200" y="154.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CTS 450 pot</text>
+<rect x="20.000" y="156.000" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >SW2</text>
+<text x="41.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >203.8</text>
+<text x="57.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >6.4 (1/4")</text>
+<text x="107.200" y="159.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Carling 2M1 mini toggle</text>
+<rect x="20.000" y="160.200" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >P4</text>
+<text x="41.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >245.8</text>
+<text x="57.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >9.5 (3/8")</text>
+<text x="107.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CTS 450 pot</text>
+<rect x="20.000" y="164.400" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >P3</text>
+<text x="41.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >295.8</text>
+<text x="57.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >9.5 (3/8")</text>
+<text x="107.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CTS 450 pot</text>
+<rect x="20.000" y="168.600" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >P1</text>
+<text x="41.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >345.8</text>
+<text x="57.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >9.5 (3/8")</text>
+<text x="107.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CTS 450 pot</text>
+<rect x="20.000" y="172.800" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
+<text x="21.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >J1</text>
+<text x="41.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >395.8</text>
+<text x="57.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
+<text x="73.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >9.5 (3/8")</text>
+<text x="107.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Switchcraft jack</text>
+<line x1="200.000" y1="140.200" x2="300.000" y2="140.200" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
+<line x1="200.000" y1="137.700" x2="200.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="210.000" y1="138.700" x2="210.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="220.000" y1="138.700" x2="220.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="230.000" y1="138.700" x2="230.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="240.000" y1="138.700" x2="240.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="250.000" y1="137.700" x2="250.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="260.000" y1="138.700" x2="260.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="270.000" y1="138.700" x2="270.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="280.000" y1="138.700" x2="280.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="290.000" y1="138.700" x2="290.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<line x1="300.000" y1="137.700" x2="300.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
+<text x="250.000" y="144.200" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" >SCALE CHECK: this bar must measure exactly 100 mm (3.937 in). Print at 100 % / 'actual size'.</text>
+<text x="200.000" y="154.200" font-size="2.6" fill="#333" text-anchor="start" font-weight="normal" >The same hole pattern is used for the 1/8 in wood fascia - see wood_parts.</text>
+<text x="200.000" y="159.200" font-size="2.6" fill="#333" text-anchor="start" font-weight="normal" >Snap off (or file flat) the anti-rotation tabs of the pots.</text>
+</svg>
