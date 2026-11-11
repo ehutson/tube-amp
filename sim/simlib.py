@@ -19,12 +19,13 @@ VALUES = dict(
     # V1b
     R6="100k", R7="1.8k", C3="1u",
     C4="10n", R8="470k", R9="22k", R10="47k",
-    # V2a + cathode follower V2b
+    # V2a (drives the tone stack)
     R11="100k", R12="820",
-    R13="220k",
-    C5="100n", R14="100k", R15="1k",
-    # return / V3a
-    R16="1Meg", R17="10k", R18="100k", R19="1.5k", C6="22u",
+    # AC-coupled cathode follower V2b (after the tone stack) + send divider
+    C22="10n", R39="1Meg", R40="1k", R13="100k",
+    C5="100n", R14="47k", R15="1.5k",
+    # return / V3a (unbypassed) -> MASTER
+    R16="1Meg", R17="10k", R18="100k", R19="2.7k", C6="22n",
     # tone stack
     C7="250p", R20="100k", C8="100n", C9="10n", C20="15n", C21="33n",
     C19="47p",
@@ -77,10 +78,22 @@ R10  n9    g2a   {R10}
 XV2A a2a g2a k2a 12AX7
 R11  b3b   a2a   {R11}
 R12  k2a   0     {R12}
-* cathode follower (DC coupled) - FX send buffer
-XV2B b3b a2a k2b 12AX7
-D1   a2a   k2b   D1N4007
-R13  k2b   0     {R13}
+* tone stack (driven from the V2a plate)
+C7   a2a   tst   {C7}
+R20  a2a   tss   {R20}
+C8   tss   tsb   {C8}
+C9   tss   tsm   {C9}
+{shiftcaps}
+RP2A tst   tso   {{{P2}*(1-{treble})+1}}
+RP2B tso   tsb   {{{P2}*{treble}+1}}
+RP3  tsb   tsm   {{{P3}*{bass}+1}}
+RP4  tsm   0     {{{P4}*{mid}+1}}
+* cathode follower (AC coupled, bootstrapped bias) - FX send buffer
+C22  tso   g2b   {C22}
+XV2B b3b g2b k2b 12AX7
+R39  g2b   tap   {R39}
+R40  k2b   tap   {R40}
+R13  tap   0     {R13}
 C5   k2b   n14   {C5}
 R14  n14   send  {R14}
 R15  send  0     {R15}
@@ -91,19 +104,9 @@ R17  ret   g3a   {R17}
 XV3A a3a g3a k3a 12AX7
 R18  b3    a3a   {R18}
 R19  k3a   0     {R19}
-C6   k3a   0     {C6}
-* tone stack
-C7   a3a   tst   {C7}
-R20  a3a   tss   {R20}
-C8   tss   tsb   {C8}
-C9   tss   tsm   {C9}
-{shiftcaps}
-RP2A tst   tso   {{{P2}*(1-{treble})+1}}
-RP2B tso   tsb   {{{P2}*{treble}+1}}
-RP3  tsb   tsm   {{{P3}*{bass}+1}}
-RP4  tsm   0     {{{P4}*{mid}+1}}
+C6   a3a   p5t   {C6}
 * MASTER pot P5 (1M audio)
-RP5A tso   p5w   {{{P5}*(1-{master})+1}}
+RP5A p5t   p5w   {{{P5}*(1-{master})+1}}
 RP5B p5w   0     {{{P5}*{master}+1}}
 R21  p5w   g3b   {R21}
 XV3B a3b g3b k3b 12AX7
@@ -141,7 +144,6 @@ C17  b4    0     {C17}
 R33  b2    hel   {R33}
 R34  hel   0     {R34}
 C18  hel   0     {C18}
-.model D1N4007 D(IS=7n RS=0.04 N=1.8 BV=1000 CJO=10p TT=5u)
 """
 
 PSU_DC = "VB0 b0 0 DC {b0}\n"

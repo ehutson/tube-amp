@@ -18,7 +18,7 @@ DRILL = {  # hole dia -> shop note
     3.2: "3.2 (1/8\")", 3.5: "3.5 (9/64\")", 3.7: "3.7 (#27 / 9/64\")", 4.0: "4.0 (5/32\")", 4.4: "4.4 (11/64\")",
     4.8: "4.8 (3/16\")", 6.4: "6.4 (1/4\")", 6.5: "6.5 (1/4\")", 9.5: "9.5 (3/8\")", 11.2: "11.2 (7/16\")",
     12.0: "12 (15/32\")", 12.7: "12.7 (1/2\")", 17.5: "17.5 (11/16\")", 19.05: "19 (3/4\")",
-    30.2: "30.2 (1-3/16\")", 41.3: "41.3 (1-5/8\")", 2.95: "2.95 (#32 / 0.116\")", 9.0: "9.0",
+    20.3: "20.3 + key notch", 30.2: "30.2 (1-3/16\")", 41.3: "41.3 (1-5/8\")", 2.95: "2.95 (#32 / 0.116\")", 9.0: "9.0",
 }
 
 
@@ -158,7 +158,12 @@ def wall_template(path, which):
             s.text(x, y + d["hole"] / 2 + 5.5, d["label"], 2.2, "#555")
         note = {"pot": "CTS 450 pot", "jack": "Switchcraft jack" + ("" if front else " in S1029 shoulder washer"),
                 "mini": "Carling 2M1 mini toggle", "pilot": "Fender-style pilot lamp", "toggle": "Carling 110 toggle",
-                "fuse": "Schurter FEF fuse holder (12.7 with 12.0 flat)", "earth": "safety-earth bolt #8-32"}[d["kind"]]
+                "fuse": "Schurter FEF fuse holder (12.7 with 12.0 flat)", "earth": "safety-earth bolt #8-32",
+                "selector": "impedance selector P-H1701 (step drill 13/16 in, file to 20.3; notch up)"}[d["kind"]]
+        if d["kind"] == "selector":      # anti-rotation key: 2 mm wide, hole edge to 22 mm across
+            n = d["notch"]
+            s.rect(x - n / 2, y - d["hole"] / 2 - 1.7, n, 2.2, "#fff", "#000", 0.2)
+            s.circle(x, y, d["bezel"] / 2, "none", "#999", 0.12, dash="1.5 1")
         rows.append((ref, f"{xv:.1f}", f"{G.ZC:.1f}", DRILL.get(d["hole"], f"{d['hole']:g}"), note))
     rows.sort(key=lambda r: float(r[1].split()[0]))
     coord_table(s, ox, oy + G.H + 16, rows, head=("Hole", "X mm", "Z mm", "Dia mm (drill)", "For"))
@@ -168,6 +173,7 @@ def wall_template(path, which):
         s.text(ox + 180, oy + G.H + 41, "Snap off (or file flat) the anti-rotation tabs of the pots.", 2.6, "#333", anchor="start")
     else:
         s.text(ox + 180, oy + G.H + 36, "Jack holes are 7/16 in so the S1029 shoulder washers isolate the jacks from the chassis.", 2.6, "#333", anchor="start")
+        s.text(ox + 180, oy + G.H + 41, "SW3: 20.3 mm round hole plus a 2 mm wide key notch (22.0 mm from the far edge of the hole to the notch tip). Dashed = 24.5 mm bezel.", 2.6, "#333", anchor="start")
     s.save(path)
     return s
 

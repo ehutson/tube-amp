@@ -14,12 +14,12 @@ it is flagged **unverified**.
 | ~5 W, home practice | One 6V6GT, single-ended class A, cathode bias | The textbook 250 V / 45 mA / 5 k point gives 4.5 W; it is the "small Fender" power stage (Champ, Princeton 5F2). |
 | Use the Antek AS-05TC250 | Yes, unchanged | Its 5 V 2 A tap and two 250 V windings are exactly what a 5Y3GT full-wave rectifier needs. |
 | Tube rectifier preferred | 5Y3GT | 5 V / 2 A filament = the tap rating; its ~40 V drop lands the 6V6 at 237 V plate-to-cathode. No compromise with the loop was needed. |
-| Buffered FX loop, unaffected by volume or EQ | Send taken from a cathode follower *before* the tone stack and master | The send level then depends only on the guitar and the GAIN knob. EQ and MASTER sit after the return. |
-| Pedal friendly input and loop | 1 MΩ input, Fender-standard first stage; loop at instrument level (≤0.6 V peak, 1 kΩ source, 1 MΩ return) | Pedals see the same thing they see in front of a Fender amp, at both places. |
+| Buffered FX loop (revised: after the tone stack, ahead of MASTER) | Tone stack driven by V2a; its output is buffered by a cathode follower that feeds the send; MASTER follows the return | The loop sees the fully voiced preamp signal (drive and EQ), and MASTER does not change the send level. The tone controls now do (see §7). |
+| Pedal friendly input and loop | 1 MΩ input, Fender-standard first stage; loop at instrument level (about 1 V peak maximum, 1.5 kΩ source, 1 MΩ return that stays clean to 2 V peak) | Pedals see roughly what they see in front of an amp, at both places. |
 | Sensitive to guitar volume | Three cascaded triodes that each clip gently, not one that clips hard; 47 pF bright cap on GAIN | Clipping starts gradually (see §8) and the top end does not disappear when the guitar is turned down. |
-| Smooth, Fender-like drive; little clean headroom needed | Warm-biased 100 k / 1.5–1.8 k stages, large grid stoppers, bass trimmed before clipping, DC-coupled follower | No cold clippers, no blocking distortion. |
-| Bass / Middle / Treble + adjustable mid scoop | Blackface-value FMV stack, 25 k mid pot, 3-position SHIFT switch on the mid capacitor | Scoop centre 355 / 530 / 845 Hz. |
-| Gain + master | GAIN between stages 1 and 2, MASTER after the tone stack | |
+| Smooth, Fender-like drive; little clean headroom needed | Warm-biased 100 k / 1.5–1.8 k stages, large grid stoppers, bass trimmed before clipping | No cold clippers, no blocking distortion. |
+| Bass / Middle / Treble + adjustable mid scoop | Blackface-value FMV stack, 25 k mid pot, 3-position SHIFT switch on the mid capacitor | Scoop centre 355 / 550 / 870 Hz. |
+| Gain + master | GAIN between stages 1 and 2, MASTER after the loop return | |
 | Tubes centre stage, wood wrap | Five tubes in a row on a bare aluminium "hot deck", toroid hidden inside, wood deck / fascia / cheeks everywhere else | |
 
 Tube complement: 3 × 12AX7, 1 × 6V6GT, 1 × 5Y3GT.
@@ -27,17 +27,26 @@ Tube complement: 3 × 12AX7, 1 × 6V6GT, 1 × 5Y3GT.
 ## 2. Signal path
 
 ```
-INPUT -> V1a -> GAIN -> V1b -> /22 -> V2a -> V2b (cathode follower) -> /101 -> FX SEND
-FX RETURN -> V3a -> BASS/MID/TREBLE + SHIFT -> MASTER -> V3b -> 6V6GT -> 125DSE -> 4 / 8 / 16 ohm
+INPUT -> V1a -> GAIN -> V1b -> /22 -> V2a -> BASS/MID/TREBLE + SHIFT -> V2b (cathode follower) -> /32 -> FX SEND
+FX RETURN -> V3a -> MASTER -> V3b -> 6V6GT -> 125DSE -> 4 / 8 / 16 ohm selector -> 2 speaker jacks
 ```
 
-The return side on its own is a blackface Fender preamp stage, tone stack and volume control feeding a Champ-style
-driver and power tube. The send side is a three-stage overdrive preamp. With nothing plugged into the loop the
+Everything that shapes the sound (three gain stages and the tone stack) sits ahead of the loop; the return side is a
+recovery stage, the MASTER control, and a Champ-style driver and power tube. With nothing plugged into the loop the
 RETURN jack's switch contact normals the send into the return.
 
-Putting the EQ after the loop is what makes the send independent of the tone controls. A side benefit is that the
-EQ then shapes the overdrive (post-distortion EQ), which makes the SHIFT switch much more audible than it would be
-ahead of the clipping stages.
+**Why the loop is here.** The first version of this design took the send ahead of the tone stack so that the EQ could not
+change the send level. The loop was then moved, at the builder's request, to the conventional position: after the tone
+stack, ahead of the master volume. What that changes:
+
+| | Loop before the tone stack (first version) | Loop after the tone stack (this version) |
+|---|---|---|
+| Signal at the send | Overdriven preamp, not yet equalised | Finished preamp sound: drive and EQ |
+| Tone controls | Act on whatever returns from the pedals; do not change the send level | Act before the pedals; change the send level by up to ±10 dB |
+| MASTER | Does not change the send level | Does not change the send level |
+| Extra parts | – | Follower needs its own bias network (C22, R39, R40); return stage loses its bypass capacitor |
+
+The tone stack still follows all of the preamp clipping, so SHIFT and the EQ shape the overdrive exactly as before.
 
 ## 3. The power transformer decides the rectifier
 
@@ -60,7 +69,7 @@ primary resistance 22 Ω per winding.
 floats at B+ potential (that is why the rectifier needs its own winding, and why this transformer makes the tube
 rectifier possible).
 
-**HV current:** 43.3 mA (6V6 cathode) + 1.4 mA (V1) + 1.6 mA (V2) + 1.5 mA (V3) + 0.9 mA (bleeder) = **48.7 mA DC**
+**HV current:** 43.3 mA (6V6 cathode) + 1.4 mA (V1) + 1.8 mA (V2) + 1.3 mA (V3) + 0.9 mA (bleeder) = **48.7 mA DC**
 against a 70 mA winding.
 
 **Total VA (estimate):** heaters 6.3 × 1.5 = 9.5 VA, filament 5 × 2 = 10 VA, HV ≈ 263 V × 0.049 A × ~1.8 (capacitor-input
@@ -87,14 +96,14 @@ Rectifier model: one Child-Langmuir diode per plate fitted to the datasheet poin
 | B+2 | 246 V, 1.2 mV p-p | 6V6 screen, heater elevation divider | R29 1 k, C14 40 µF |
 | B+3 | 237 V | V3 | R30 2.2 k, C15 20 µF |
 | B+4 | 230 V | V2 | R31 2.2 k, C16 20 µF |
-| B+5 | 224 V | V1 | R32 4.7 k, C17 20 µF |
+| B+5 | 223 V | V1 | R32 4.7 k, C17 20 µF |
 
 Checks by hand:
 
 - Choke voltage drop: 48.7 mA × 190 Ω = 9.3 V (simulated 263.3 − 254.1 = 9.2 V).
 - Choke filter at 120 Hz: X_L = 2π·120·10 = 7.54 kΩ, X_C(47 µF) = 28 Ω, attenuation 7540/28 ≈ 267. 10.7 V p-p / 267 = 40 mV p-p
   (simulated 36 mV).
-- R29: (2.2 mA screen + 4.5 mA preamp + 0.9 mA bleeder) × 1 k = 7.6 V. R30: 4.5 mA × 2.2 k = 9.8 V. R31: 2.9 mA × 2.2 k = 6.4 V.
+- R29: (2.2 mA screen + 4.5 mA preamp + 0.9 mA bleeder) × 1 k = 7.6 V. R30: 4.5 mA × 2.2 k = 9.8 V. R31: 3.2 mA × 2.2 k = 7.0 V.
   R32: 1.36 mA × 4.7 k = 6.4 V. All match the table.
 
 **Why a choke.** A single-ended stage has no push-pull hum cancellation, so whatever ripple is on the plate and screen supplies
@@ -112,7 +121,7 @@ B+ capacitors are 500 V parts.
 **Bleeder and heater elevation.** R33 (220 k) and R34 (47 k) from B+2 discharge the filters when the amp is switched off
 (time constant about 45 s, so wait several minutes and measure before touching) and provide
 246 × 47/267 = **+43 V** for the heater centre tap. Elevation reduces heater-to-cathode hum and takes stress off the cathode
-follower, whose cathode sits at 137 V: heater-to-cathode 137 − 43 = 94 V against a 180 V limit for a 12AX7.
+follower, whose cathode sits at 88 V: heater-to-cathode 88 − 43 = 45 V against a 180 V limit for a 12AX7.
 R37/R38 (100 Ω each, on the pilot lamp lugs) form the artificial centre tap of the 6.3 V winding, which has no tap of its own.
 
 **Fuses.** F1 (mains, in the IEC inlet): 50 VA / 120 V = 0.42 A; T 1 A slow-blow rides through the toroid's inrush.
@@ -150,16 +159,17 @@ with about 3 % second harmonic from the load line alone. Driving further, the fu
 
 | Condition (8 Ω load, 440 Hz) | Output |
 |---|---|
-| 5 % THD | 2.7 W |
-| 10 % THD | 3.6 W |
-| Everything on 10 (square wave) | 4.4 W |
+| 5 % THD | 2.9 W |
+| 10 % THD | 3.7 W |
+| Everything on 10 (square wave) | 4.9 W |
 
-So this is honestly a "4 W clean-ish, 4.5 W flat-out" amplifier at 120 V mains. That is what a 250 V winding and a 5Y3 give.
+So this is honestly a "3 W clean, 4 W clean-ish, 5 W flat-out" amplifier at 120 V mains. That is what a 250 V winding and a 5Y3 give.
 If you want the full 5 W, see §12.
 
 **Output transformer.** Hammond 125DSE: 10 W, 70 mA maximum DC, primary 126.5 Ω, universal secondary. For a 5 k primary the
-connections are BLU–BRN primary, BLK common, GRN 4 Ω, YEL 8 Ω, WHT 16 Ω (ORG unused). All three speaker impedances are brought
-out to jacks so a 2×12 can be wired any way. The smaller 125CSE (60 mA) would also work; the DSE has more margin over the
+connections are BLU–BRN primary, BLK common, GRN 4 Ω, YEL 8 Ω, WHT 16 Ω (ORG unused). The three taps go to a rotary selector
+(SW3) whose common feeds two speaker jacks wired in parallel, so a 2×12 can be wired any way and two cabinets can be connected
+(see "Speaker outputs" below). The smaller 125CSE (60 mA) would also work; the DSE has more margin over the
 43 mA idle current and a bigger core. Hammond rates the series 100 Hz–15 kHz ±1 dB; the low-E fundamental (82 Hz) is therefore
 slightly rolled off, as in every small single-ended amp. The simulation assumes 14 H primary inductance, back-calculated
 from that rating (**assumption**; Hammond's own 1 kHz small-signal figure is 4.5 H).
@@ -167,8 +177,15 @@ from that rating (**assumption**; Hammond's own 1 kHz small-signal figure is 4.5
 **Grid and screen.** R25 (220 k) is the grid leak, well under the 500 k maximum for cathode bias. R26 (5.6 k) at the socket stops
 parasitic oscillation and limits grid current when the stage is overdriven. R28 (470 Ω, 2 W) does the same for the screen.
 
+**Speaker outputs.** SW3 is a single-pole, three-position selector rated 6.3 A / 250 VAC (data sheet); the largest speaker
+current here is √(5 W / 4 Ω) = 1.1 A rms. J4 and J5 are in parallel, so two cabinets see the same voltage and the amplifier
+sees their impedances in parallel: set SW3 to the combined value (two 16 Ω cabinets → 8 Ω, two 8 Ω cabinets → 4 Ω; one cabinet →
+its own impedance). The selector is not a make-before-break switch, so change it only with the amp off or MASTER at zero: a
+pentode output stage must never run without a load. The sleeves and the black common lead are grounded.
+
 **Negative feedback.** R24 (22 k) from the 8 Ω tap to V3b's unbypassed cathode gives 6.8 dB of feedback (simulated), as in a 5F1
-Champ. It lowers the output impedance a little and roughly halves residual hum. Lift one end of R24 for a looser,
+Champ. It is taken from the yellow lead at the selector lug, not from the jacks, so the feedback is the same whichever
+impedance is selected. R24 sits on V3's socket (pin 8) so the wire from the selector does not have to cross the board. It lowers the output impedance a little and roughly halves residual hum. Lift one end of R24 for a looser,
 louder amp. If the amp howls at first switch-on the feedback is positive: swap the BLU and BRN primary leads.
 
 ## 6. Preamp stages
@@ -182,10 +199,10 @@ the plate resistor in parallel with whatever follows.
 |---|---|---|---|---|---|---|---|
 | V1a input | 224 V | 153 V | 1.07 V | 0.71 mA | 1.5 k / 22 µF | 58 | Fender first stage |
 | V1b drive 1 | 224 V | 159 V | 1.17 V | 0.65 mA | 1.8 k / 1 µF | 52 above 190 Hz, 29 below | partial bypass |
-| V2a drive 2 | 230 V | 136 V | 0.77 V | 0.94 mA | 820 Ω / none | 42 | soft-clipping stage |
-| V2b follower | 230 V | – | 137 V | 0.62 mA | 220 k load | 0.98 | DC coupled to V2a |
-| V3a return | 237 V | 161 V | 1.13 V | 0.75 mA | 1.5 k / 22 µF | 58 (into the stack) | blackface stage |
-| V3b driver | 237 V | 159 V | 1.18 V | 0.78 mA | 1.5 k / none | 24 open loop, 11 with NFB | feedback summing point |
+| V2a drive 2 / tone driver | 230 V | 136 V | 0.77 V | 0.94 mA | 820 Ω / none | 28 (into the stack) | soft-clipping stage |
+| V2b send follower | 230 V | – | 88 V | 0.87 mA | 1 k bias + 100 k load | 0.97 | AC coupled, bootstrapped grid leak |
+| V3a return | 237 V | 182 V | 1.48 V | 0.55 mA | 2.7 k / none | 20 | clean to 2 V peak in |
+| V3b driver | 237 V | 159 V | 1.09 V | 0.78 mA | 1.5 k / none | 24 open loop, 11 with NFB | feedback summing point |
 
 **V1a.** R1 (1 M) sets the input impedance pedals and pickups expect. R2 (33 k) with the stage's Miller capacitance
 (1.6 pF + 59 × 1.7 pF ≈ 100 pF plus wiring) rolls off at about 1/(2π · 33 k · 110 pF) = 44 kHz: radio stays out, the guitar is
@@ -199,57 +216,91 @@ treble from being lost in the pot's own resistance and V1b's Miller capacitance 
 **V1b.** R5 (100 k) right at the grid softens grid-current clipping and prevents blocking distortion. C3 is only 1 µF: with
 R_k ∥ (r_a + R_L)/(µ + 1) = 1.8 k ∥ 1.63 k = 860 Ω that puts the bypass corner at 190 Hz, so bass below that gets 5 dB less gain.
 Together with C2 and C4 this trims the low end *before* it is clipped, which is the difference between a smooth overdrive and a
-flabby one. The tone stack after the loop puts the bass back.
+flabby one. The tone stack that follows the clipping stages puts the bass back.
 
 **Inter-stage divider.** R8 / R9 = 470 k / 22 k divides by 22.4 (−27 dB). V1b can swing about ±60 V; V2a clips at about ±1.2 V.
 The divider is chosen so that V2a reaches its limit just before V1b reaches its own, so the two stages share the work and neither
 is ever driven far into cut-off. C4 (10 nF) with 492 k is a 32 Hz high-pass.
 
-**V2a and the follower.** V2a's cathode is unbypassed (local feedback: softer knee, gain 42). Its plate is DC-coupled to V2b's grid.
-The follower's cathode sits a fraction of a volt above its grid, so on large positive swings the follower draws grid current
-through V2a's plate load and rounds the peak: the tweed Bassman mechanism, and a large part of why the drive is smooth.
-D1 (1N4007) stops the follower's grid from being dragged hundreds of volts positive of its cold cathode during warm-up.
-R13 (220 k) keeps the follower current low so its plate has enough voltage across it.
+**V2a.** The cathode is unbypassed (local feedback: softer knee). Its plate drives the tone stack directly, as the second
+stage does in a blackface Fender. Loaded by the stack its gain is 28; its output impedance is about
+100 k ∥ (r_a + (µ+1)·R12) = 100 k ∥ 148 k = 60 kΩ, a little higher than the 38 kΩ of a bypassed Fender stage.
+
+**V2b, the send follower.** The tone stack's output (the TREBLE wiper) is a high-impedance point, 100 kΩ or more
+at some settings, and cannot drive a cable. V2b buffers it. Because the wiper sits at 0 V DC the follower has to be
+AC-coupled and biased on its own:
+
+- C22 (10 nF) couples the wiper to the grid.
+- R40 (1 k) between cathode and the tap sets the bias: I = V_gk / R40 ≈ 0.87 V / 1 k = 0.87 mA.
+- R13 (100 k) from the tap to ground is the load: the cathode sits at 0.87 mA × 101 k = 88 V, leaving 142 V across the tube.
+- R39 (1 M) returns the grid to the tap, not to ground. The tap follows the signal (gain 0.97), so only 3 % of the signal
+  appears across R39 and the stack sees more than 20 MΩ. The tone stack is therefore loaded less than in a Fender, where
+  it works into a 1 M volume pot.
+
+The follower passes about ±30 V cleanly. On the negative half-cycle it can only pull down as far as its 0.87 mA standing
+current allows into 100 k ∥ 48.5 k, about −28 V; beyond that it rounds off. That only happens with GAIN near maximum
+and the tone controls well above 5, where the signal is already a clipped waveform.
+
+D1, the protection diode of the first version's DC-coupled follower, is gone: the grid is now tied to its own cathode
+through R39 and R40 and cannot be pulled away from it at switch-on.
+
+**V3a, return recovery.** R19 (2.7 k) is not bypassed. That sets the gain to
+µ·R_L / (R_L + r_a + (µ+1)·R19) = 100 × 91 k / (91 k + 65 k + 273 k) ≈ 21 (simulated 20) and gives the return a wide
+linear range: simulated distortion is 0.5 % at 0.3 V peak, 1.6 % at 1 V and 3.8 % at 2 V. The gain of 20 makes up most
+of the 30 dB lost in the send divider. C6 (22 nF) into the 1 M MASTER pot is a 7 Hz high-pass.
 
 ## 7. The effects loop
 
-- **Send level.** V2a's plate cannot swing more than about ±60 V. C5 / R14 / R15 divide the follower's output by 101, so the send
-  can never exceed about **±0.6 V** however the amp is set (simulated 0.58–0.77 V peak at full drive). Clean playing is 30–200 mV.
-  That is guitar level; no pedal will be overloaded.
-- **Send impedance.** R15 ∥ (R14 + follower) ≈ **1 kΩ**. With 5 m of cable (≈ 500 pF) the corner is 320 kHz.
-- **Independence.** The send is taken before BASS, MIDDLE, TREBLE, SHIFT and MASTER. None of them can change it.
-- **Return.** 1 MΩ (R16), then V3a with the same headroom as the amp's own input (±1.1 V).
+- **Send level.** C5 / R14 / R15 divide the follower's output by 32. With the tone controls at 5 the send peaks at about
+  **1 V** with GAIN at 10 and a hot input (simulated 0.8–1.0 V); with every tone control at 10 it can reach 1.5 V. Clean
+  playing is 10–200 mV. That is guitar level; pedals that are happy in front of an amp are happy here.
+- **Send impedance.** R15 ∥ (R14 + follower) ≈ **1.5 kΩ**. With 5 m of cable (≈ 500 pF) the corner is above 200 kHz.
+- **What changes the send level.** GAIN and the guitar, as before, and now also BASS, MIDDLE, TREBLE and SHIFT: turning one
+  tone control from 5 to 10 raises the level in its band by about 3 dB (MIDDLE), 7 dB (BASS, at 82 Hz) or 12 dB (TREBLE, at 5 kHz),
+  and with all three at 0 the stack passes
+  almost nothing (that is how a Fender stack behaves). MASTER does not affect the send; it is after the return.
+- **Return.** 1 MΩ (R16), then V3a, clean up to about 2 V peak (see §6).
 - **Normalling.** J3's switch contact carries the send to the return when nothing is plugged into RETURN. The SEND jack is always
-  live, so it doubles as a tuner or recording output.
-- C5 (100 nF) with 101 k is a 16 Hz high-pass.
+  live, so it doubles as a tuner or recording output that carries the complete preamp sound.
+- C5 (100 nF) with 48.5 k is a 33 Hz high-pass.
 
-Because the return side has the gain of a complete small amplifier, noise from pedals in the loop is amplified as it
-would be in front of an amp. That is the price of an instrument-level loop; a line-level loop would be quieter but would
-overload pedals.
+The return side has a gain of 177 to the speaker with MASTER at 10, so noise from pedals in the loop is amplified much as it
+would be in front of a clean amp; in normal use MASTER is well below 10 and attenuates that noise with the signal.
+That is the price of an instrument-level loop; a line-level loop would be quieter but would overload pedals.
+
+**Stability.** V2b (before the loop) and V3a/V3b (after it) are in different bottles, and the follower's grid lead and
+the tone-stack output are shielded, so the 45 dB of gain after the return cannot couple back into the high-impedance
+tone-stack output.
 
 ## 8. Gain structure and touch response
 
 | | Small-signal gain |
 |---|---|
-| Input to send, GAIN at 10 | 34.9 dB (× 56) |
-| Return to speaker (8 Ω), tone controls at 5, MASTER at 10 | 37.5 dB (× 75) |
+| Input to send, GAIN at 10, tone controls at 5 | 27.6 dB (× 24) |
+| Return to speaker (8 Ω), MASTER at 10 | 44.9 dB (× 177) |
+
+The product of the two is the same as in the first version (the tone stack's loss simply moved from the return side to the
+send side), so the amp as a whole has the same gain and the same feel.
 
 ![touch](img/preamp_touch.png)
 
-Send signal for a 330 Hz input (simulated):
+Send signal for a 330 Hz input, tone controls at 5 (simulated):
 
 | GAIN | 20 mV in | 50 mV in | 150 mV in | 400 mV in |
 |---|---|---|---|---|
-| 3 | 31 mV, 0.1 % THD | 77 mV, 0.2 % | 0.23 V, 0.7 % | 0.51 V, 12 % |
-| 6 | 0.21 V, 0.8 % | 0.48 V, 6 % | 0.60 V, 34 % | 0.56 V, 42 % |
-| 10 | 0.58 V, 26 % | 0.64 V, 43 % | 0.73 V, 57 % | 0.77 V, 60 % |
+| 3 | 12 mV, 0.1 % THD | 29 mV, 0.2 % | 88 mV, 0.6 % | 0.22 V, 2.8 % |
+| 6 | 79 mV, 0.5 % | 0.19 V, 1.8 % | 0.41 V, 26 % | 0.47 V, 53 % |
+| 10 | 0.34 V, 12 % | 0.45 V, 42 % | 0.55 V, 71 % | 0.77 V, 80 % |
+
+The THD figures at high drive are larger than a listener would expect because the tone stack, which now sits ahead of the send,
+attenuates the 330 Hz fundamental more than its harmonics.
 
 Read across a row to see what the guitar's volume knob does: at GAIN 6 a single coil played hard (150 mV) is well into overdrive,
 and rolling the guitar back to a third of that is nearly clean. Distortion rises gradually over a 20 dB range of input level
 rather than switching on. With GAIN at 3 the preamp is clean for anything short of a boosted humbucker, and any overdrive then
 comes from the 6V6 when MASTER is high.
 
-With MASTER at 10 and a clean preamp, about 0.12 V at the return drives the power stage to full output.
+With MASTER at 10 and a clean preamp, about 40 mV peak at the return drives the power stage to its 5 % THD point.
 
 ![freq](img/freq.png)
 
@@ -258,15 +309,15 @@ With MASTER at 10 and a clean preamp, about 0.12 V at the return drives the powe
 ![tone](img/tonestack.png)
 
 Fender AB763 values: slope resistor R20 100 k, treble C7 250 pF, bass C8 100 nF, 250 k treble and bass pots, driven directly from
-V3a's plate (source impedance ≈ 38 k, as in the original). Two changes:
+V2a's plate (source impedance ≈ 60 k; 38 k in the original, which shifts the curves only slightly). Two changes:
 
 - **MIDDLE is 25 k** instead of 10 k (6.8 k fixed in many Fenders). At 10 the scoop is only 6–7 dB deep; at 0 it is a deep notch.
 - **SHIFT** changes the mid capacitor. C9 (10 nF) is always in circuit; the switch adds C20 (15 nF) and then C21 (33 nF).
 
 | SHIFT | Mid capacitance | Scoop centre (simulated, Mid 3) |
 |---|---|---|
-| HI | 10 nF | 845 Hz |
-| MID | 25 nF | 530 Hz |
+| HI | 10 nF | 870 Hz |
+| MID | 25 nF | 550 Hz |
 | LO | 58 nF | 355 Hz |
 
 LO is the classic blackface scoop. HI moves the dip up towards 800–900 Hz, which fattens the low mids and sounds closer to a
@@ -276,7 +327,8 @@ there is no voltage across the open contacts.
 A three-position switch was chosen over a pot because the stack has no single component that moves the scoop frequency
 without also changing its depth and the overall level; switching the capacitor does it cleanly.
 
-The stack loses about 18 dB at 1 kHz with the controls at 5; V3a's gain of 58 (35 dB) makes that up.
+From V2a's plate to the TREBLE wiper the stack loses 13.5 dB at 1 kHz with the controls at 5. The plots show the response from
+V2a's grid to the wiper, i.e. including V2a's gain.
 
 ## 10. Heaters, grounding and hum
 
@@ -289,8 +341,9 @@ The stack loses about 18 dB at 1 kHz with the controls at 5; V3a's gain of 58 (3
   same bolt.
 - The toroid sits at the far end of the chassis from V1 and inside the chassis, where its (already small) stray field is
   shielded from the tubes by the aluminium deck.
-- The four high-impedance grid runs (input jack to V1a, GAIN to V1b, RETURN to V3a, MASTER to V3b) are shielded cable, shield
-  grounded at the pot or jack end only. With three in-phase gain stages in a row this is what keeps the preamp stable.
+- Six high-impedance runs are shielded cable with the shield grounded at one end only: input jack to V1a, GAIN to V1b,
+  TREBLE wiper to C22, V2 pin 7 to the board (follower grid), RETURN to V3a, MASTER to V3b. With three in-phase gain stages
+  in a row, and a loop return with 45 dB of gain behind it, this is what keeps the amplifier stable.
 
 Estimated hum: 36 mV p-p on the plate supply is attenuated by the pentode's plate resistance working against the load
 (5 k / (≈50 k + 5 k)), and 1.2 mV p-p on the screen is multiplied by the screen transconductance. Both are more than 60 dB
@@ -324,8 +377,10 @@ below full output before feedback. This is an estimate, not a measurement.
 ## 13. Verification done, and what is not verified
 
 - The KiCad schematic passes ERC with no violations, and its netlist was compared automatically with the simulated netlist:
-  all 57 shared resistors and capacitors connect the same nodes.
-- Both turret-board layouts were checked the same way: every part on a board sits between the two nets it has in the simulation.
+  of the 59 shared resistors and capacitors, 57 trace to the same nodes automatically and the other two (C20, which the schematic
+  routes through the SHIFT switch, and R21, which hangs on the MASTER wiper) were checked by hand. The same check found and
+  removed a short between the 8 Ω and 16 Ω taps in an earlier draft of the selector drawing.
+- Both turret-board layouts were checked the same way: all 39 board-mounted parts sit between the two nets they have in the simulation.
 - The 6V6 model reproduces the datasheet point (250 V, 250 V, −12.5 V → 44.8 mA vs 45 mA).
 - **Not verified:** nothing has been built or measured. The tube models are behavioural; grid-current and overdrive behaviour in
   particular are approximations. The output transformer's inductance is assumed. Sound is a matter of taste and of the speaker.

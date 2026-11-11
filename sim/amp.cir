@@ -34,24 +34,9 @@ R10  n9    g2a   47k
 XV2A a2a g2a k2a 12AX7
 R11  b3b   a2a   100k
 R12  k2a   0     820
-* cathode follower (DC coupled) - FX send buffer
-XV2B b3b a2a k2b 12AX7
-D1   a2a   k2b   D1N4007
-R13  k2b   0     220k
-C5   k2b   n14   100n
-R14  n14   send  100k
-R15  send  0     1k
-* FX loop: send normalled to return
-VLOOP send ret DC 0
-R16  ret   0     1Meg
-R17  ret   g3a   10k
-XV3A a3a g3a k3a 12AX7
-R18  b3    a3a   100k
-R19  k3a   0     1.5k
-C6   k3a   0     22u
-* tone stack
-C7   a3a   tst   250p
-R20  a3a   tss   100k
+* tone stack (driven from the V2a plate)
+C7   a2a   tst   250p
+R20  a2a   tss   100k
 C8   tss   tsb   100n
 C9   tss   tsm   10n
 * SHIFT switch SW2: position 1
@@ -62,9 +47,26 @@ RP2A tst   tso   {250k*(1-0.5)+1}
 RP2B tso   tsb   {250k*0.5+1}
 RP3  tsb   tsm   {250k*0.5+1}
 RP4  tsm   0     {25k*0.5+1}
+* cathode follower (AC coupled, bootstrapped bias) - FX send buffer
+C22  tso   g2b   10n
+XV2B b3b g2b k2b 12AX7
+R39  g2b   tap   1Meg
+R40  k2b   tap   1k
+R13  tap   0     100k
+C5   k2b   n14   100n
+R14  n14   send  47k
+R15  send  0     1.5k
+* FX loop: send normalled to return
+VLOOP send ret DC 0
+R16  ret   0     1Meg
+R17  ret   g3a   10k
+XV3A a3a g3a k3a 12AX7
+R18  b3    a3a   100k
+R19  k3a   0     2.7k
+C6   a3a   p5t   22n
 * MASTER pot P5 (1M audio)
-RP5A tso   p5w   {1Meg*(1-0.3)+1}
-RP5B p5w   0     {1Meg*0.3+1}
+RP5A p5t   p5w   {1Meg*(1-0.1)+1}
+RP5B p5w   0     {1Meg*0.1+1}
 R21  p5w   g3b   10k
 XV3B a3b g3b k3b 12AX7
 R22  b3    a3b   100k
@@ -109,7 +111,6 @@ C17  b4    0     20u
 R33  b2    hel   220k
 R34  hel   0     47k
 C18  hel   0     22u
-.model D1N4007 D(IS=7n RS=0.04 N=1.8 BV=1000 CJO=10p TT=5u)
 
 VIN in 0 DC 0 AC 1 SIN(0 0.1 440)
 * --- analyses (uncomment one block) ---

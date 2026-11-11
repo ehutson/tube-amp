@@ -2,7 +2,7 @@
 
 Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; their prices are estimates and are included in the total.
 
-**Estimated total: $652** (of which $125 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
+**Estimated total: $677** (of which $127 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
 
 
 ## Tubes
@@ -45,6 +45,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | P4 | 1 | CTS 450 pot 25k linear | AP | [R-VC25KL-M](https://www.amplifiedparts.com/products/potentiometer-cts-linear-solid-shaft) | 5.25 |  | yes |
 | SW1 | 1 | Carling 110-63 SPST toggle 3 A 250 VAC | AP | [P-H495](https://www.amplifiedparts.com/products/toggle-switch-carling-spst-replacement-fender) | 6.45 |  | yes |
 | SW2 | 1 | Carling 2M1-DP6 mini toggle DPDT ON-ON-ON | AP | [P-H542](https://www.amplifiedparts.com/products/mini-toggle-switch-carling-dpdt-solder-lug-0) | 5.69 |  | yes |
+| SW3 | 1 | Rotary impedance selector 4/8/16 ohm, 1 pole 3 position, 6.3 A 250 VAC, screwdriver slot, 20.3 mm keyed hole | AP | [P-H1701](https://www.amplifiedparts.com/products/switch-rotary-impedance-selector-3-position) | 23.95 |  | yes |
 | PL1 | 1 | Fender-style pilot lamp holder | AP | [P-L124-P](https://www.amplifiedparts.com/products/dial-lamp-fender-style-premium-pilot-assembly) | 7.89 |  | yes |
 | PL1 | 1 | Jewel, amber | AP | [P-L117](https://www.amplifiedparts.com/products/jewel-fender-style-lamps-bulbs) | 3.39 |  | yes |
 | PL1 | 1 | #47 lamp 6.3 V 0.15 A | AP | [P-47](https://www.amplifiedparts.com/products/dial-lamp-47-t-3-14-63v-015a-bayonet-base) | 4.85 | pack of 10 | yes |
@@ -56,9 +57,9 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 |---|---|---|---|---|---|---|---|
 | J1 | 1 | Switchcraft L12A (long bushing, shunt) | AP | [W-SC-L12A](https://www.amplifiedparts.com/products/jack-switchcraft-12a-mono-open-frame-shunt-tip) | 3.45 |  | yes |
 | J3 | 1 | Switchcraft 12A (shunt) | AP | [W-SC-12A](https://www.amplifiedparts.com/products/jack-switchcraft-12a-mono-open-frame-shunt-tip) | 3.29 |  | yes |
-| J2 J4 J5 J6 | 4 | Switchcraft 11 mono jack | AP | [W-SC-11](https://www.amplifiedparts.com/products/jack-switchcraft-11-mono-open-frame-open-circuit) | 2.59 |  | yes |
-| J2-J6 | 5 | Switchcraft S1029 insulating shoulder washer | AP | [W-SC-S1029](https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels) | 0.89 |  | yes |
-| J2-J6 | 5 | Switchcraft S1028 flat insulating washer | AP | [W-SC-S1028](https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels) | 0.89 | price assumed = S1029 | no |
+| J2 J4 J5 | 3 | Switchcraft 11 mono jack | AP | [W-SC-11](https://www.amplifiedparts.com/products/jack-switchcraft-11-mono-open-frame-open-circuit) | 2.59 |  | yes |
+| J2-J5 | 4 | Switchcraft S1029 insulating shoulder washer | AP | [W-SC-S1029](https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels) | 0.89 |  | yes |
+| J2-J5 | 4 | Switchcraft S1028 flat insulating washer | AP | [W-SC-S1028](https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels) | 0.89 | price assumed = S1029 | no |
 
 ## Mains
 
@@ -78,24 +79,18 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | C13 | 1 | 47 uF 500 V axial (F&T), 20.8 x 35.8 mm | AP | [C-ET47-500-FT](https://www.amplifiedparts.com/products/capacitor-ft-500v-type-axial-lead) | 8.45 |  | yes |
 | C14-C17 | 1 | JJ can 40/20/20/20 uF 500 V, 40 mm dia | AP | [C-EC40-20X3-500](https://www.amplifiedparts.com/products/capacitor-jj-electronics-500v-40202020-f-electrolytic) | 20.45 |  | yes |
 | C14-C17 | 1 | Can clamp 1.5 in | AP | [S-H128](https://www.amplifiedparts.com/products/capacitor-clamp-15-diameter-vertical-mounting) | 3.95 |  | yes |
-| C1 C6 | 2 | 22 uF 50 V axial | AP | [C-ET22-50](https://www.amplifiedparts.com/products/capacitor-50v-axial-lead-electrolytic) | 0.59 |  | yes |
+| C1 | 1 | 22 uF 50 V axial | AP | [C-ET22-50](https://www.amplifiedparts.com/products/capacitor-50v-axial-lead-electrolytic) | 0.59 |  | yes |
 | C3 | 1 | 1 uF 50 V axial | AP | [C-ET1-50](https://www.amplifiedparts.com/products/capacitor-50v-axial-lead-electrolytic) | 0.45 |  | yes |
 | C11 | 1 | 47 uF 63 V axial (Vishay BC 021) | AP | [C-BC-47-63](https://www.amplifiedparts.com/products/capacitor-vishay-bc-electrolytic-021-asm-series-axial-lead) | 3.95 |  | yes |
 | C18 | 1 | 22 uF 160 V axial | AP | [C-ET22-160](https://www.amplifiedparts.com/products/capacitor-160v-axial-lead-electrolytic) | 0.95 |  | yes |
 | C2 | 1 | 4.7 nF 630 V film | AP | [C-TD0047-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.65 |  | yes |
-| C4 C9 | 2 | 10 nF 630 V film | AP | [C-TD01-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.69 |  | yes |
+| C4 C9 C22 | 3 | 10 nF 630 V film | AP | [C-TD01-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.69 |  | yes |
 | C20 | 1 | 15 nF 630 V film | AP | [C-TD015-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.69 |  | yes |
-| C10 | 1 | 22 nF 630 V film | AP | [C-TD022-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.69 |  | yes |
+| C6 C10 | 2 | 22 nF 630 V film | AP | [C-TD022-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.69 |  | yes |
 | C21 | 1 | 33 nF 630 V film | AP | [C-TD033-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.69 |  | yes |
 | C5 C8 | 2 | 100 nF 630 V film | AP | [C-TD1-630](https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular) | 0.85 |  | yes |
 | C7 | 1 | 250 pF 500 V silver mica | AP | [C-SM250](https://www.amplifiedparts.com/products/capacitor-500v-silver-mica-5) | 0.95 |  | yes |
 | C19 | 1 | 47 pF 500 V silver mica | AP | [C-SM47](https://www.amplifiedparts.com/products/capacitor-500v-silver-mica-5) | 0.75 |  | yes |
-
-## Semiconductor
-
-| Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
-|---|---|---|---|---|---|---|---|
-| D1 | 1 | 1N4007 | AP | [P-Q1N4007](https://www.amplifiedparts.com/products/diode-general-purpose-rectifier-1a-1n400x) | 0.35 |  | yes |
 
 ## Resistors
 
@@ -105,23 +100,24 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R27 | 1 | 270R 3 W Vishay PR03 | AP | [R-PR03-270](https://www.amplifiedparts.com/products/resistor-pr03-vishay-bc-3-watt-power-metal-film) | 3.15 |  | yes |
 | R28 | 1 | 470R 2 W Vishay PR02 (500 V) | AP | [R-PR02-470](https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film) | 2.50 |  | yes |
 | R12 | 1 | 820R 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-820](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R15 | 1 | 1k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-1K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R29 | 1 | 1k 2 W Vishay PR02 (500 V) | AP | [R-PR02-1K](https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film) | 2.50 |  | yes |
-| R4 R19 R23 | 1 | 1.5k 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-1D5K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R40 | 1 | 1k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-1K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R4 R15 R23 | 1 | 1.5k 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-1D5K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R7 | 1 | 1.8k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-1D8K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R30 R31 | 2 | 2.2k 2 W Vishay PR02 (500 V) | AP | [R-PR02-2D2K](https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film) | 2.50 |  | yes |
+| R19 | 1 | 2.7k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-2D7K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R32 | 1 | 4.7k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-4D7K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R26 | 1 | 5.6k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-5D6K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R17 R21 | 1 | 10k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-10K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R9 R24 | 1 | 22k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-22K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R2 | 1 | 33k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-33K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R10 | 1 | 47k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R34 | 1 | 47k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R3 R6 R11 R14 R18 R20 R22 | 2 | 100k 1 W Vishay PR01 metal film - 7 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R14 R34 | 1 | 47k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R3 R6 R11 R13 R18 R20 R22 | 2 | 100k 1 W Vishay PR01 metal film - 7 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R5 | 1 | 100k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R13 R25 R33 | 1 | 220k 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-220K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R25 R33 | 1 | 220k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-220K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R8 | 1 | 470k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-470K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R1 R16 | 1 | 1M 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-1M](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R1 R16 R39 | 1 | 1M 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-1M](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R35 R36 | 1 | 10M 1/2 W carbon film (pack of 5) | AP | [R-A10M](https://www.amplifiedparts.com/products/resistors-05-watt-carbon-film-5-tolerance) | 1.32 | pack of 5 | yes |
 
 ## Boards
@@ -129,7 +125,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
 |---|---|---|---|---|---|---|---|
 | - | 1 | 3 mm (1/8 in) G-10 / FR-4 sheet, at least 300 x 160 mm (AP blank black G-10 11-7/8 x 7-1/16 in) | AP | [blank G-10 3 mm](https://www.amplifiedparts.com/products/turrets-0172-long-brass-premium-package-10) | 12.00 | SKU / price not captured | no |
-| - | 9 | Swage turrets for 3 mm board, pack of 10 (80 used) | AP | [S-HTUR-SG-3S](https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards) | 2.29 | pack of 10 | yes |
+| - | 9 | Swage turrets for 3 mm board, pack of 10 (84 used) | AP | [S-HTUR-SG-3S](https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards) | 2.29 | pack of 10 | yes |
 | - | 1 | Turret staking punch + anvil set | AP | [S-T-STAKE-SET](https://www.amplifiedparts.com/products/staking-tool-eyelets-and-turrets) | 13.95 |  | yes |
 | - | 3 | 6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used) | AP | [S-H172](https://www.amplifiedparts.com/products/standoffs-6-32-female-aluminum) | 2.55 | pack of 4 | yes |
 
@@ -152,7 +148,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 |---|---|---|---|---|---|---|---|
 | - | 1 | 22 AWG 600 V PVC hook-up wire, 9 colours x 10 ft | AP | [S-W22V9C](https://www.amplifiedparts.com/products/wire-22-awg-stranded-core-pvc-600v-variety-pack) | 14.95 |  | yes |
 | - | 4 | 20 AWG tinned bus wire, per ft (ground bus, links) | AP | [S-W3817](https://www.amplifiedparts.com/products/wire-bus-20-awg-solid-tinned-copper) | 0.65 | per ft | yes |
-| - | 1 | Single-conductor shielded cable, 1 m (RG-174 or similar) for the 4 grid runs | any | RG-174/U | 3.00 | price approx. | no |
+| - | 1 | Single-conductor shielded cable, 2 m (RG-174 or similar) for the 6 shielded runs | any | RG-174/U | 6.00 | price approx. | no |
 | - | 1 | Heat-shrink assortment, cable ties | any | - | 5.00 | price approx. | no |
 
 ## Wood
@@ -180,20 +176,20 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R10 | 47k | 0.5 W | V2a grid stopper | on V2 socket pin 2 |
 | R11 | 100k | 1 W | V2a plate load | main board |
 | R12 | 820R | 1 W | V2a cathode bias | main board |
-| R13 | 220k | 1 W | V2b cathode-follower load | main board |
-| R14 | 100k | 1 W | FX send divider (top) | main board |
-| R15 | 1k | 1 W | FX send divider (bottom) - sets 1 k send impedance | main board |
+| R13 | 100k | 1 W | V2b cathode-follower load | main board |
+| R14 | 47k | 1 W | FX send divider (top) | main board |
+| R15 | 1.5k | 1 W | FX send divider (bottom) - sets 1.5 k send impedance | on J2 lugs |
 | R16 | 1M | 0.5 W | FX return grid reference | on J3 lugs |
 | R17 | 10k | 0.5 W | V3a grid stopper | on V3 socket pin 2 |
 | R18 | 100k | 1 W | V3a plate load | main board |
-| R19 | 1.5k | 1 W | V3a cathode bias | main board |
-| R20 | 100k | 1 W | Tone-stack slope resistor | main board |
+| R19 | 2.7k | 1 W | V3a cathode bias (unbypassed - sets the return gain) | main board |
+| R20 | 100k | 1 W | Tone-stack slope resistor (from V2a plate) | main board |
 | R21 | 10k | 0.5 W | V3b grid stopper | on V3 socket pin 7 |
 | R22 | 100k | 1 W | V3b plate load | main board |
 | R23 | 1.5k | 1 W | V3b cathode bias (unbypassed, NFB summing point) | main board |
-| R24 | 22k | 1 W | Negative feedback from 8 ohm tap | main board |
+| R24 | 22k | 1 W | Negative feedback from the 8 ohm tap (yellow lead at SW3) | on V3 socket pin 8 |
 | R25 | 220k | 1 W | V4 grid leak | main board |
-| R26 | 5.6k | 0.5 W | V4 grid stopper | on V4 socket pin 1 to 5 |
+| R26 | 5.6k | 0.5 W | V4 grid stopper | on V4 socket pin 5 (free end to the wire from R25) |
 | R27 | 270R | 3 W | V4 cathode bias | power board |
 | R28 | 470R | 2 W | V4 screen stopper | on V4 socket pin 6 to 4 |
 | R29 | 1k | 2 W | B+1 to B+2 dropper | power board |
@@ -206,12 +202,14 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R36 | 10M | 0.5 W | Anti-pop bleeder for C21 | on SW2 lugs 1-2 |
 | R37 | 100R | 0.5 W | Heater artificial centre tap | on pilot lamp lugs |
 | R38 | 100R | 0.5 W | Heater artificial centre tap | on pilot lamp lugs |
+| R39 | 1M | 0.5 W | V2b grid leak (bootstrapped to the cathode tap) | main board |
+| R40 | 1k | 1 W | V2b cathode bias | main board |
 | C1 | 22uF | 50 V axial electrolytic | V1a cathode bypass | main board |
 | C2 | 4.7nF | 630 V film | V1a to GAIN coupling | main board |
 | C3 | 1uF | 50 V axial electrolytic | V1b cathode bypass (partial) | main board |
 | C4 | 10nF | 630 V film | V1b to V2a coupling | main board |
 | C5 | 100nF | 630 V film | Cathode follower to send coupling | main board |
-| C6 | 22uF | 50 V axial electrolytic | V3a cathode bypass | main board |
+| C6 | 22nF | 630 V film | V3a to MASTER coupling | main board |
 | C7 | 250pF | 500 V silver mica | Tone stack treble | main board |
 | C8 | 100nF | 630 V film | Tone stack bass | main board |
 | C9 | 10nF | 630 V film | Tone stack mid (always in circuit) | main board |
@@ -227,7 +225,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | C19 | 47pF | 500 V silver mica | GAIN bright cap | on P1 lugs 3-2 |
 | C20 | 15nF | 630 V film | SHIFT cap (MID + LO) | main board |
 | C21 | 33nF | 630 V film | SHIFT cap (LO) | main board |
-| D1 | 1N4007 | | V2b grid-cathode protection | on V2 socket pin 7 to 8 |
+| C22 | 10nF | 630 V film | Tone stack to V2b grid coupling | main board |
 | P1 | 1M audio | | GAIN | front panel |
 | P2 | 250k audio | | TREBLE | front panel |
 | P3 | 250k audio | | BASS | front panel |
@@ -235,27 +233,28 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | P5 | 1M audio | | MASTER | front panel |
 | SW1 | SPST toggle 3 A 250 VAC | | POWER | front panel |
 | SW2 | DPDT ON-ON-ON mini toggle | | SHIFT (HI / MID / LO) | front panel |
+| SW3 | Rotary selector 1 pole 3 position, 6.3 A | | SPEAKER IMPEDANCE 4 / 8 / 16 ohm | rear panel |
 | PL1 | 6.3 V #47 jewel lamp | | Pilot | front panel |
 | J1 | 1/4 in mono, shunt, long bushing | | INPUT | front panel |
 | J2 | 1/4 in mono | | FX SEND | rear panel (insulated) |
 | J3 | 1/4 in mono, shunt | | FX RETURN | rear panel (insulated) |
-| J4 | 1/4 in mono | | SPEAKER 4 ohm | rear panel (insulated) |
-| J5 | 1/4 in mono | | SPEAKER 8 ohm | rear panel (insulated) |
-| J6 | 1/4 in mono | | SPEAKER 16 ohm | rear panel (insulated) |
+| J4 | 1/4 in mono | | SPEAKER (parallel with J5) | rear panel (insulated) |
+| J5 | 1/4 in mono | | SPEAKER (parallel with J4) | rear panel (insulated) |
 | F1 | T 1 A 250 V 5x20 | | Mains fuse (in IEC inlet) | rear panel |
 | F2 | T 250 mA 250 V 5x20 | | HT fuse (rectifier centre tap) | rear panel |
 | T1 | Antek AS-05TC250 | | Power transformer | inside, on top plate |
 | T2 | Hammond 125DSE | | Output transformer 5k : 4/8/16 | top deck |
 | L1 | Hammond 158M 10 H 100 mA | | Filter choke | top deck |
 | V1 | 12AX7 / ECC83 | | Input + drive 1 | top deck |
-| V2 | 12AX7 / ECC83 | | Drive 2 + FX send follower | top deck |
+| V2 | 12AX7 / ECC83 | | Drive 2 / tone-stack driver + FX send follower | top deck |
 | V3 | 12AX7 / ECC83 | | FX return recovery + driver | top deck |
 | V4 | 6V6GT | | Power tube | top deck |
 | V5 | 5Y3GT | | Rectifier | top deck |
 
 ## Substitutions and sourcing notes
 
-- **C20 / C21** were designed as 12 nF / 27 nF; neither exists as a 630 V axial part at the vendor, so the stocked values 15 nF / 33 nF are used (simulated scoop positions 355 / 530 / 845 Hz).
+- **C20 / C21** were designed as 12 nF / 27 nF; neither exists as a 630 V axial part at the vendor, so the stocked values 15 nF / 33 nF are used (simulated scoop positions 355 / 550 / 870 Hz).
+- **SW3** is the Schurter-type screwdriver-slot selector sold as P-H1701 (data sheet: 6.3 A / 250 VAC, M20 x 1 thread, 20.3 mm hole with a 2 mm key, 24.5 mm bezel, 23 mm deep). The lug-to-position mapping in the drawings (3 = 4 ohm, 2 = 8 ohm, 1 = 16 ohm, 5 = common) is read from the data-sheet diagram - confirm it with a continuity meter before soldering.
 - **R27** 270 ohm is not offered in 5 W cement; the 3 W PR03 part dissipates 0.5 W here.
 - **F2** 250 mA slow and its panel holder are not stocked at AP - order the Littelfuse / Schurter parts from DigiKey or Mouser together with the chassis and IEC inlet.
 - **Film caps**: the AP C-TD '630 V metal film tubular' series is listed as tubular; if you prefer a known axial series, Mallory 150 (C-MD...-630) has every value except 15 nF (use Orange Drop 715P 0.015).

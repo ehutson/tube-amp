@@ -15,15 +15,16 @@ Controls,P2 P3,2,CTS 450 pot 250k audio,AP,R-VC250KA-M,5.25,,yes,https://www.amp
 Controls,P4,1,CTS 450 pot 25k linear,AP,R-VC25KL-M,5.25,,yes,https://www.amplifiedparts.com/products/potentiometer-cts-linear-solid-shaft
 Controls,SW1,1,Carling 110-63 SPST toggle 3 A 250 VAC,AP,P-H495,6.45,,yes,https://www.amplifiedparts.com/products/toggle-switch-carling-spst-replacement-fender
 Controls,SW2,1,Carling 2M1-DP6 mini toggle DPDT ON-ON-ON,AP,P-H542,5.69,,yes,https://www.amplifiedparts.com/products/mini-toggle-switch-carling-dpdt-solder-lug-0
+Controls,SW3,1,"Rotary impedance selector 4/8/16 ohm, 1 pole 3 position, 6.3 A 250 VAC, screwdriver slot, 20.3 mm keyed hole",AP,P-H1701,23.95,,yes,https://www.amplifiedparts.com/products/switch-rotary-impedance-selector-3-position
 Controls,PL1,1,Fender-style pilot lamp holder,AP,P-L124-P,7.89,,yes,https://www.amplifiedparts.com/products/dial-lamp-fender-style-premium-pilot-assembly
 Controls,PL1,1,"Jewel, amber",AP,P-L117,3.39,,yes,https://www.amplifiedparts.com/products/jewel-fender-style-lamps-bulbs
 Controls,PL1,1,#47 lamp 6.3 V 0.15 A,AP,P-47,4.85,pack of 10,yes,https://www.amplifiedparts.com/products/dial-lamp-47-t-3-14-63v-015a-bayonet-base
 Controls,-,5,"Chicken-head knob, set screw, 1/4 in shaft",AP,P-K300,1.35,,yes,https://www.amplifiedparts.com/products/knob-chicken-head-set-screw-brass-inset
 Jacks,J1,1,"Switchcraft L12A (long bushing, shunt)",AP,W-SC-L12A,3.45,,yes,https://www.amplifiedparts.com/products/jack-switchcraft-12a-mono-open-frame-shunt-tip
 Jacks,J3,1,Switchcraft 12A (shunt),AP,W-SC-12A,3.29,,yes,https://www.amplifiedparts.com/products/jack-switchcraft-12a-mono-open-frame-shunt-tip
-Jacks,J2 J4 J5 J6,4,Switchcraft 11 mono jack,AP,W-SC-11,2.59,,yes,https://www.amplifiedparts.com/products/jack-switchcraft-11-mono-open-frame-open-circuit
-Jacks,J2-J6,5,Switchcraft S1029 insulating shoulder washer,AP,W-SC-S1029,0.89,,yes,https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels
-Jacks,J2-J6,5,Switchcraft S1028 flat insulating washer,AP,W-SC-S1028,0.89,price assumed = S1029,no,https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels
+Jacks,J2 J4 J5,3,Switchcraft 11 mono jack,AP,W-SC-11,2.59,,yes,https://www.amplifiedparts.com/products/jack-switchcraft-11-mono-open-frame-open-circuit
+Jacks,J2-J5,4,Switchcraft S1029 insulating shoulder washer,AP,W-SC-S1029,0.89,,yes,https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels
+Jacks,J2-J5,4,Switchcraft S1028 flat insulating washer,AP,W-SC-S1028,0.89,price assumed = S1029,no,https://www.amplifiedparts.com/products/washer-switchcraft-s1029-shoulder-insulating-panels
 Mains,J7,1,Schurter 6200.2300 IEC C14 inlet with 5x20 fuse drawer,Mouser,693-6200.2300,4.38,,no,https://www.schurter.com/en/datasheet/typ_6200.pdf
 Mains,F1,1,Fuse 1 A slow 5x20 250 V,AP,F-ZGMD-S1,6.75,pack of 5,yes,https://www.amplifiedparts.com/products/fuse-slow-blow-250v-miniature-gmd-type-5mm-x-20mm
 Mains,F2,2,Fuse 250 mA slow 5x20 250 V (Littelfuse 218 series),DigiKey / Mouser,0218.250MXP,1.00,price approx.,no,https://www.digikey.com/en/products/detail/littelfuse-inc/0218-250MXP/777586
@@ -33,43 +34,43 @@ Capacitors,C12,1,"22 uF 500 V axial (F&T), 17.8 x 37.8 mm",AP,C-ET22-500-FT,4.65
 Capacitors,C13,1,"47 uF 500 V axial (F&T), 20.8 x 35.8 mm",AP,C-ET47-500-FT,8.45,,yes,https://www.amplifiedparts.com/products/capacitor-ft-500v-type-axial-lead
 Capacitors,C14-C17,1,"JJ can 40/20/20/20 uF 500 V, 40 mm dia",AP,C-EC40-20X3-500,20.45,,yes,https://www.amplifiedparts.com/products/capacitor-jj-electronics-500v-40202020-f-electrolytic
 Capacitors,C14-C17,1,Can clamp 1.5 in,AP,S-H128,3.95,,yes,https://www.amplifiedparts.com/products/capacitor-clamp-15-diameter-vertical-mounting
-Capacitors,C1 C6,2,22 uF 50 V axial,AP,C-ET22-50,0.59,,yes,https://www.amplifiedparts.com/products/capacitor-50v-axial-lead-electrolytic
+Capacitors,C1,1,22 uF 50 V axial,AP,C-ET22-50,0.59,,yes,https://www.amplifiedparts.com/products/capacitor-50v-axial-lead-electrolytic
 Capacitors,C3,1,1 uF 50 V axial,AP,C-ET1-50,0.45,,yes,https://www.amplifiedparts.com/products/capacitor-50v-axial-lead-electrolytic
 Capacitors,C11,1,47 uF 63 V axial (Vishay BC 021),AP,C-BC-47-63,3.95,,yes,https://www.amplifiedparts.com/products/capacitor-vishay-bc-electrolytic-021-asm-series-axial-lead
 Capacitors,C18,1,22 uF 160 V axial,AP,C-ET22-160,0.95,,yes,https://www.amplifiedparts.com/products/capacitor-160v-axial-lead-electrolytic
 Capacitors,C2,1,4.7 nF 630 V film,AP,C-TD0047-630,0.65,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
-Capacitors,C4 C9,2,10 nF 630 V film,AP,C-TD01-630,0.69,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
+Capacitors,C4 C9 C22,3,10 nF 630 V film,AP,C-TD01-630,0.69,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
 Capacitors,C20,1,15 nF 630 V film,AP,C-TD015-630,0.69,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
-Capacitors,C10,1,22 nF 630 V film,AP,C-TD022-630,0.69,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
+Capacitors,C6 C10,2,22 nF 630 V film,AP,C-TD022-630,0.69,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
 Capacitors,C21,1,33 nF 630 V film,AP,C-TD033-630,0.69,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
 Capacitors,C5 C8,2,100 nF 630 V film,AP,C-TD1-630,0.85,,yes,https://www.amplifiedparts.com/products/capacitor-630v-metal-film-tubular
 Capacitors,C7,1,250 pF 500 V silver mica,AP,C-SM250,0.95,,yes,https://www.amplifiedparts.com/products/capacitor-500v-silver-mica-5
 Capacitors,C19,1,47 pF 500 V silver mica,AP,C-SM47,0.75,,yes,https://www.amplifiedparts.com/products/capacitor-500v-silver-mica-5
-Semiconductor,D1,1,1N4007,AP,P-Q1N4007,0.35,,yes,https://www.amplifiedparts.com/products/diode-general-purpose-rectifier-1a-1n400x
 Resistors,R37 R38,1,100R 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-100,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R27,1,270R 3 W Vishay PR03,AP,R-PR03-270,3.15,,yes,https://www.amplifiedparts.com/products/resistor-pr03-vishay-bc-3-watt-power-metal-film
 Resistors,R28,1,470R 2 W Vishay PR02 (500 V),AP,R-PR02-470,2.50,,yes,https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film
 Resistors,R12,1,820R 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-820,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R15,1,1k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-1K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R29,1,1k 2 W Vishay PR02 (500 V),AP,R-PR02-1K,2.50,,yes,https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film
-Resistors,R4 R19 R23,1,1.5k 1 W Vishay PR01 metal film - 3 used (pack of 5),AP,R-PR01-1D5K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R40,1,1k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-1K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R4 R15 R23,1,1.5k 1 W Vishay PR01 metal film - 3 used (pack of 5),AP,R-PR01-1D5K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R7,1,1.8k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-1D8K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R30 R31,2,2.2k 2 W Vishay PR02 (500 V),AP,R-PR02-2D2K,2.50,,yes,https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film
+Resistors,R19,1,2.7k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-2D7K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R32,1,4.7k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-4D7K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R26,1,5.6k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-5D6K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R17 R21,1,10k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-10K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R9 R24,1,22k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-22K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R2,1,33k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-33K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R10,1,47k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-47K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R34,1,47k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-47K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R3 R6 R11 R14 R18 R20 R22,2,100k 1 W Vishay PR01 metal film - 7 used (pack of 5),AP,R-PR01-100K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R14 R34,1,47k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-47K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R3 R6 R11 R13 R18 R20 R22,2,100k 1 W Vishay PR01 metal film - 7 used (pack of 5),AP,R-PR01-100K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R5,1,100k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-100K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R13 R25 R33,1,220k 1 W Vishay PR01 metal film - 3 used (pack of 5),AP,R-PR01-220K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R25 R33,1,220k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-220K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R8,1,470k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-470K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R1 R16,1,1M 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-1M,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R1 R16 R39,1,1M 1 W Vishay PR01 metal film - 3 used (pack of 5),AP,R-PR01-1M,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R35 R36,1,10M 1/2 W carbon film (pack of 5),AP,R-A10M,1.32,pack of 5,yes,https://www.amplifiedparts.com/products/resistors-05-watt-carbon-film-5-tolerance
 Boards,-,1,"3 mm (1/8 in) G-10 / FR-4 sheet, at least 300 x 160 mm (AP blank black G-10 11-7/8 x 7-1/16 in)",AP,blank G-10 3 mm,12.00,SKU / price not captured,no,https://www.amplifiedparts.com/products/turrets-0172-long-brass-premium-package-10
-Boards,-,9,"Swage turrets for 3 mm board, pack of 10 (80 used)",AP,S-HTUR-SG-3S,2.29,pack of 10,yes,https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards
+Boards,-,9,"Swage turrets for 3 mm board, pack of 10 (84 used)",AP,S-HTUR-SG-3S,2.29,pack of 10,yes,https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards
 Boards,-,1,Turret staking punch + anvil set,AP,S-T-STAKE-SET,13.95,,yes,https://www.amplifiedparts.com/products/staking-tool-eyelets-and-turrets
 Boards,-,3,"6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used)",AP,S-H172,2.55,pack of 4,yes,https://www.amplifiedparts.com/products/standoffs-6-32-female-aluminum
 Hardware,-,4,"6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends)",AP,S-HS632-14,0.85,pack of 5,yes,https://www.amplifiedparts.com/products/screw-6-32-phillips-pan-head-machine-zinc
@@ -82,7 +83,7 @@ Hardware,-,1,"#8 locking solder lugs, pack of 10 (earth + grounds)",AP,S-H113,1.
 Hardware,-,1,"Rubber grommets 3/8 in ID for 1/2 in hole, pack of 5",AP,P-GROM-38,2.85,pack of 5,yes,https://www.amplifiedparts.com/products/grommet-rubber-chassis-holes
 Wire,-,1,"22 AWG 600 V PVC hook-up wire, 9 colours x 10 ft",AP,S-W22V9C,14.95,,yes,https://www.amplifiedparts.com/products/wire-22-awg-stranded-core-pvc-600v-variety-pack
 Wire,-,4,"20 AWG tinned bus wire, per ft (ground bus, links)",AP,S-W3817,0.65,per ft,yes,https://www.amplifiedparts.com/products/wire-bus-20-awg-solid-tinned-copper
-Wire,-,1,"Single-conductor shielded cable, 1 m (RG-174 or similar) for the 4 grid runs",any,RG-174/U,3.00,price approx.,no,
+Wire,-,1,"Single-conductor shielded cable, 2 m (RG-174 or similar) for the 6 shielded runs",any,RG-174/U,6.00,price approx.,no,
 Wire,-,1,"Heat-shrink assortment, cable ties",any,-,5.00,price approx.,no,
 Wood,fascia,1,1/8 x 4 x 24 in thin board (walnut shown; padauk / bubinga also listed),Ocooch Hardwoods,184wal,5.53,,yes,https://ocoochhardwoods.com/detail/?i=184wal
 Wood,deck,1,1/4 x 6 x 24 in board (6 in width needed for the 114 mm deck),Ocooch Hardwoods,1/4 x 6 x 24,8.00,6 in width price approx.,no,https://ocoochhardwoods.com/scroll-saw-lumber/

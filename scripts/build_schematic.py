@@ -23,11 +23,11 @@ def val(ref):
 
 def build():
     s = K.Sheet("amp", "5 W single-ended 6V6 guitar amplifier head", "A3", "1.0",
-                comments=("3x 12AX7, 6V6GT, 5Y3GT - buffered FX loop ahead of tone stack and master",
+                comments=("3x 12AX7, 6V6GT, 5Y3GT - buffered FX loop after the tone stack, ahead of the master",
                           "Voltages are simulated values at 120 V mains (see docs/DESIGN.md)"))
     # ---------------- symbol library ------------------------------------------------
     for lib, name in (("Device", "R_US"), ("Device", "C"), ("Device", "C_Polarized_US"), ("Device", "R_Potentiometer_US"),
-                      ("Device", "L_Iron"), ("Device", "Fuse"), ("Device", "Lamp"), ("Device", "D"),
+                      ("Device", "L_Iron"), ("Device", "Fuse"), ("Device", "Lamp"),
                       ("Connector_Audio", "AudioJack2"), ("Connector_Audio", "AudioJack2_SwitchT"), ("Switch", "SW_SPST"),
                       ("power", "GND"), ("power", "Earth"), ("power", "PWR_FLAG")):
         s.add_lib(K.fetch(lib, name))
@@ -55,6 +55,8 @@ def build():
     s.add_lib(K.box_symbol("SW_DPDT_ON-ON-ON", "SW", [
         ("4", "4", "L", 3.81), ("1", "1", "L", -3.81), ("5", "5", "R", 3.81), ("2", "2", "R", -3.81), ("3", "3", "B", -2.54), ("6", "6", "B", 2.54)],
         w=10.16, title="DPDT on-on-on"))
+    s.add_lib(K.box_symbol("SW_SP3T_ROTARY", "SW", [
+        ("1", "16R", "L", 5.08), ("2", "8R", "L", 0), ("3", "4R", "L", -5.08), ("5", "COM", "R", 0)], w=12.7, title="1P3T"))
     s.add_lib(K.box_symbol("IEC_C14_FUSED", "J", [("L", "L", "R", 5.08), ("N", "N", "R", 0), ("E", "E", "R", -5.08)], w=10.16, title="IEC C14"))
 
     def R(ref, x, y, rot=0, **kw):
@@ -133,34 +135,92 @@ def build():
     s.gnd(r9b)
     v2a = triode("V2", 1, 187.96, Y1, "R11", "R12", None, "B+4", "R10")
     s.wire((160.02, 63.5), (165.1, 63.5), (165.1, Y1), v2a["in"])
-    # cathode follower
-    v2b = s.place("12AX7", "V2", "12AX7", 213.36, 63.5, 0, unit=2, ref_at=(4.5, -7.0), val_at=(4.5, -4.8))
-    s.wire(v2a["out"], v2b["G"])
-    s.wire(v2b["A"], (213.36, 48.26))
-    s.label("B+4", (213.36, 48.26), 90)
-    d1 = s.place("D", "D1", "1N4007", 200.66, 68.58, 90, ref_at=(-2.0, -0.4, "right"), val_at=(-2.0, 1.9, "right"))
-    s.wire((200.66, 63.5), d1["A"])
-    s.wire(d1["K"], (200.66, 76.2), (210.82, 76.2))
-    r13a, r13b = R("R13", 210.82, 85.09)
-    s.wire(v2b["K"], r13a)
+    # ---- tone stack, driven from the V2a plate ----
+    DX, DY = 121.92, -88.9
+
+    def T(x, y):
+        return (round(x + DX, 2), round(y + DY, 2))
+    A = v2a["out"]                       # (187.96, 63.5)
+    s.wire(A, T(78.74, 152.4), T(78.74, 144.78))
+    c7a, c7b = C("C7", *T(88.9, 144.78), 90)
+    s.wire(T(78.74, 144.78), c7a)
+    r20a, r20b = R("R20", *T(88.9, 160.02), 90)
+    s.wire(T(78.74, 152.4), T(78.74, 160.02), r20a)
+    TSSX = 97.79
+    s.wire(r20b, T(TSSX, 160.02))
+    c8a, c8b = C("C8", *T(107.95, 160.02), 90)
+    s.wire(T(TSSX, 160.02), c8a)
+    c9a, c9b = C("C9", *T(107.95, 175.26), 90)
+    c20a, c20b = C("C20", *T(107.95, 195.58), 90, ra=(-3.5, -3.0, "right"), va=(3.5, -3.0))
+    c21a, c21b = C("C21", *T(107.95, 203.2), 90, ra=(-3.5, 4.3, "right"), va=(3.5, 4.3))
+    s.wire(T(TSSX, 160.02), T(TSSX, 175.26), T(TSSX, 195.58), T(TSSX, 203.2), c21a)
+    s.wire(T(TSSX, 175.26), c9a)
+    s.wire(T(TSSX, 195.58), c20a)
+    p2 = s.place("R_Potentiometer_US", "P2", "TREBLE 250k A", *T(124.46, 152.4), 0, mirror="x", ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
+    s.wire(c7b, T(124.46, 144.78), p2["3"])
+    s.wire(c8b, T(124.46, 160.02), p2["1"])
+    p3 = s.place("R_Potentiometer_US", "P3", "BASS 250k A", *T(124.46, 167.64), 0, ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
+    s.wire(T(124.46, 160.02), p3["1"])
+    s.wire(p3["2"], T(130.81, 167.64), T(130.81, 171.45), p3["3"])
+    s.wire(p3["3"], T(124.46, 175.26))
+    s.wire(c9b, T(124.46, 175.26))
+    p4 = s.place("R_Potentiometer_US", "P4", "MIDDLE 25k B", *T(124.46, 182.88), 0, mirror="x", ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
+    s.wire(T(124.46, 175.26), p4["3"])
+    s.wire(p4["2"], T(130.81, 182.88), T(130.81, 179.07), p4["3"])
+    s.wire(p4["1"], T(124.46, 189.23))
+    s.gnd(T(124.46, 189.23))
+    # shift switch
+    TSMX = 154.94
+    s.wire(T(124.46, 175.26), T(TSMX, 175.26), T(TSMX, 189.23), T(TSMX, 195.58), T(TSMX, 203.2), T(TSMX, 209.55))
+    sw2 = s.place("SW_DPDT_ON-ON-ON", "SW2", "SHIFT", *T(142.24, 199.39), 0, ref_at=(7.0, 8.6), val_at=(0, 12.8, "center"), hide_val=True)
+    s.wire(c20b, sw2["4"])
+    s.wire(c21b, sw2["1"])
+    s.wire(sw2["5"], T(TSMX, 195.58))
+    s.wire(sw2["2"], T(TSMX, 203.2))
+    s.nc(sw2["3"])
+    s.nc(sw2["6"])
+    r35a, r35b = R("R35", *T(142.24, 189.23), 90)
+    s.wire(T(127.0, 195.58), T(127.0, 189.23), r35a)
+    s.wire(r35b, T(TSMX, 189.23))
+    r36a, r36b = R("R36", *T(142.24, 210.82), 90)
+    s.wire(T(129.54, 203.2), T(129.54, 210.82), r36a)
+    s.wire(r36b, T(TSMX, 210.82), T(TSMX, 209.55))
+    s.text("SHIFT (Carling 2M1-DP6): HI = 2-3 / 5-6 (C9 only, dip ~870 Hz)\nMID = 2-3 / 5-4 (+C20, ~550 Hz)   LO = 2-1 / 5-4 (+C20+C21, ~355 Hz)", 284, 102.5, 1.2)
+    s.text("TONE STACK (driven by V2a, ahead of the loop)", 206, 50.5, 1.4, bold=True)
+    # ---- AC-coupled cathode follower V2b: FX send buffer ----
+    c22a, c22b = C("C22", 289.56, 63.5, 90)
+    s.wire(p2["2"], c22a)
+    v2b = s.place("12AX7", "V2", "12AX7", 309.88, 63.5, 0, unit=2, ref_at=(4.5, -7.0), val_at=(4.5, -4.8))
+    GX = 297.18
+    s.wire(c22b, (GX, 63.5), v2b["G"])
+    s.wire(v2b["A"], (309.88, 48.26))
+    s.label("B+4", (309.88, 48.26), 90)
+    KX = v2b["K"][0]
+    r39a, r39b = R("R39", GX, 72.39)
+    s.wire((GX, 63.5), r39a)
+    r40a, r40b = R("R40", KX, 78.74)
+    s.wire(v2b["K"], (KX, 72.39), r40a)
+    r13a, r13b = R("R13", KX, 92.71)
+    s.wire(r40b, (KX, 85.09), r13a)
+    s.wire(r39b, (GX, 85.09), (KX, 85.09))
     s.gnd(r13b)
-    c5a, c5b = C("C5", 223.52, 78.74, 90)
-    s.wire((210.82, 78.74), c5a)
-    r14a, r14b = R("R14", 236.22, 78.74, 90)
+    c5a, c5b = C("C5", 322.58, 72.39, 90)
+    s.wire((KX, 72.39), c5a)
+    r14a, r14b = R("R14", 335.28, 72.39, 90)
     s.wire(c5b, r14a)
-    r15a, r15b = R("R15", 245.11, 85.09)
-    s.wire(r14b, (245.11, 78.74), r15a)
+    r15a, r15b = R("R15", 344.17, 80.01)
+    s.wire(r14b, (344.17, 72.39), r15a)
     s.gnd(r15b)
-    j2 = s.place("AudioJack2", "J2", "FX SEND", 267.97, 78.74, 180, ref_at=(2.5, -5.6, "center"), val_at=(2.5, -3.4, "center"))
-    s.wire((245.11, 78.74), j2["T"])
-    s.wire(j2["S"], (262.89, 86.36))
-    s.gnd((262.89, 86.36))
-    s.label("SEND", (250.19, 78.74), 0)
-    s.text("FX SEND: about 0.6 V pk max, 1 k source impedance\n(taken ahead of the tone stack and MASTER)", 252, 70.5, 1.2)
+    j2 = s.place("AudioJack2", "J2", "FX SEND", 367.03, 72.39, 180, ref_at=(2.5, -5.6, "center"), val_at=(2.5, -3.4, "center"))
+    s.wire((344.17, 72.39), j2["T"])
+    s.wire(j2["S"], (j2["S"][0], 80.01))
+    s.gnd((j2["S"][0], 80.01))
+    s.label("SEND", (349.25, 72.39), 0)
+    s.text("FX SEND: about 1 V pk max, 1.5 k source impedance\n(after the tone stack, ahead of MASTER)", 330, 60.5, 1.2)
 
     # ================= row 2 : return, V3, tone stack, master, power stage ============
     j3 = s.place("AudioJack2_SwitchT", "J3", "FX RETURN", 25.4, Y2, 0, ref_at=(-2.5, -8.2, "center"), val_at=(-2.5, -6.0, "center"))
-    v3a = triode("V3", 1, 66.04, Y2, "R18", "R19", "C6", "B+3", "R17")
+    v3a = triode("V3", 1, 66.04, Y2, "R18", "R19", None, "B+3", "R17")
     s.wire(j3["T"], v3a["in"])
     r16a, r16b = R("R16", 38.1, Y2 + 6.35)
     s.wire((38.1, Y2), r16a)
@@ -169,57 +229,12 @@ def build():
     s.gnd((33.02, Y2 - 7.62), rot=180)
     s.wire(j3["TN"], (33.02, Y2 + 2.54), (33.02, Y2 + 15.24), (30.48, Y2 + 15.24))
     s.label("SEND", (30.48, Y2 + 15.24), 180, "right")
-    # tone stack
-    A = v3a["out"]                       # (66.04, 152.4)
-    s.wire(A, (78.74, 152.4), (78.74, 144.78))
-    c7a, c7b = C("C7", 88.9, 144.78, 90)
-    s.wire((78.74, 144.78), c7a)
-    r20a, r20b = R("R20", 88.9, 160.02, 90)
-    s.wire((78.74, 152.4), (78.74, 160.02), r20a)
-    TSSX = 97.79
-    s.wire(r20b, (TSSX, 160.02))
-    c8a, c8b = C("C8", 107.95, 160.02, 90)
-    s.wire((TSSX, 160.02), c8a)
-    c9a, c9b = C("C9", 107.95, 175.26, 90)
-    c20a, c20b = C("C20", 107.95, 195.58, 90, ra=(-3.5, -3.0, "right"), va=(3.5, -3.0))
-    c21a, c21b = C("C21", 107.95, 203.2, 90, ra=(-3.5, 4.3, "right"), va=(3.5, 4.3))
-    s.wire((TSSX, 160.02), (TSSX, 175.26), (TSSX, 195.58), (TSSX, 203.2), c21a)
-    s.wire((TSSX, 175.26), c9a)
-    s.wire((TSSX, 195.58), c20a)
-    p2 = s.place("R_Potentiometer_US", "P2", "TREBLE 250k A", 124.46, 152.4, 0, mirror="x", ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
-    s.wire(c7b, (124.46, 144.78), p2["3"])
-    s.wire(c8b, (124.46, 160.02), p2["1"])
-    p3 = s.place("R_Potentiometer_US", "P3", "BASS 250k A", 124.46, 167.64, 0, ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
-    s.wire((124.46, 160.02), p3["1"])
-    s.wire(p3["2"], (130.81, 167.64), (130.81, 171.45), p3["3"])
-    s.wire(p3["3"], (124.46, 175.26))
-    s.wire(c9b, (124.46, 175.26))
-    p4 = s.place("R_Potentiometer_US", "P4", "MIDDLE 25k B", 124.46, 182.88, 0, mirror="x", ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
-    s.wire((124.46, 175.26), p4["3"])
-    s.wire(p4["2"], (130.81, 182.88), (130.81, 179.07), p4["3"])
-    s.wire(p4["1"], (124.46, 189.23))
-    s.gnd((124.46, 189.23))
-    # shift switch
-    TSMX = 154.94
-    s.wire((124.46, 175.26), (TSMX, 175.26), (TSMX, 189.23), (TSMX, 195.58), (TSMX, 203.2), (TSMX, 209.55))
-    sw2 = s.place("SW_DPDT_ON-ON-ON", "SW2", "SHIFT", 142.24, 199.39, 0, ref_at=(7.0, 8.6), val_at=(0, 12.8, "center"), hide_val=True)
-    s.wire(c20b, sw2["4"])
-    s.wire(c21b, sw2["1"])
-    s.wire(sw2["5"], (TSMX, 195.58))
-    s.wire(sw2["2"], (TSMX, 203.2))
-    s.nc(sw2["3"])
-    s.nc(sw2["6"])
-    r35a, r35b = R("R35", 142.24, 189.23, 90)
-    s.wire((127.0, 195.58), (127.0, 189.23), r35a)
-    s.wire(r35b, (TSMX, 189.23))
-    r36a, r36b = R("R36", 142.24, 210.82, 90)
-    s.wire((129.54, 203.2), (129.54, 210.82), r36a)
-    s.wire(r36b, (TSMX, 210.82), (TSMX, 209.55))
-    s.text("SHIFT (Carling 2M1-DP6): HI = 2-3 / 5-6 (C9 only, dip ~840 Hz)\nMID = 2-3 / 5-4 (+C20, ~500 Hz)   LO = 2-1 / 5-4 (+C20+C21, ~350 Hz)", 100, 219.5, 1.2)
-    s.text("TONE STACK (after the loop)", 84, 139.5, 1.4, bold=True)
+    c6a, c6b = C("C6", 78.74, 152.4, 90)
+    s.wire(v3a["out"], c6a)
+    s.text("RETURN: V3a is unbypassed (gain ~20) and makes up the send divider.\nMASTER follows the loop, so it does not change the send level.", 84, 143.0, 1.2)
     # master
     p5 = s.place("R_Potentiometer_US", "P5", "MASTER 1M A", 170.18, 156.21, 0, mirror="x", ref_at=(-2.2, -0.6, "right"), val_at=(-2.2, 1.8, "right"))
-    s.wire(p2["2"], (170.18, 152.4))
+    s.wire(c6b, (170.18, 152.4))
     s.wire(p5["1"], (170.18, 162.56))
     s.gnd((170.18, 162.56))
     v3b = triode("V3", 2, 200.66, Y2, "R22", "R23", None, "B+3", "R21")
@@ -246,29 +261,33 @@ def build():
     s.wire(c11b, (255.27, 172.72), (246.38, 172.72))
     r28a, r28b = R("R28", 264.16, 149.86, 90)
     s.wire(v4["4"], r28a)
-    s.wire(r28b, (270.51, 149.86), (270.51, 129.54))
-    s.label("B+2", (270.51, 129.54), 90)
+    s.wire(r28b, (270.51, 149.86), (270.51, 157.48))
+    s.label("B+2", (270.51, 157.48), 270)
     t2 = s.place("OT_125DSE", "T2", "Hammond 125DSE 5k:4/8/16", 292.1, 139.7, 0, ref_at=(0, -12.5, "center"), val_at=(0, 18.5, "center"))
     s.wire(v4["3"], (248.92, 134.62), t2["1"])
-    s.wire(t2["2"], (275.59, 144.78), (275.59, 124.46))
-    s.label("B+1", (275.59, 124.46), 90)
-    jx = 325.12
-    j6 = s.place("AudioJack2", "J6", "SPKR 16R", jx, 127.0, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
-    j5 = s.place("AudioJack2", "J5", "SPKR 8R", jx, 139.7, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
-    j4 = s.place("AudioJack2", "J4", "SPKR 4R", jx, 152.4, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
-    s.wire(t2["3"], (307.34, 132.08), (307.34, 127.0), j6["T"])
-    s.wire(t2["4"], (309.88, 137.16), (309.88, 139.7), j5["T"])
-    s.wire(t2["5"], (307.34, 142.24), (307.34, 152.4), j4["T"])
-    bx = 314.96
-    for j in (j6, j5, j4):
+    s.wire(t2["2"], (275.59, 144.78), (275.59, 157.48))
+    s.label("B+1", (275.59, 157.48), 270)
+    sw3 = s.place("SW_SP3T_ROTARY", "SW3", "IMPEDANCE", 326.39, 139.7, 0, ref_at=(0, -10.0, "center"), val_at=(0, 10.6, "center"))
+    s.wire(t2["3"], (309.88, 132.08), (309.88, 134.62), sw3["1"])
+    s.wire(t2["4"], (312.42, 137.16), (312.42, 139.7), sw3["2"])
+    s.wire(t2["5"], (309.88, 142.24), (309.88, 144.78), sw3["3"])
+    jx = 355.6
+    j4 = s.place("AudioJack2", "J4", "SPEAKER", jx, 134.62, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
+    j5 = s.place("AudioJack2", "J5", "SPEAKER", jx, 147.32, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
+    cx_ = 340.36
+    s.wire(sw3["5"], (cx_, 139.7), (cx_, 134.62), j4["T"])
+    s.wire((cx_, 139.7), (cx_, 147.32), j5["T"])
+    bx = jx - 10.16
+    for j in (j4, j5):
         s.wire(j["S"], (bx, j["S"][1]))
-    s.wire((bx, j6["S"][1]), (bx, j5["S"][1]), (bx, j4["S"][1]), (bx, 160.02))
+    s.wire((bx, j4["S"][1]), (bx, j5["S"][1]), (bx, 160.02))
     s.wire(t2["6"], (304.8, 147.32), (304.8, 160.02), (bx, 160.02))
     s.wire((bx, 160.02), (bx, 162.56))
     s.gnd((bx, 162.56))
     s.nc(t2["7"])
-    s.wire((312.42, 139.7), (312.42, 119.38))
+    s.wire((312.42, 137.16), (312.42, 119.38))
     s.label("NFB", (312.42, 119.38), 90)
+    s.text("SW3 selects the tap; J4 and J5 are in parallel (two cabinets:\nset SW3 to half the impedance of each cabinet).", 318, 168.5, 1.2)
 
     # ================= row 3 : power supply ============================================
     YR = 236.22
@@ -376,16 +395,17 @@ def build():
     s.place("PWR_FLAG", "#FLG02", "PWR_FLAG", 111.76, 267.97, rot=0, hide_val=True)
     # DC voltage annotations (simulated)
     for txt, x, y in (("153 V", 67.5, 62.5), ("1.1 V", 58, 91), ("159 V", 128.5, 62.5), ("1.2 V", 119, 91),
-                      ("136 V", 189.5, 62.5), ("0.8 V", 180, 91), ("137 V", 212, 75.5),
-                      ("161 V", 67.5, 151.4), ("1.1 V", 58, 180), ("158 V", 202, 151.4), ("1.1 V", 199.5, 181.5),
+                      ("136 V", 189.5, 62.5), ("0.8 V", 180, 91), ("88 V", 313, 70.2),
+                      ("182 V", 67.5, 151.4), ("1.5 V", 58, 180), ("158 V", 202, 151.4), ("1.1 V", 199.5, 181.5),
                       ("249 V", 250.5, 133.6), ("12 V  43 mA", 233.5, 161.5), ("245 V", 258, 147.5)):
         s.text(txt, x, y, 1.1, color=(160, 0, 30))
     s.text("INPUT STAGE", 55, 44, 1.4, bold=True)
     s.text("DRIVE 1", 120, 44, 1.4, bold=True)
-    s.text("DRIVE 2 + SEND FOLLOWER", 180, 44, 1.4, bold=True)
+    s.text("DRIVE 2 / TONE DRIVER", 180, 44, 1.4, bold=True)
+    s.text("SEND FOLLOWER", 318, 44, 1.4, bold=True)
     s.text("RETURN RECOVERY", 50, 133, 1.4, bold=True)
     s.text("DRIVER", 195, 133, 1.4, bold=True)
-    s.text("POWER STAGE  ~4 W clean / 5 W max", 240, 117, 1.4, bold=True)
+    s.text("POWER STAGE  ~3 W clean / 5 W max", 222, 130.5, 1.4, bold=True)
     return s
 
 

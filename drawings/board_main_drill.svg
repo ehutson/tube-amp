@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="317.000mm" height="156.200mm" viewBox="0.000 0.000 317.000 156.200" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="322.000mm" height="156.200mm" viewBox="0.000 0.000 322.000 156.200" font-family="Helvetica, Arial, sans-serif">
 <title>MAIN BOARD drilling template</title>
 <defs></defs>
-<rect x="0" y="0" width="317.0" height="156.2" fill="#fff"/>
+<rect x="0" y="0" width="322.0" height="156.2" fill="#fff"/>
 <text x="18.000" y="9.000" font-size="4.6" fill="#111" text-anchor="start" font-weight="bold" >MAIN BOARD - DRILLING TEMPLATE  1:1</text>
-<text x="18.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >281.0 x 76.2 mm (11.06 x 3.00 in), 3 mm (1/8 in) G-10.  Component side up; top edge faces the tube sockets.</text>
+<text x="18.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >286.0 x 76.2 mm (11.26 x 3.00 in), 3 mm (1/8 in) G-10.  Component side up; top edge faces the tube sockets.</text>
 <text x="18.000" y="18.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >o = turret, drill 2.6 mm (#37) - test-fit one turret in scrap first      + in square = stand-off, drill 3.7 mm (#27)</text>
-<rect x="18.000" y="38.000" width="281.000" height="76.200" rx="0" fill="#fbfaf2" stroke="#000" stroke-width="0.35" />
+<rect x="18.000" y="38.000" width="286.000" height="76.200" rx="0" fill="#fbfaf2" stroke="#000" stroke-width="0.35" />
 <circle cx="30.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
 <line x1="27.400" y1="50.200" x2="32.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <line x1="30.000" y1="47.600" x2="30.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
@@ -70,186 +70,202 @@
 <line x1="94.000" y1="97.600" x2="94.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <text x="94.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 94.000 36.800)" >76.0</text>
 <text x="94.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 94.000 75.800)" >R7+C3</text>
-<circle cx="111.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="108.400" y1="50.200" x2="113.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="111.000" y1="47.600" x2="111.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="111.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="108.400" y1="100.200" x2="113.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="111.000" y1="97.600" x2="111.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="111.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 111.000 36.800)" >93.0</text>
-<text x="111.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 111.000 75.800)" >R12</text>
-<circle cx="119.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="116.400" y1="50.200" x2="121.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="119.000" y1="47.600" x2="119.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="119.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="116.400" y1="100.200" x2="121.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="119.000" y1="97.600" x2="119.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="119.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 119.000 36.800)" >101.0</text>
-<text x="119.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 119.000 75.800)" >R11</text>
-<circle cx="127.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="124.400" y1="50.200" x2="129.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="127.000" y1="47.600" x2="127.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="127.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="124.400" y1="100.200" x2="129.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="127.000" y1="97.600" x2="127.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="127.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 127.000 36.800)" >109.0</text>
-<text x="127.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 127.000 75.800)" >R13</text>
-<circle cx="138.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="135.400" y1="50.200" x2="140.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="138.000" y1="47.600" x2="138.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="138.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="135.400" y1="100.200" x2="140.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="138.000" y1="97.600" x2="138.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="138.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 138.000 36.800)" >120.0</text>
-<text x="138.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 138.000 75.800)" >C5</text>
-<circle cx="149.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="146.400" y1="50.200" x2="151.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="149.000" y1="47.600" x2="149.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="149.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="146.400" y1="100.200" x2="151.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="149.000" y1="97.600" x2="149.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="149.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 149.000 36.800)" >131.0</text>
-<text x="149.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 149.000 75.800)" >R14</text>
-<circle cx="157.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="154.400" y1="50.200" x2="159.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="157.000" y1="47.600" x2="157.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="157.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="154.400" y1="100.200" x2="159.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="157.000" y1="97.600" x2="157.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="157.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 157.000 36.800)" >139.0</text>
-<text x="157.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 157.000 75.800)" >R15</text>
-<circle cx="174.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="171.400" y1="50.200" x2="176.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="174.000" y1="47.600" x2="174.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="174.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="171.400" y1="100.200" x2="176.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="174.000" y1="97.600" x2="174.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="174.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 174.000 36.800)" >156.0</text>
-<text x="174.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 174.000 75.800)" >R19+C6</text>
-<circle cx="184.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="181.400" y1="50.200" x2="186.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="184.000" y1="47.600" x2="184.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="184.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="181.400" y1="100.200" x2="186.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="184.000" y1="97.600" x2="184.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="184.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 184.000 36.800)" >166.0</text>
-<text x="184.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 184.000 75.800)" >R18</text>
-<circle cx="192.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="189.900" y1="50.200" x2="195.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="192.500" y1="47.600" x2="192.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="192.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="189.900" y1="100.200" x2="195.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="192.500" y1="97.600" x2="192.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="192.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 192.500 36.800)" >174.5</text>
-<text x="192.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 192.500 75.800)" >C7</text>
-<circle cx="201.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="198.400" y1="50.200" x2="203.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="201.000" y1="47.600" x2="201.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="201.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="198.400" y1="100.200" x2="203.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="201.000" y1="97.600" x2="201.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="201.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 201.000 36.800)" >183.0</text>
-<text x="201.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 201.000 75.800)" >R20</text>
-<circle cx="212.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="209.400" y1="50.200" x2="214.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="212.000" y1="47.600" x2="212.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="212.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="209.400" y1="100.200" x2="214.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="212.000" y1="97.600" x2="212.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="212.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 212.000 36.800)" >194.0</text>
-<text x="212.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 212.000 75.800)" >C8</text>
-<circle cx="224.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="221.400" y1="50.200" x2="226.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="224.000" y1="47.600" x2="224.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="224.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="221.400" y1="100.200" x2="226.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="224.000" y1="97.600" x2="224.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="224.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 224.000 36.800)" >206.0</text>
-<text x="224.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 224.000 75.800)" >C9</text>
-<circle cx="234.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="231.900" y1="50.200" x2="237.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="234.500" y1="47.600" x2="234.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="234.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="231.900" y1="100.200" x2="237.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="234.500" y1="97.600" x2="234.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="234.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 234.500 36.800)" >216.5</text>
-<text x="234.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 234.500 75.800)" >C21</text>
-<circle cx="245.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="242.400" y1="50.200" x2="247.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="245.000" y1="47.600" x2="245.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="245.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="242.400" y1="100.200" x2="247.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="245.000" y1="97.600" x2="245.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="245.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 245.000 36.800)" >227.0</text>
-<text x="245.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 245.000 75.800)" >C20</text>
-<circle cx="254.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="251.400" y1="50.200" x2="256.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="254.000" y1="47.600" x2="254.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="254.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="251.400" y1="100.200" x2="256.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="254.000" y1="97.600" x2="254.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="254.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 254.000 36.800)" >236.0</text>
-<text x="254.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 254.000 75.800)" >R22</text>
-<circle cx="263.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="260.900" y1="50.200" x2="266.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="263.500" y1="47.600" x2="263.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="263.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="260.900" y1="100.200" x2="266.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="263.500" y1="97.600" x2="263.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="263.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 263.500 36.800)" >245.5</text>
-<text x="263.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 263.500 75.800)" >C10</text>
-<circle cx="273.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="270.400" y1="50.200" x2="275.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="273.000" y1="47.600" x2="273.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="273.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="270.400" y1="100.200" x2="275.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="273.000" y1="97.600" x2="273.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="273.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 273.000 36.800)" >255.0</text>
-<text x="273.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 273.000 75.800)" >R25</text>
-<circle cx="281.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="278.400" y1="50.200" x2="283.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="281.000" y1="47.600" x2="281.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="281.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="278.400" y1="100.200" x2="283.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="281.000" y1="97.600" x2="281.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="281.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 281.000 36.800)" >263.0</text>
-<text x="281.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 281.000 75.800)" >R23</text>
-<circle cx="289.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="286.400" y1="50.200" x2="291.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="289.000" y1="47.600" x2="289.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="289.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="286.400" y1="100.200" x2="291.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="289.000" y1="97.600" x2="289.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="289.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 289.000 36.800)" >271.0</text>
-<text x="289.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 289.000 75.800)" >R24</text>
+<circle cx="110.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="107.900" y1="50.200" x2="113.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="110.500" y1="47.600" x2="110.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="110.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="107.900" y1="100.200" x2="113.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="110.500" y1="97.600" x2="110.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="110.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 110.500 36.800)" >92.5</text>
+<text x="110.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 110.500 75.800)" >R12</text>
+<circle cx="117.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="114.900" y1="50.200" x2="120.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="117.500" y1="47.600" x2="117.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="117.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="114.900" y1="100.200" x2="120.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="117.500" y1="97.600" x2="117.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="117.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 117.500 36.800)" >99.5</text>
+<text x="117.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 117.500 75.800)" >R11</text>
+<circle cx="125.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="122.900" y1="50.200" x2="128.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="125.500" y1="47.600" x2="125.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="125.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="122.900" y1="100.200" x2="128.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="125.500" y1="97.600" x2="125.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="125.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 125.500 36.800)" >107.5</text>
+<text x="125.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 125.500 75.800)" >C7</text>
+<circle cx="133.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="130.900" y1="50.200" x2="136.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="133.500" y1="47.600" x2="133.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="133.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="130.900" y1="100.200" x2="136.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="133.500" y1="97.600" x2="133.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="133.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 133.500 36.800)" >115.5</text>
+<text x="133.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 133.500 75.800)" >R20</text>
+<circle cx="144.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="141.400" y1="50.200" x2="146.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="144.000" y1="47.600" x2="144.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="144.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="141.400" y1="100.200" x2="146.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="144.000" y1="97.600" x2="144.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="144.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 144.000 36.800)" >126.0</text>
+<text x="144.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 144.000 75.800)" >C8</text>
+<circle cx="156.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="153.400" y1="50.200" x2="158.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="156.000" y1="47.600" x2="156.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="156.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="153.400" y1="100.200" x2="158.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="156.000" y1="97.600" x2="156.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="156.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 156.000 36.800)" >138.0</text>
+<text x="156.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 156.000 75.800)" >C9</text>
+<circle cx="166.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="163.900" y1="50.200" x2="169.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="166.500" y1="47.600" x2="166.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="166.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="163.900" y1="100.200" x2="169.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="166.500" y1="97.600" x2="166.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="166.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 166.500 36.800)" >148.5</text>
+<text x="166.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 166.500 75.800)" >C21</text>
+<circle cx="177.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="174.400" y1="50.200" x2="179.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="177.000" y1="47.600" x2="177.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="177.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="174.400" y1="100.200" x2="179.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="177.000" y1="97.600" x2="177.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="177.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 177.000 36.800)" >159.0</text>
+<text x="177.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 177.000 75.800)" >C20</text>
+<circle cx="185.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="182.900" y1="50.200" x2="188.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="185.500" y1="47.600" x2="185.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="185.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="182.900" y1="100.200" x2="188.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="185.500" y1="97.600" x2="185.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="185.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 185.500 36.800)" >167.5</text>
+<text x="185.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 185.500 75.800)" >R14</text>
+<circle cx="196.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="193.400" y1="50.200" x2="198.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="196.000" y1="47.600" x2="196.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="196.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="193.400" y1="100.200" x2="198.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="196.000" y1="97.600" x2="196.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="196.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 196.000 36.800)" >178.0</text>
+<text x="196.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 196.000 75.800)" >C5</text>
+<circle cx="206.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="203.900" y1="50.200" x2="209.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="206.500" y1="47.600" x2="206.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="206.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="203.900" y1="100.200" x2="209.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="206.500" y1="97.600" x2="206.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="206.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 206.500 36.800)" >188.5</text>
+<text x="206.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 206.500 75.800)" >R40</text>
+<circle cx="213.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="210.900" y1="50.200" x2="216.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="213.500" y1="47.600" x2="213.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="213.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="210.900" y1="100.200" x2="216.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="213.500" y1="97.600" x2="213.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="213.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 213.500 36.800)" >195.5</text>
+<text x="213.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 213.500 75.800)" >R39</text>
+<circle cx="222.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="219.400" y1="50.200" x2="224.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="222.000" y1="47.600" x2="222.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="222.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="219.400" y1="100.200" x2="224.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="222.000" y1="97.600" x2="222.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="222.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 222.000 36.800)" >204.0</text>
+<text x="222.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 222.000 75.800)" >C22</text>
+<circle cx="230.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="227.900" y1="50.200" x2="233.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="230.500" y1="47.600" x2="230.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="230.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="227.900" y1="100.200" x2="233.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="230.500" y1="97.600" x2="230.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="230.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 230.500 36.800)" >212.5</text>
+<text x="230.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 230.500 75.800)" >R13</text>
+<circle cx="244.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="241.900" y1="50.200" x2="247.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="244.500" y1="47.600" x2="244.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="244.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="241.900" y1="100.200" x2="247.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="244.500" y1="97.600" x2="244.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="244.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 244.500 36.800)" >226.5</text>
+<text x="244.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 244.500 75.800)" >R19</text>
+<circle cx="253.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="250.900" y1="50.200" x2="256.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="253.500" y1="47.600" x2="253.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="253.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="250.900" y1="100.200" x2="256.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="253.500" y1="97.600" x2="253.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="253.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 253.500 36.800)" >235.5</text>
+<text x="253.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 253.500 75.800)" >C6</text>
+<circle cx="262.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="259.900" y1="50.200" x2="265.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="262.500" y1="47.600" x2="262.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="262.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="259.900" y1="100.200" x2="265.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="262.500" y1="97.600" x2="262.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="262.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 262.500 36.800)" >244.5</text>
+<text x="262.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 262.500 75.800)" >R18</text>
+<circle cx="269.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="266.900" y1="50.200" x2="272.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="269.500" y1="47.600" x2="269.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="269.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="266.900" y1="100.200" x2="272.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="269.500" y1="97.600" x2="269.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="269.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 269.500 36.800)" >251.5</text>
+<text x="269.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 269.500 75.800)" >R23</text>
+<circle cx="276.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="273.900" y1="50.200" x2="279.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="276.500" y1="47.600" x2="276.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="276.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="273.900" y1="100.200" x2="279.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="276.500" y1="97.600" x2="276.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="276.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 276.500 36.800)" >258.5</text>
+<text x="276.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 276.500 75.800)" >R25</text>
+<circle cx="283.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="280.900" y1="50.200" x2="286.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="283.500" y1="47.600" x2="283.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="283.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="280.900" y1="100.200" x2="286.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="283.500" y1="97.600" x2="283.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="283.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 283.500 36.800)" >265.5</text>
+<text x="283.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 283.500 75.800)" >R22</text>
+<circle cx="292.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="289.900" y1="50.200" x2="295.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="292.500" y1="47.600" x2="292.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="292.500" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="289.900" y1="100.200" x2="295.100" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="292.500" y1="97.600" x2="292.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="292.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 292.500 36.800)" >274.5</text>
+<text x="292.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 292.500 75.800)" >C10</text>
 <circle cx="30.000" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
 <line x1="27.400" y1="109.200" x2="32.600" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <line x1="30.000" y1="106.600" x2="30.000" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <text x="30.000" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >12.0</text>
-<circle cx="72.833" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="70.233" y1="109.200" x2="75.433" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="72.833" y1="106.600" x2="72.833" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="72.833" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >54.8</text>
-<circle cx="115.667" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="113.067" y1="109.200" x2="118.267" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="115.667" y1="106.600" x2="115.667" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="115.667" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >97.7</text>
-<circle cx="158.500" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="155.900" y1="109.200" x2="161.100" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="158.500" y1="106.600" x2="158.500" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="158.500" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >140.5</text>
-<circle cx="201.333" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="198.733" y1="109.200" x2="203.933" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="201.333" y1="106.600" x2="201.333" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="201.333" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >183.3</text>
-<circle cx="244.167" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="241.567" y1="109.200" x2="246.767" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="244.167" y1="106.600" x2="244.167" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="244.167" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >226.2</text>
-<circle cx="287.000" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="284.400" y1="109.200" x2="289.600" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="287.000" y1="106.600" x2="287.000" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="287.000" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >269.0</text>
+<circle cx="73.667" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="71.067" y1="109.200" x2="76.267" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="73.667" y1="106.600" x2="73.667" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="73.667" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >55.7</text>
+<circle cx="117.333" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="114.733" y1="109.200" x2="119.933" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="117.333" y1="106.600" x2="117.333" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="117.333" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >99.3</text>
+<circle cx="161.000" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="158.400" y1="109.200" x2="163.600" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="161.000" y1="106.600" x2="161.000" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="161.000" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >143.0</text>
+<circle cx="204.667" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="202.067" y1="109.200" x2="207.267" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="204.667" y1="106.600" x2="204.667" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="204.667" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >186.7</text>
+<circle cx="248.333" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="245.733" y1="109.200" x2="250.933" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="248.333" y1="106.600" x2="248.333" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="248.333" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >230.3</text>
+<circle cx="292.000" cy="109.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="289.400" y1="109.200" x2="294.600" y2="109.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="292.000" y1="106.600" x2="292.000" y2="111.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="292.000" y="114.400" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" >274.0</text>
 <rect x="19.300" y="102.000" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
 <circle cx="22.500" cy="105.200" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
 <line x1="18.300" y1="105.200" x2="26.700" y2="105.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
@@ -260,34 +276,34 @@
 <line x1="18.300" y1="45.000" x2="26.700" y2="45.000" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <line x1="22.500" y1="40.800" x2="22.500" y2="49.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <text x="22.500" y="40.600" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >4.5, 69.2</text>
-<rect x="291.300" y="102.000" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
-<circle cx="294.500" cy="105.200" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="290.300" y1="105.200" x2="298.700" y2="105.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="294.500" y1="101.000" x2="294.500" y2="109.400" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="294.500" y="100.800" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >276.5, 9.0</text>
-<rect x="291.300" y="41.800" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
-<circle cx="294.500" cy="45.000" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="290.300" y1="45.000" x2="298.700" y2="45.000" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="294.500" y1="40.800" x2="294.500" y2="49.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="294.500" y="40.600" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >276.5, 69.2</text>
+<rect x="296.300" y="102.000" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
+<circle cx="299.500" cy="105.200" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="295.300" y1="105.200" x2="303.700" y2="105.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="299.500" y1="101.000" x2="299.500" y2="109.400" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="299.500" y="100.800" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >281.5, 9.0</text>
+<rect x="296.300" y="41.800" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
+<circle cx="299.500" cy="45.000" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="295.300" y1="45.000" x2="303.700" y2="45.000" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="299.500" y1="40.800" x2="299.500" y2="49.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="299.500" y="40.600" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >281.5, 69.2</text>
 <rect x="100.300" y="72.900" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
 <circle cx="103.500" cy="76.100" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
 <line x1="99.300" y1="76.100" x2="107.700" y2="76.100" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <line x1="103.500" y1="71.900" x2="103.500" y2="80.300" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <text x="103.500" y="71.700" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >85.5, 38.1</text>
-<rect x="161.300" y="72.900" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
-<circle cx="164.500" cy="76.100" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="160.300" y1="76.100" x2="168.700" y2="76.100" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="164.500" y1="71.900" x2="164.500" y2="80.300" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="164.500" y="71.700" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >146.5, 38.1</text>
-<line x1="18.000" y1="50.200" x2="299.000" y2="50.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
-<text x="300.500" y="51.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >64.0</text>
-<line x1="18.000" y1="100.200" x2="299.000" y2="100.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
-<text x="300.500" y="101.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >14.0</text>
-<line x1="18.000" y1="109.200" x2="299.000" y2="109.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
-<text x="300.500" y="110.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >5.0</text>
-<text x="300.500" y="36.500" font-size="1.7" fill="#555" text-anchor="start" font-weight="normal" >v (mm from</text>
-<text x="18.000" y="123.700" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >u = mm from the left edge (red figures along the top).  v = mm up from the bottom edge.  61 turrets, 6 stand-off holes.</text>
+<rect x="234.300" y="72.900" width="6.400" height="6.400" rx="0" fill="none" stroke="#000" stroke-width="0.15" />
+<circle cx="237.500" cy="76.100" r="1.850" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="233.300" y1="76.100" x2="241.700" y2="76.100" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="237.500" y1="71.900" x2="237.500" y2="80.300" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="237.500" y="71.700" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >219.5, 38.1</text>
+<line x1="18.000" y1="50.200" x2="304.000" y2="50.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
+<text x="305.500" y="51.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >64.0</text>
+<line x1="18.000" y1="100.200" x2="304.000" y2="100.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
+<text x="305.500" y="101.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >14.0</text>
+<line x1="18.000" y1="109.200" x2="304.000" y2="109.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
+<text x="305.500" y="110.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >5.0</text>
+<text x="305.500" y="36.500" font-size="1.7" fill="#555" text-anchor="start" font-weight="normal" >v (mm from</text>
+<text x="18.000" y="123.700" font-size="2.5" fill="#333" text-anchor="start" font-weight="normal" >u = mm from the left edge (red figures along the top).  v = mm up from the bottom edge.  65 turrets, 6 stand-off holes.</text>
 <line x1="18.000" y1="131.200" x2="118.000" y2="131.200" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
 <line x1="18.000" y1="128.700" x2="18.000" y2="131.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
 <line x1="28.000" y1="129.700" x2="28.000" y2="131.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />

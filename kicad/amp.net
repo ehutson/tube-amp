@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/erichutson/Devel/amp/.claude/worktrees/feat/5w-se-tube-amp-head/kicad/amp.kicad_sch")
-		(date "2026-11-10T18:27:49")
+		(source "amp.kicad_sch")
+		(date "2026-11-10T20:27:31")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -16,7 +16,7 @@
 				(source "amp.kicad_sch")
 				(comment
 					(number "1")
-					(value "3x 12AX7, 6V6GT, 5Y3GT - buffered FX loop ahead of tone stack and master")
+					(value "3x 12AX7, 6V6GT, 5Y3GT - buffered FX loop after the tone stack, ahead of the master")
 				)
 				(comment
 					(number "2")
@@ -326,7 +326,7 @@
 		)
 		(comp
 			(ref "C6")
-			(value "22uF 50V")
+			(value "22nF 630V")
 			(fields
 				(field
 					(name "Footprint")
@@ -340,8 +340,8 @@
 			)
 			(libsource
 				(lib "amp")
-				(part "C_Polarized_US")
-				(description "Polarized capacitor, US symbol")
+				(part "C")
+				(description "Unpolarized capacitor")
 			)
 			(property
 				(name "Sheetname")
@@ -357,7 +357,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "CP_*")
+				(value "C_*")
 			)
 			(sheetpath
 				(names "/")
@@ -1189,8 +1189,8 @@
 			)
 		)
 		(comp
-			(ref "D1")
-			(value "1N4007")
+			(ref "C22")
+			(value "10nF 630V")
 			(fields
 				(field
 					(name "Footprint")
@@ -1204,8 +1204,8 @@
 			)
 			(libsource
 				(lib "amp")
-				(part "D")
-				(description "Diode")
+				(part "C")
+				(description "Unpolarized capacitor")
 			)
 			(property
 				(name "Sheetname")
@@ -1217,17 +1217,17 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "diode")
+				(value "cap capacitor")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+				(value "C_*")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f0e7353c-ec4c-5f66-b70a-f098c0333cf2")
+			(tstamps "54aef9fd-50c9-56f8-993c-c803f15e767e")
 			(units
 				(unit
 					(name "A")
@@ -1520,7 +1520,7 @@
 		)
 		(comp
 			(ref "J4")
-			(value "SPKR 4R")
+			(value "SPEAKER")
 			(fields
 				(field
 					(name "Footprint")
@@ -1574,7 +1574,7 @@
 		)
 		(comp
 			(ref "J5")
-			(value "SPKR 8R")
+			(value "SPEAKER")
 			(fields
 				(field
 					(name "Footprint")
@@ -1612,60 +1612,6 @@
 				(tstamps "/")
 			)
 			(tstamps "25de43de-e552-5dd8-bbe5-6cfd3e7e419e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "S")
-						)
-						(pin
-							(num "T")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J6")
-			(value "SPKR 16R")
-			(fields
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "amp")
-				(part "AudioJack2")
-				(description "Audio Jack, 2 Poles (Mono / TS)")
-			)
-			(property
-				(name "Sheetname")
-				(value "amp")
-			)
-			(property
-				(name "Sheetfile")
-				(value "amp.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "audio jack receptacle mono phone headphone TS connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Jack*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "8c60b2ae-978e-505a-9e38-fa73060ddf51")
 			(units
 				(unit
 					(name "A")
@@ -2768,7 +2714,7 @@
 		)
 		(comp
 			(ref "R13")
-			(value "220k")
+			(value "100k")
 			(fields
 				(field
 					(name "Footprint")
@@ -2822,7 +2768,7 @@
 		)
 		(comp
 			(ref "R14")
-			(value "100k")
+			(value "47k")
 			(fields
 				(field
 					(name "Footprint")
@@ -2876,7 +2822,7 @@
 		)
 		(comp
 			(ref "R15")
-			(value "1k")
+			(value "1.5k")
 			(fields
 				(field
 					(name "Footprint")
@@ -3092,7 +3038,7 @@
 		)
 		(comp
 			(ref "R19")
-			(value "1.5k")
+			(value "2.7k")
 			(fields
 				(field
 					(name "Footprint")
@@ -4171,6 +4117,114 @@
 			)
 		)
 		(comp
+			(ref "R39")
+			(value "1M")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "amp")
+				(part "R_US")
+				(description "Resistor, US symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7d7fa34f-856a-5145-ae4f-68c90dab488d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R40")
+			(value "1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "amp")
+				(part "R_US")
+				(description "Resistor, US symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f0b2291b-064f-5cd8-af78-2fc614190bad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "POWER")
 			(fields
@@ -4273,6 +4327,58 @@
 						)
 						(pin
 							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW3")
+			(value "IMPEDANCE")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "amp")
+				(part "SW_SP3T_ROTARY")
+				(description "1P3T")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "413f19c1-ea17-55ce-9c96-e2bd8dd8f044")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
 						)
 					)
 				)
@@ -5114,47 +5220,6 @@
 		)
 		(libpart
 			(lib "amp")
-			(part "D")
-			(description "Diode")
-			(footprints
-				(fp "TO-???*")
-				(fp "*_Diode_*")
-				(fp "*SingleDiode*")
-				(fp "D_*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "D")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Diode")
-				(field
-					(name "Sim.Device") "D")
-				(field
-					(name "Sim.Pins") "1=K 2=A")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
 			(part "Fuse")
 			(description "Fuse")
 			(footprints
@@ -5570,6 +5635,47 @@
 		)
 		(libpart
 			(lib "amp")
+			(part "SW_SP3T_ROTARY")
+			(description "1P3T")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "1P3T")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1P3T")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "16R")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "8R")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "4R")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "COM")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "amp")
 			(part "SW_SPST")
 			(description "Single Pole Single Throw (SPST) switch")
 			(fields
@@ -5923,13 +6029,14 @@
 			(name "/NFB")
 			(class "Default")
 			(node
-				(ref "J5")
-				(pin "T")
+				(ref "R24")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R24")
-				(pin "1")
+				(ref "SW3")
+				(pin "2")
+				(pinfunction "8R_2")
 				(pintype "passive")
 			)
 			(node
@@ -6036,11 +6143,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C6")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "F2")
 				(pin "2")
 				(pintype "passive")
@@ -6072,11 +6174,6 @@
 			)
 			(node
 				(ref "J5")
-				(pin "S")
-				(pintype "passive")
-			)
-			(node
-				(ref "J6")
 				(pin "S")
 				(pintype "passive")
 			)
@@ -6202,6 +6299,22 @@
 		)
 		(net
 			(code "16")
+			(name "Net-(C6-Pad2)")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "P5")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
 			(name "Net-(C7-Pad2)")
 			(class "Default")
 			(node
@@ -6217,7 +6330,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "Net-(C8-Pad2)")
 			(class "Default")
 			(node
@@ -6239,7 +6352,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "Net-(C9-Pad2)")
 			(class "Default")
 			(node
@@ -6295,7 +6408,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "Net-(C10-Pad2)")
 			(class "Default")
 			(node
@@ -6315,7 +6428,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "Net-(C19-Pad1)")
 			(class "Default")
 			(node
@@ -6336,7 +6449,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "Net-(C19-Pad2)")
 			(class "Default")
 			(node
@@ -6357,7 +6470,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "Net-(C20-Pad1)")
 			(class "Default")
 			(node
@@ -6387,7 +6500,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "Net-(C20-Pad2)")
 			(class "Default")
 			(node
@@ -6408,7 +6521,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "Net-(C21-Pad2)")
 			(class "Default")
 			(node
@@ -6429,58 +6542,19 @@
 			)
 		)
 		(net
-			(code "25")
-			(name "Net-(D1-A)")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "V2")
-				(pin "1")
-				(pinfunction "A_1")
-				(pintype "output")
-			)
-			(node
-				(ref "V2")
-				(pin "7")
-				(pinfunction "G_7")
-				(pintype "input")
-			)
-		)
-		(net
 			(code "26")
-			(name "Net-(D1-K)")
+			(name "Net-(C22-Pad1)")
 			(class "Default")
 			(node
-				(ref "C5")
+				(ref "C22")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "D1")
-				(pin "1")
-				(pinfunction "K_1")
+				(ref "P2")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
-			)
-			(node
-				(ref "R13")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "V2")
-				(pin "8")
-				(pinfunction "K_8")
-				(pintype "bidirectional")
 			)
 		)
 		(net
@@ -6564,23 +6638,6 @@
 		)
 		(net
 			(code "31")
-			(name "Net-(P2-Pad2)")
-			(class "Default")
-			(node
-				(ref "P2")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "P5")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "32")
 			(name "Net-(P5-Pad2)")
 			(class "Default")
 			(node
@@ -6596,7 +6653,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "32")
 			(name "Net-(R10-Pad1)")
 			(class "Default")
 			(node
@@ -6612,6 +6669,26 @@
 			(node
 				(ref "R9")
 				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "Net-(R13-Pad1)")
+			(class "Default")
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R39")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R40")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
@@ -6656,6 +6733,61 @@
 		)
 		(net
 			(code "36")
+			(name "Net-(SW3-4R)")
+			(class "Default")
+			(node
+				(ref "SW3")
+				(pin "3")
+				(pinfunction "4R_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "T2")
+				(pin "5")
+				(pinfunction "GRN_4R_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "Net-(SW3-16R)")
+			(class "Default")
+			(node
+				(ref "SW3")
+				(pin "1")
+				(pinfunction "16R_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T2")
+				(pin "3")
+				(pinfunction "WHT_16R_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "Net-(SW3-COM)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "T")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "T")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW3")
+				(pin "5")
+				(pinfunction "COM_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
 			(name "Net-(T1-BLU_0)")
 			(class "Default")
 			(node
@@ -6672,7 +6804,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "40")
 			(name "Net-(T1-WHT_0_(1))")
 			(class "Default")
 			(node
@@ -6694,7 +6826,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "41")
 			(name "Net-(T1-WHT_250V_(2))")
 			(class "Default")
 			(node
@@ -6711,7 +6843,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "42")
 			(name "Net-(T1-YEL_250V_(1))")
 			(class "Default")
 			(node
@@ -6728,7 +6860,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "43")
 			(name "Net-(T2-BLU)")
 			(class "Default")
 			(node
@@ -6745,39 +6877,7 @@
 			)
 		)
 		(net
-			(code "41")
-			(name "Net-(T2-GRN_4R)")
-			(class "Default")
-			(node
-				(ref "J4")
-				(pin "T")
-				(pintype "passive")
-			)
-			(node
-				(ref "T2")
-				(pin "5")
-				(pinfunction "GRN_4R_5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "42")
-			(name "Net-(T2-WHT_16R)")
-			(class "Default")
-			(node
-				(ref "J6")
-				(pin "T")
-				(pintype "passive")
-			)
-			(node
-				(ref "T2")
-				(pin "3")
-				(pinfunction "WHT_16R_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "43")
+			(code "44")
 			(name "Net-(V1A-A)")
 			(class "Default")
 			(node
@@ -6798,7 +6898,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "45")
 			(name "Net-(V1A-G)")
 			(class "Default")
 			(node
@@ -6814,7 +6914,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "46")
 			(name "Net-(V1A-K)")
 			(class "Default")
 			(node
@@ -6835,7 +6935,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "47")
 			(name "Net-(V1B-A)")
 			(class "Default")
 			(node
@@ -6856,7 +6956,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "48")
 			(name "Net-(V1B-G)")
 			(class "Default")
 			(node
@@ -6872,7 +6972,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "49")
 			(name "Net-(V1B-K)")
 			(class "Default")
 			(node
@@ -6893,7 +6993,33 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "50")
+			(name "Net-(V2A-A)")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "V2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "51")
 			(name "Net-(V2A-G)")
 			(class "Default")
 			(node
@@ -6909,7 +7035,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "52")
 			(name "Net-(V2A-K)")
 			(class "Default")
 			(node
@@ -6925,22 +7051,59 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "53")
+			(name "Net-(V2B-G)")
+			(class "Default")
+			(node
+				(ref "C22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "V2")
+				(pin "7")
+				(pinfunction "G_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "54")
+			(name "Net-(V2B-K)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R40")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "V2")
+				(pin "8")
+				(pinfunction "K_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "55")
 			(name "Net-(V3A-A)")
 			(class "Default")
 			(node
-				(ref "C7")
+				(ref "C6")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R18")
 				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R20")
-				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -6951,7 +7114,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "56")
 			(name "Net-(V3A-G)")
 			(class "Default")
 			(node
@@ -6967,14 +7130,9 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "57")
 			(name "Net-(V3A-K)")
 			(class "Default")
-			(node
-				(ref "C6")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "R19")
 				(pin "1")
@@ -6988,7 +7146,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "58")
 			(name "Net-(V3B-A)")
 			(class "Default")
 			(node
@@ -7009,7 +7167,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "59")
 			(name "Net-(V3B-G)")
 			(class "Default")
 			(node
@@ -7025,7 +7183,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "60")
 			(name "Net-(V3B-K)")
 			(class "Default")
 			(node
@@ -7046,7 +7204,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "61")
 			(name "Net-(V4A-G1)")
 			(class "Default")
 			(node
@@ -7062,7 +7220,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "62")
 			(name "Net-(V4A-G2)")
 			(class "Default")
 			(node
@@ -7078,7 +7236,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "63")
 			(name "Net-(V4A-K_G3)")
 			(class "Default")
 			(node
@@ -7099,7 +7257,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "64")
 			(name "unconnected-(SW2-Pad3)")
 			(class "Default")
 			(node
@@ -7110,7 +7268,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "65")
 			(name "unconnected-(SW2-Pad6)")
 			(class "Default")
 			(node
@@ -7121,7 +7279,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "66")
 			(name "unconnected-(T1-GRN_6.3V-Pad12)")
 			(class "Default")
 			(node
@@ -7132,7 +7290,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "67")
 			(name "unconnected-(T2-ORG_n{slash}c-Pad7)")
 			(class "Default")
 			(node

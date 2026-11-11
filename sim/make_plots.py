@@ -74,6 +74,8 @@ def spice_op(nodes, **kw):
 def spice_ac(node, src="in", knobs=None, **kw):
     tmp = tempfile.mktemp(suffix=".dat")
     extra = f".control\nac dec 80 10 30k\nwrdata {tmp} vdb({node})\n.endc"
+    if src == "v2a":      # drive the V2a grid directly (tone-stack response without the preamp voicing)
+        kw.update(vin="VIN in 0 DC 0\nVG2A g2a 0 DC 0 AC 1")
     if src == "ret":
         kw.update(vin="VIN in 0 DC 0\nVRET ret 0 DC 0 AC 1", loop="RLOOP send 0 1Meg")
     out = run(netlist(knobs=knobs, extra=extra, **kw))
@@ -105,7 +107,7 @@ def thd(t, y, f):
 
 # ---------------- 1. power supply ------------------------------------------
 def fig_psu(voc=259., rht=188.):
-    nodes = "b0 b1 b2 b3 b3b b4 hel a1a k1a a1b k1b a2a k2a k2b a3a k3a a3b k3b a6 k6 s6 op1".split()
+    nodes = "b0 b1 b2 b3 b3b b4 hel a1a k1a a1b k1b a2a k2a k2b tap a3a k3a a3b k3b a6 k6 s6 op1".split()
     tmp = tempfile.mktemp(suffix=".dat")
     extra = (".control\nset wr_singlescale\ntran 0.1m 8 0 0.1m uic\n"
              f"wrdata {tmp} " + " ".join(f"v({n})" for n in nodes) + " i(vht1)\n.endc")
@@ -142,7 +144,7 @@ def fig_triode(dc):
     stages = [
         ("V1a input", "b4", "a1a", "k1a", "R3", "R4"),
         ("V1b drive 1", "b4", "a1b", "k1b", "R6", "R7"),
-        ("V2a drive 2", "b3b", "a2a", "k2a", "R11", "R12"),
+        ("V2a drive 2 / tone driver", "b3b", "a2a", "k2a", "R11", "R12"),
         ("V3a recovery", "b3", "a3a", "k3a", "R18", "R19"),
     ]
     fig, axs = plt.subplots(2, 2, figsize=(11, 8))
@@ -238,14 +240,14 @@ def fig_tone():
 
     def panel(ax, title, sweeps, key):
         for i, (lab, kn) in enumerate(sweeps):
-            f, db = spice_ac("tso", "ret", dict(master=1.0, **kn))
+            f, db = spice_ac("tso", "v2a", dict(master=1.0, **kn))
             m = (f > 100) & (f < 3000)
             fmin = f[m][np.argmin(db[m])]
             ax.semilogx(f, db, color=C[i], label=lab if key != "shift" else f"{lab}  (dip {fmin:.0f} Hz)")
             RES["tone"].setdefault(key, {})[lab] = dict(dip_hz=float(fmin), dip_db=float(db[m].min()),
                                                         at_82=float(np.interp(82, f, db)), at_1k=float(np.interp(1000, f, db)),
                                                         at_5k=float(np.interp(5000, f, db)))
-        ax.set(xlim=(20, 20000), ylim=(-5, 35), xlabel="Hz", ylabel="gain, return jack to tone-stack output (dB)", title=title)
+        ax.set(xlim=(20, 20000), ylim=(-5, 35), xlabel="Hz", ylabel="gain, V2a grid to tone-stack output (dB)", title=title)
         ax.legend(fontsize=8, loc="lower right")
 
     panel(axs[0, 0], "SHIFT switch (Bass 5, Mid 3, Treble 5)",
@@ -312,13 +314,13 @@ def fig_freq():
     for i, (lab, g) in enumerate([("GAIN 10", 1.0), ("GAIN 7", 0.3), ("GAIN 5", 0.1), ("GAIN 3", 0.03)]):
         f, db = spice_ac("send", "in", dict(gain=g))
         a.semilogx(f, db, color=C[i], label=lab)
-    a.set(xlim=(20, 20000), xlabel="Hz", ylabel="input to FX SEND (dB)", title="Preamp voicing ahead of the loop")
+    a.set(xlim=(20, 20000), xlabel="Hz", ylabel="input to FX SEND (dB)", title="Input to FX SEND, tone controls at 5")
     a.legend(fontsize=8)
     f, db = spice_ac("spk", "ret", dict(master=1.0, mid=0.5))
     b.semilogx(f, db, color=C[0], label="with NFB (R24 22k)")
     f2, db2 = spice_ac("spk", "ret", dict(master=1.0, mid=0.5), nfb=False)
     b.semilogx(f2, db2, color=C[1], label="NFB lifted")
-    b.set(xlim=(20, 20000), xlabel="Hz", ylabel="RETURN to speaker (dB)", title="Return-to-speaker, tone controls at 5, MASTER 10")
+    b.set(xlim=(20, 20000), xlabel="Hz", ylabel="RETURN to speaker (dB)", title="Return-to-speaker, MASTER 10")
     b.legend(fontsize=8)
     RES["nfb_db"] = float(np.interp(1000, f2, db2) - np.interp(1000, f, db))
     RES["gain_ret_spk_db"] = float(np.interp(1000, f, db))

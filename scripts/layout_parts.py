@@ -36,7 +36,7 @@ class Reg(dict):
         return self[f"{board}.{net}.{row}"][i]
 
 
-def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets=True):
+def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets=True, title_u=None):
     """mp(u, v) -> page coords.  Registers turrets as reg['<tag>.<net>.<T|B>'] = [..]."""
     x0, y0 = mp(0, G.BOARD_W)
     x1, y1 = mp(L, 0)
@@ -125,8 +125,8 @@ def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets
                 ysign = 1 if mp(0, 1)[1] < mp(0, 0)[1] else -1
                 dtext(s, x, y + dy * ysign, NETNAME.get(net, net), 1.55, "#7a1020", weight="bold", halo=G10)
     if title:
-        tx, ty = mp(L / 2, G.BOARD_W)
-        dtext(s, tx, ty + 3.6, title, 2.4, "#555", weight="bold", halo=G10)
+        tx, ty = mp(L / 2 if title_u is None else title_u, G.BOARD_W - 3.4)
+        dtext(s, tx, ty + 0.8, title, 2.4, "#555", weight="bold", halo=G10)
 
 
 # --------------------------------------------------------------- sockets
@@ -213,6 +213,19 @@ def mini_dpdt(s, cx, cy, ref, reg):
             reg[f"{ref}.{k}"] = (x, y)
             dtext(s, cx + (-8.6 if col == 0 else 8.6), y + 0.6, str(k), 1.6, "#111", weight="bold", halo="#fff")
     dtext(s, cx, cy - 8.2, f"{ref} SHIFT", 2.1, "#111", weight="bold", halo="#fff")
+
+
+def selector(s, cx, cy, ref, reg):
+    """Rotary 4/8/16 ohm impedance selector seen from inside (4 solder lugs)."""
+    s.circle(cx, cy, 11.0, s.radgrad([(0, "#4a4f55"), (1, "#1c1f22")]), "#000", 0.25)
+    s.circle(cx, cy, 3.0, "#2c3136", "#000", 0.2)
+    for name, dx, dy in (("3", -6.0, 5.0), ("2", 0.0, 7.5), ("1", 6.0, 5.0), ("5", 0.0, -7.5)):
+        x, y = cx + dx, cy + dy
+        s.rect(x - 1.5, y - 1.5, 3.0, 3.0, "#e3c27a", "#7a6020", 0.2)
+        reg[f"{ref}.{name}"] = (x, y)
+        dtext(s, x + (0 if dx == 0 else (-3.2 if dx < 0 else 3.2)), y + (0.6 if dx else (-2.6 if dy < 0 else 3.6)), name, 1.6, "#fff" if not dx and dy < 0 else "#111", weight="bold", halo=None if not dx and dy < 0 else "#fff")
+    dtext(s, cx, cy - 13.0, f"{ref} IMPEDANCE", 2.1, "#111", weight="bold", halo="#fff")
+    dtext(s, cx, cy - 15.6, "lug 3 = 4\u03a9, 2 = 8\u03a9, 1 = 16\u03a9, 5 = common", 1.45, "#333", halo="#fff")
 
 
 def toggle(s, cx, cy, ref, reg):

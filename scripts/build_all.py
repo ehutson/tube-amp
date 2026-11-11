@@ -87,6 +87,9 @@ def main():
         run(kc, "sch", "export", "svg", sch, "-o", tmp)
         shutil.copy(os.path.join(tmp, "amp.svg"), os.path.join(DRAW, "schematic.svg"))
         run(kc, "sch", "export", "netlist", sch, "-o", os.path.join(kdir, "amp.net"))
+        npath = os.path.join(kdir, "amp.net")       # keep the local checkout path out of the exported netlist
+        txt = open(npath).read().replace(os.path.abspath(kdir) + os.sep, "")
+        open(npath, "w").write(txt)
     os.makedirs(IMG, exist_ok=True)
     for svg in sorted(glob.glob(os.path.join(DRAW, "*.svg"))):
         name = os.path.basename(svg)[:-4]
