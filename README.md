@@ -31,19 +31,23 @@ effects loop, and a wood-wrapped chassis with the tubes on show. Designed around
 ## Regenerating
 
 ```
-brew install librsvg ngspice
+brew install librsvg ngspice            # macOS;  Debian/Ubuntu: apt install librsvg2-bin ngspice
 python3 scripts/build_all.py            # drawings, PDFs, previews
 python3 scripts/build_all.py --kicad    # also the KiCad schematic and its exports (needs kicad-cli)
 python3 scripts/build_bom.py            # docs/BOM.md and docs/bom.csv
 python3 sim/make_plots.py               # analysis plots (needs numpy + matplotlib)
 cd sim && ngspice -b amp.cir            # run the SPICE deck directly
+python3 scripts/check_netlist.py        # schematic netlist == simulated circuit?
 ```
+
+`--kicad` reads KiCad's stock symbol libraries: set `KICAD_SYMBOLS` to their directory if it is not in a standard place
+(for the Linux AppImage, extract it and point at `share/kicad/symbols/`).
 
 Change a position in `scripts/amp_geom.py` or a value in `scripts/parts.py` (and `sim/simlib.py`) and every drawing follows.
 
 ## Status
 
-Designed and simulated, **not yet built**. The schematic passes KiCad ERC and its netlist matches the simulated circuit;
+Designed and simulated, **not yet built**. The schematic passes KiCad ERC and its netlist matches the simulated circuit (`scripts/check_netlist.py`);
 the board layouts were checked against the same netlist. A handful of mechanical dimensions and prices could not be
 verified from manufacturer data and are listed in `docs/BUILD.md` §2 and `docs/BOM.md`. Read the safety section of the build
 guide before starting: this amplifier contains lethal voltages.

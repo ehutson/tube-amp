@@ -29,7 +29,7 @@ R = {
     "R25": ("220k", 220e3, 1, "", "V4 grid leak", "main board"),
     "R26": ("5.6k", 5.6e3, 0.5, "", "V4 grid stopper", "on V4 socket pin 5 (free end to the wire from R25)"),
     "R27": ("270R", 270, 3, "3 W", "V4 cathode bias", "power board"),
-    "R28": ("470R", 470, 2, "2 W", "V4 screen stopper", "on V4 socket pin 6 to 4"),
+    "R28": ("470R", 470, 2, "2 W", "V4 screen stopper", "on V4 socket, pin 6 (unused pin, B+2 tie point) to pin 4"),
     "R29": ("1k", 1e3, 2, "2 W", "B+1 to B+2 dropper", "power board"),
     "R30": ("2.2k", 2.2e3, 2, "2 W", "B+2 to B+3 dropper", "on can capacitor lugs"),
     "R31": ("2.2k", 2.2e3, 2, "2 W", "B+3 to B+4 dropper", "on can capacitor lugs"),
@@ -42,6 +42,7 @@ R = {
     "R38": ("100R", 100, 0.5, "", "Heater artificial centre tap", "on pilot lamp lugs"),
     "R39": ("1M", 1e6, 0.5, "", "V2b grid leak (bootstrapped to the cathode tap)", "main board"),
     "R40": ("1k", 1e3, 1, "", "V2b cathode bias", "main board"),
+    "R41": ("470R", 470, 2, "2 W", "Output-transformer safety load (16 ohm tap to common, always connected)", "SW3 lug 1 to the speaker-jack sleeve link"),
 }
 
 # ref: (value text, voltage, type, function, location)

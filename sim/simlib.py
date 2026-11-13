@@ -1,7 +1,7 @@
 """Netlist generator + ngspice runner for the 5 W SE amp.
 
 All component values live in VALUES so the simulation, the SPICE export and
-the documentation agree.  Usage: see explore.py / make_plots.py.
+the documentation agree.  Usage: see make_plots.py.
 """
 import os
 import subprocess

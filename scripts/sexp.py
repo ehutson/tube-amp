@@ -1,4 +1,5 @@
 """Minimal S-expression reader/writer for KiCad files."""
+import os
 import re
 
 TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()]+')
@@ -42,6 +43,8 @@ def find(node, name):
 
 
 def lib_symbol(libfile, name):
+    if not os.path.exists(libfile):      # KiCad 10: one file per symbol in <lib>.kicad_symdir/
+        libfile = os.path.join(libfile + "dir", name + ".kicad_sym")
     root = parse(open(libfile).read())
     for n in find(root, "symbol"):
         if n[1] == f'"{name}"':

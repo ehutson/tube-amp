@@ -1247,6 +1247,7 @@
 	(junction (at 307.34 72.39) (diameter 0) (color 0 0 0 0) (uuid "4a1ea699-c64a-5324-aca2-a5d21b282477"))
 	(junction (at 307.34 73.66) (diameter 0) (color 0 0 0 0) (uuid "78274e31-bd96-57ad-97b0-d293a56f8b0e"))
 	(junction (at 307.34 85.09) (diameter 0) (color 0 0 0 0) (uuid "decbd4c1-ad47-510e-adf8-e006f33cb690"))
+	(junction (at 309.88 132.08) (diameter 0) (color 0 0 0 0) (uuid "9adff52a-bd23-50e3-826c-1689524437d2"))
 	(junction (at 309.88 191.77) (diameter 0) (color 0 0 0 0) (uuid "ae0ab9dc-d6e6-5678-94e7-8ce872044e68"))
 	(junction (at 309.88 205.74) (diameter 0) (color 0 0 0 0) (uuid "619fc6db-2803-5d28-8512-1ec0d170d719"))
 	(junction (at 312.42 137.16) (diameter 0) (color 0 0 0 0) (uuid "ad48e7ef-00f5-54fd-88cd-96413b032ac7"))
@@ -2124,6 +2125,11 @@
 		(uuid "a251522e-d5e9-5e3a-bc90-994ceda5d4dd")
 	)
 	(wire
+		(pts (xy 309.88 125.73) (xy 309.88 132.08))
+		(stroke (width 0) (type default))
+		(uuid "8845689b-ccc7-5a0a-9cf0-7cc5e0d88de2")
+	)
+	(wire
 		(pts (xy 312.42 137.16) (xy 312.42 119.38))
 		(stroke (width 0) (type default))
 		(uuid "15160565-2df0-5083-91cf-f61e53024a42")
@@ -2746,11 +2752,11 @@
 		(pin "1" (uuid "acec1bbc-ae0e-5146-a775-433595b83dc8"))
 		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR004") (unit 1))))
 	)
-	(text "J1 bushing bonds circuit GND to the\nchassis (safety earth) - the only bond"
+	(text "Circuit GND meets the chassis (safety earth) here only:\nJ1 bushing + soldered bond lug at the input end of the bus"
 		(exclude_from_sim no)
 		(at 14 99.5 0)
 		(effects (font (size 1.2 1.2)) (justify left bottom))
-		(uuid "4fd885c3-ff20-57c4-9786-ad516b06e80a")
+		(uuid "58174169-1315-5d5a-899b-910ec62f46b0")
 	)
 	(symbol
 		(lib_id "amp:C")
@@ -4254,6 +4260,44 @@
 		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR020") (unit 1))))
 	)
 	(no_connect (at 306.07 152.4) (uuid "6270cb12-650d-52a6-b59c-ba76524fd1f2"))
+	(symbol
+		(lib_id "amp:R_US")
+		(at 309.88 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "922be81f-de48-58d2-9b1c-7e06f60e3afc")
+		(property "Reference" "R41" (at 307.88 120.72 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "470R 2W" (at 307.88 123.32 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "" (at 309.88 121.92 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "" (at 309.88 121.92 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 309.88 121.92 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "9f472757-b247-523a-911c-284a263a3a76"))
+		(pin "2" (uuid "4531b312-4dce-5e04-ad71-a9bafde766da"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "R41") (unit 1))))
+	)
+	(symbol
+		(lib_id "amp:GND")
+		(at 309.88 118.11 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "0a905d0f-0b01-50af-b03b-1eaa5121982b")
+		(property "Reference" "#PWR021"
+			(at 312.42 116.21 0)
+			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
+		)
+		(property "Value" "GND" (at 309.88 114.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 309.88 118.11 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "" (at 309.88 118.11 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 309.88 118.11 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "92a8696c-dbf8-5e47-a7dd-83217fad92fa"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR021") (unit 1))))
+	)
 	(label "NFB"
 		(at 312.42 119.38 90)
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left bottom))
@@ -4448,8 +4492,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "0a905d0f-0b01-50af-b03b-1eaa5121982b")
-		(property "Reference" "#PWR021"
+		(uuid "525a3fa5-6889-5dbd-9bb2-e5a447427dcb")
+		(property "Reference" "#PWR022"
 			(at 114.3 266.07 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4457,8 +4501,8 @@
 		(property "Footprint" "" (at 111.76 267.97 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 111.76 267.97 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 111.76 267.97 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "92a8696c-dbf8-5e47-a7dd-83217fad92fa"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR021") (unit 1))))
+		(pin "1" (uuid "c1c5f557-87ce-591e-8293-7c2b01bf03ba"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR022") (unit 1))))
 	)
 	(label "H1"
 		(at 104.14 261.62 0)
@@ -4509,8 +4553,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "525a3fa5-6889-5dbd-9bb2-e5a447427dcb")
-		(property "Reference" "#PWR022"
+		(uuid "d1d9cbc0-1ac9-5b6b-9e6c-d086efccc701")
+		(property "Reference" "#PWR023"
 			(at 144.78 245.75 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4518,8 +4562,8 @@
 		(property "Footprint" "" (at 142.24 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 142.24 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 142.24 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "c1c5f557-87ce-591e-8293-7c2b01bf03ba"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR022") (unit 1))))
+		(pin "1" (uuid "f2cbce12-4386-594e-9085-bd78ac1f5b51"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR023") (unit 1))))
 	)
 	(label "B+0"
 		(at 142.24 231.14 90)
@@ -4558,8 +4602,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d1d9cbc0-1ac9-5b6b-9e6c-d086efccc701")
-		(property "Reference" "#PWR023"
+		(uuid "e5339af1-afaf-5f82-8baa-588bee5c5ba3")
+		(property "Reference" "#PWR024"
 			(at 167.64 245.75 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4567,8 +4611,8 @@
 		(property "Footprint" "" (at 165.1 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 165.1 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 165.1 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "f2cbce12-4386-594e-9085-bd78ac1f5b51"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR023") (unit 1))))
+		(pin "1" (uuid "0b5d8f3f-4f90-537e-93d5-02eefe59da1d"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR024") (unit 1))))
 	)
 	(label "B+1"
 		(at 165.1 231.14 90)
@@ -4607,8 +4651,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e5339af1-afaf-5f82-8baa-588bee5c5ba3")
-		(property "Reference" "#PWR024"
+		(uuid "8938efd9-62bb-5b58-bed7-4c935a32bd43")
+		(property "Reference" "#PWR025"
 			(at 190.5 245.75 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4616,8 +4660,8 @@
 		(property "Footprint" "" (at 187.96 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 187.96 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 187.96 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "0b5d8f3f-4f90-537e-93d5-02eefe59da1d"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR024") (unit 1))))
+		(pin "1" (uuid "f1bbd993-5093-517f-800f-8a9785ed75ea"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR025") (unit 1))))
 	)
 	(label "B+2"
 		(at 187.96 231.14 90)
@@ -4656,8 +4700,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8938efd9-62bb-5b58-bed7-4c935a32bd43")
-		(property "Reference" "#PWR025"
+		(uuid "82d0dc18-ce30-5df4-b302-82ad786fca4e")
+		(property "Reference" "#PWR026"
 			(at 213.36 245.75 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4665,8 +4709,8 @@
 		(property "Footprint" "" (at 210.82 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 210.82 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 210.82 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "f1bbd993-5093-517f-800f-8a9785ed75ea"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR025") (unit 1))))
+		(pin "1" (uuid "e2167e41-47f1-5a02-ba0f-f1817abb8454"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR026") (unit 1))))
 	)
 	(label "B+3"
 		(at 210.82 231.14 90)
@@ -4705,8 +4749,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "82d0dc18-ce30-5df4-b302-82ad786fca4e")
-		(property "Reference" "#PWR026"
+		(uuid "2bdff24a-af57-5b18-b49b-afe7f96d7a10")
+		(property "Reference" "#PWR027"
 			(at 236.22 245.75 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4714,8 +4758,8 @@
 		(property "Footprint" "" (at 233.68 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 233.68 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 233.68 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "e2167e41-47f1-5a02-ba0f-f1817abb8454"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR026") (unit 1))))
+		(pin "1" (uuid "0a447c70-311a-52b4-88dc-3927d964f119"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR027") (unit 1))))
 	)
 	(label "B+4"
 		(at 233.68 231.14 90)
@@ -4754,8 +4798,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2bdff24a-af57-5b18-b49b-afe7f96d7a10")
-		(property "Reference" "#PWR027"
+		(uuid "6dae69c5-aafb-54da-b13e-146c2c470f1a")
+		(property "Reference" "#PWR028"
 			(at 259.08 245.75 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4763,19 +4807,19 @@
 		(property "Footprint" "" (at 256.54 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 256.54 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 256.54 247.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "0a447c70-311a-52b4-88dc-3927d964f119"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR027") (unit 1))))
+		(pin "1" (uuid "7584a63c-e9d2-509b-ad3c-9b10823fad75"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR028") (unit 1))))
 	)
 	(label "B+5"
 		(at 256.54 231.14 90)
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left bottom))
 		(uuid "5b8b7f35-5498-5e9c-a96c-716318ff61f5")
 	)
-	(text "224 V"
+	(text "223 V"
 		(exclude_from_sim no)
 		(at 258.04 229.5 0)
 		(effects (font (size 1.2 1.2)) (justify left bottom))
-		(uuid "30959efe-c10c-591a-b00c-ab1748f13052")
+		(uuid "febe7f32-8911-5127-90b1-085a982dc0a6")
 	)
 	(symbol
 		(lib_id "amp:L_Iron")
@@ -4922,8 +4966,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "6dae69c5-aafb-54da-b13e-146c2c470f1a")
-		(property "Reference" "#PWR028"
+		(uuid "e9618630-3b04-5b1c-b647-ebba44ad6a14")
+		(property "Reference" "#PWR029"
 			(at 281.94 200.03 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
@@ -4931,8 +4975,8 @@
 		(property "Footprint" "" (at 279.4 201.93 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 279.4 201.93 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 279.4 201.93 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-		(pin "1" (uuid "7584a63c-e9d2-509b-ad3c-9b10823fad75"))
-		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR028") (unit 1))))
+		(pin "1" (uuid "2ebe4676-eab8-5aac-a992-3e102d54aca4"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR029") (unit 1))))
 	)
 	(symbol
 		(lib_id "amp:C_Polarized_US")
@@ -4957,11 +5001,11 @@
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left bottom))
 		(uuid "2aabc987-fc18-5a70-a733-eecf39e25bb5")
 	)
-	(text "heater elevation ~ +44 V"
+	(text "heater elevation ~ +43 V"
 		(exclude_from_sim no)
 		(at 272 209.54 0)
 		(effects (font (size 1.2 1.2)) (justify left bottom))
-		(uuid "69900426-435e-55c6-a735-8ba1762c75fb")
+		(uuid "e8900cb4-5d4f-5613-9b45-7a17c4e43fec")
 	)
 	(label "H1"
 		(at 304.8 205.74 180)
@@ -5245,11 +5289,11 @@
 		(effects (font (size 1.1 1.1) (color 160 0 30 1)) (justify left bottom))
 		(uuid "849d4e67-15c9-5c6d-9ec5-95029ae39ffd")
 	)
-	(text "158 V"
+	(text "159 V"
 		(exclude_from_sim no)
 		(at 202 151.4 0)
 		(effects (font (size 1.1 1.1) (color 160 0 30 1)) (justify left bottom))
-		(uuid "9484b2b9-892e-5113-9182-3616f094d387")
+		(uuid "2f536c9e-d813-50d2-8633-4c074c96a8ad")
 	)
 	(text "1.1 V"
 		(exclude_from_sim no)

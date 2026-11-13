@@ -2,7 +2,7 @@
 
 Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; their prices are estimates and are included in the total.
 
-**Estimated total: $677** (of which $127 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
+**Estimated total: $675** (of which $127 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
 
 
 ## Tubes
@@ -98,7 +98,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 |---|---|---|---|---|---|---|---|
 | R37 R38 | 1 | 100R 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-100](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R27 | 1 | 270R 3 W Vishay PR03 | AP | [R-PR03-270](https://www.amplifiedparts.com/products/resistor-pr03-vishay-bc-3-watt-power-metal-film) | 3.15 |  | yes |
-| R28 | 1 | 470R 2 W Vishay PR02 (500 V) | AP | [R-PR02-470](https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film) | 2.50 |  | yes |
+| R28 R41 | 2 | 470R 2 W Vishay PR02 (500 V) | AP | [R-PR02-470](https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film) | 2.50 |  | yes |
 | R12 | 1 | 820R 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-820](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R29 | 1 | 1k 2 W Vishay PR02 (500 V) | AP | [R-PR02-1K](https://www.amplifiedparts.com/products/resistor-pr02-vishay-bc-2-watt-power-metal-film) | 2.50 |  | yes |
 | R40 | 1 | 1k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-1K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
@@ -111,10 +111,8 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R17 R21 | 1 | 10k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-10K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R9 R24 | 1 | 22k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-22K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R2 | 1 | 33k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-33K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R10 | 1 | 47k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R14 R34 | 1 | 47k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R3 R6 R11 R13 R18 R20 R22 | 2 | 100k 1 W Vishay PR01 metal film - 7 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R5 | 1 | 100k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R10 R14 R34 | 1 | 47k 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R3 R5 R6 R11 R13 R18 R20 R22 | 2 | 100k 1 W Vishay PR01 metal film - 8 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R25 R33 | 1 | 220k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-220K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R8 | 1 | 470k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-470K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R1 R16 R39 | 1 | 1M 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-1M](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
@@ -191,7 +189,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R25 | 220k | 1 W | V4 grid leak | main board |
 | R26 | 5.6k | 0.5 W | V4 grid stopper | on V4 socket pin 5 (free end to the wire from R25) |
 | R27 | 270R | 3 W | V4 cathode bias | power board |
-| R28 | 470R | 2 W | V4 screen stopper | on V4 socket pin 6 to 4 |
+| R28 | 470R | 2 W | V4 screen stopper | on V4 socket, pin 6 (unused pin, B+2 tie point) to pin 4 |
 | R29 | 1k | 2 W | B+1 to B+2 dropper | power board |
 | R30 | 2.2k | 2 W | B+2 to B+3 dropper | on can capacitor lugs |
 | R31 | 2.2k | 2 W | B+3 to B+4 dropper | on can capacitor lugs |
@@ -204,6 +202,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R38 | 100R | 0.5 W | Heater artificial centre tap | on pilot lamp lugs |
 | R39 | 1M | 0.5 W | V2b grid leak (bootstrapped to the cathode tap) | main board |
 | R40 | 1k | 1 W | V2b cathode bias | main board |
+| R41 | 470R | 2 W | Output-transformer safety load (16 ohm tap to common, always connected) | SW3 lug 1 to the speaker-jack sleeve link |
 | C1 | 22uF | 50 V axial electrolytic | V1a cathode bypass | main board |
 | C2 | 4.7nF | 630 V film | V1a to GAIN coupling | main board |
 | C3 | 1uF | 50 V axial electrolytic | V1b cathode bypass (partial) | main board |

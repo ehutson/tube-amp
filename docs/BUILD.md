@@ -8,7 +8,9 @@ This amplifier contains up to **380 V DC** and mains voltage. The filter capacit
   R33/R34 bleed the supply, but never rely on a bleeder you have not measured.
 - Work with one hand when the amp is live. Clip the meter's black lead to the chassis first.
 - Never run the amp without a speaker (or an 8 Ω 10 W dummy load) connected, and never turn the impedance selector while playing:
-  it breaks the circuit between positions.
+  it breaks the circuit between positions. R41 is only a backstop for the moment when that happens by accident.
+- Sleeve every mains and high-voltage tag with heat-shrink once it is soldered: the IEC inlet tabs, both SW1 terminals and both
+  F2 holder tags. They sit where a hand or a probe goes first.
 - The tubes are exposed and run hot enough to burn (the 6V6 and 5Y3 exceed 150 °C). Keep the head where children, pets and
   curtains cannot reach it.
 - If you have not built a mains-powered project before, have someone who has check the mains and earth wiring before first
@@ -69,8 +71,8 @@ or a variac, and an 8 Ω 10 W resistor as a dummy load.
 4. SW3: step-drill to 20 mm (13/16 in is 20.6 mm and also works), ease to 20.3 mm, then file the 2 mm wide key notch at the top of
    the hole until the selector drops in and cannot rotate.
 5. F2's holder wants a 12.7 mm hole with a flat (12.0 mm across). Drill 12 mm and file to fit so it cannot rotate.
-6. Deburr both sides. Scrape or sand the inside surface bare around the input jack hole and the earth bolt hole so they make
-   metal-to-metal contact.
+6. Deburr both sides. Scrape or sand the inside surface bare around the input jack hole, the earth bolt hole and the main
+   board's stand-off hole nearest the input jack (the chassis bond lug sits there) so they make metal-to-metal contact.
 7. Fit grommets in G1–G3.
 
 ## 5. Woodwork
@@ -117,7 +119,8 @@ Parts that are **not** on the boards:
 | R17 10 k, R21 10 k | on V3 pins 2 and 7 (free ends to the shielded cables) |
 | R24 22 k | on V3 pin 8; its free end takes the feedback wire from SW3 lug 2 |
 | R26 5.6 k | on V4 pin 5; its free end takes the wire from the N25 turret |
-| R28 470 Ω 2 W | on V4 pin 4; its free end is the B+2 joint |
+| R28 470 Ω 2 W | on V4, from pin 4 to pin 6. Pin 6 has no connection inside a 6V6 and is the B+2 tie point: wires 13 and 14 land there. Do not leave this joint hanging in the air. |
+| R41 470 Ω 2 W | SW3 lug 1 (16 Ω, with the white lead) to the bare link joining the J4 / J5 sleeves |
 | R30, R31, R32 | across the can capacitor lugs |
 | R35, R36 10 M | on SW2, each from an outer terminal to its common |
 | R37, R38 100 Ω | pilot lamp lugs to the HEL wire |
@@ -132,7 +135,8 @@ Parts that are **not** on the boards:
 3. Heater wiring first: a tightly twisted pair from socket to socket, pressed into the corner behind the sockets.
 4. Toroid on its rubber pads with the dish washer and bolt. **The bolt must touch the chassis at one end only** (top plate). A metal
    path from the bottom of the bolt back to the chassis forms a shorted turn and will burn out the transformer.
-5. Boards on 1/2 in stand-offs.
+5. Boards on 1/2 in stand-offs. Under the foot of the main board's front stand-off nearest the input jack (bottom-left in the
+   wiring view), clamp a locking solder lug between the stand-off and the bare chassis: this is the chassis bond (wire 24a).
 6. Front panel parts, then the wiring in the order of the list in §9.
 
 ### Socket orientation (seen from below, as in the wiring view)
@@ -183,8 +187,8 @@ and insulated at the other.
 | 10 | L1 lead 2 | C13 + (B+1) | choke lead |
 | 11 | T2 brown | B+1 turret (R29 top) | OT lead |
 | 12 | T2 blue | V4 pin 3 | OT lead |
-| 13 | B+2 turret (R29 bottom, under board) | free end of R28 at V4 | red |
-| 14 | free end of R28 | can 40 µF lug | red |
+| 13 | B+2 turret (R29 bottom, under board) | V4 pin 6 (R28 tie point) | red |
+| 14 | V4 pin 6 | can 40 µF lug | red |
 | 15 | can 20 µF lug "B+3" | R18 lower turret (under board) | red |
 | 16 | can 20 µF lug "B+4" | V2 pin 6, and on to R11 lower turret (under board) | red |
 | 17 | can 20 µF lug "B+5" | R3 lower turret (under board) | red |
@@ -195,6 +199,7 @@ and insulated at the other.
 | 22 | heater pair | V4 2/7, V3, V2, V1 (4+5 and 9), pilot lamp lugs | green twisted pair |
 | 23 | J1 tip | R2 at V1 pin 2 | shielded; shield to J1 sleeve |
 | 24 | J1 sleeve + switch lug | ground bus, input end | black |
+| 24a | ground bus, input end | chassis bond lug under the stand-off beside it | black 18–20 AWG, as short as possible, soldered at both ends |
 | 25 | V1 pin 1 / 3 / 6 / 8 | A1A / K1A / A1B / K1B turrets | blue / yellow / blue / yellow |
 | 26 | P1T turret (C2 lower) | P1 lug 3 | violet |
 | 27 | P1 lug 2 | R5 at V1 pin 7 | shielded; shield to P1 lug 1 |
@@ -234,7 +239,8 @@ Use the dim-bulb tester (or a variac) for steps 2–5. Meter black lead on the c
 
 1. **No tubes, not plugged in.** Earth pin of the mains plug to chassis: under 0.5 Ω. Each mains pin to chassis: open circuit.
    B+0 to chassis: rises towards about 270 kΩ as the meter charges the capacitors (not a short). Speaker jack sleeves to chassis:
-   a few ohms (via the bus and input jack), and open if you lift the bus wire from J1 (one bond only).
+   under 1 Ω (via the bus and the bond at the input end). OT secondary: SW3 common to a speaker sleeve
+   reads under 1 Ω in each detent (the winding; R41 is in parallel with it).
 2. **No tubes, power on.** Lamp lights. AC between V5 pins 4 and 6: about 520 V; each to chassis: about 260 V. If you read near zero
    between pins 4 and 6, the two HV windings are in opposition: swap the yellow and white of one winding at the centre-tap joint.
    AC between V5 pins 2 and 8: 5.2–5.6 V unloaded. Heaters: 6.6–7.2 V unloaded at any socket (pins 4/5 to 9), pilot lamp lit.

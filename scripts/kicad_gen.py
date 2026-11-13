@@ -5,9 +5,10 @@ import uuid
 
 import sexp
 
-KLIB = os.environ.get("KICAD_SYMBOLS", "/Volumes/KiCad/KiCad/KiCad.app/Contents/SharedSupport/symbols/")
-if not os.path.isdir(KLIB):
-    KLIB = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/"
+# first existing directory wins; set KICAD_SYMBOLS if yours is elsewhere (e.g. an extracted AppImage)
+KLIB = next((d for d in (os.environ.get("KICAD_SYMBOLS", ""), "/usr/share/kicad/symbols/",
+                         "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/",
+                         "/Volumes/KiCad/KiCad/KiCad.app/Contents/SharedSupport/symbols/") if os.path.isdir(d)), "")
 V10_ONLY = {"show_name", "do_not_autoplace", "in_pos_files", "duplicate_pin_numbers_are_jumpers", "embedded_fonts"}
 NS = uuid.UUID("5a1f0e2c-7c1b-4f1e-9b57-6f6d3a1c2b00")
 

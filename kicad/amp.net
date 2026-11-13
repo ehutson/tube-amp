@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "amp.kicad_sch")
-		(date "2026-11-10T20:27:31")
+		(date "2026-11-12T22:01:10")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -4225,6 +4225,60 @@
 			)
 		)
 		(comp
+			(ref "R41")
+			(value "470R 2W")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "amp")
+				(part "R_US")
+				(description "Resistor, US symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "amp")
+			)
+			(property
+				(name "Sheetfile")
+				(value "amp.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "922be81f-de48-58d2-9b1c-7e06f60e3afc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "POWER")
 			(fields
@@ -4566,7 +4620,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c333a572-35f0-5c78-876d-235a891167a1" "dd8d66ee-3bbd-50ed-9791-d2ff911dae89"
+			(tstamps "dd8d66ee-3bbd-50ed-9791-d2ff911dae89" "c333a572-35f0-5c78-876d-235a891167a1"
 				"0301a90e-a8a2-5465-ad93-7a110237d9fa"
 			)
 			(units
@@ -6251,6 +6305,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R41")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R7")
 				(pin "2")
 				(pintype "passive")
@@ -6752,6 +6811,11 @@
 			(code "37")
 			(name "Net-(SW3-16R)")
 			(class "Default")
+			(node
+				(ref "R41")
+				(pin "2")
+				(pintype "passive")
+			)
 			(node
 				(ref "SW3")
 				(pin "1")

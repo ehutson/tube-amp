@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 kicad/*.kicad_prl
 kicad/*-backups/
+kicad/.history/
 kicad/fp-info-cache
 .DS_Store

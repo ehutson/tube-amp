@@ -113,7 +113,7 @@ def build():
     s.gnd((33.02, 86.36))
     s.wire(j1["S"], (33.02, 73.66), (33.02, 68.58))
     s.gnd((33.02, 68.58), rot=180)
-    s.text("J1 bushing bonds circuit GND to the\nchassis (safety earth) - the only bond", 14, 99.5, 1.2)
+    s.text("Circuit GND meets the chassis (safety earth) here only:\nJ1 bushing + soldered bond lug at the input end of the bus", 14, 99.5, 1.2)
     # coupling + gain pot
     c2a, c2b = C("C2", 78.74, Y1 - 12.7, 90)
     s.wire(v1a["out"], c2a)
@@ -285,6 +285,10 @@ def build():
     s.wire((bx, 160.02), (bx, 162.56))
     s.gnd((bx, 162.56))
     s.nc(t2["7"])
+    # safety load across the whole secondary: the OT is never unloaded (SW3 between positions, no speaker plugged in)
+    r41 = s.place("R_US", "R41", val("R41"), 309.88, 121.92, 0, ref_at=(-2.0, -1.2, "right"), val_at=(-2.0, 1.4, "right"))
+    s.wire(r41["2"], (309.88, 132.08))
+    s.gnd(r41["1"], rot=180)
     s.wire((312.42, 137.16), (312.42, 119.38))
     s.label("NFB", (312.42, 119.38), 90)
     s.text("SW3 selects the tap; J4 and J5 are in parallel (two cabinets:\nset SW3 to half the impedance of each cabinet).", 318, 168.5, 1.2)
@@ -329,7 +333,7 @@ def build():
     # B+ chain
     s.wire((127.0, 264.16), (134.62, 264.16), (134.62, YR), (142.24, YR))
     nodes = [("B+0", 142.24, "C12"), ("B+1", 165.1, "C13"), ("B+2", 187.96, "C14"), ("B+3", 210.82, "C15"), ("B+4", 233.68, "C16"), ("B+5", 256.54, "C17")]
-    volts = {"B+0": "263 V", "B+1": "254 V", "B+2": "246 V", "B+3": "237 V", "B+4": "230 V", "B+5": "224 V"}
+    volts = {"B+0": "263 V", "B+1": "254 V", "B+2": "246 V", "B+3": "237 V", "B+4": "230 V", "B+5": "223 V"}
     for name, x, cref in nodes:
         c1, c2 = C(cref, x, 243.84, pol=True)
         s.wire((x, YR), c1)
@@ -362,7 +366,7 @@ def build():
     s.wire(c18b, (288.29, 261.62 + DY), (ex, 261.62 + DY))
     s.wire((288.29, 248.92 + DY), (293.37, 248.92 + DY))
     s.label("HEL", (293.37, 248.92 + DY), 0)
-    s.text("heater elevation ~ +44 V", 272, 270.5 + DY, 1.2)
+    s.text("heater elevation ~ +43 V", 272, 270.5 + DY, 1.2)
     # heaters
     H1Y, H2Y, HX0 = 266.7 + DY, 271.78 + DY, 304.8
     s.wire((HX0, H1Y), (388.62, H1Y))
@@ -396,7 +400,7 @@ def build():
     # DC voltage annotations (simulated)
     for txt, x, y in (("153 V", 67.5, 62.5), ("1.1 V", 58, 91), ("159 V", 128.5, 62.5), ("1.2 V", 119, 91),
                       ("136 V", 189.5, 62.5), ("0.8 V", 180, 91), ("88 V", 313, 70.2),
-                      ("182 V", 67.5, 151.4), ("1.5 V", 58, 180), ("158 V", 202, 151.4), ("1.1 V", 199.5, 181.5),
+                      ("182 V", 67.5, 151.4), ("1.5 V", 58, 180), ("159 V", 202, 151.4), ("1.1 V", 199.5, 181.5),
                       ("249 V", 250.5, 133.6), ("12 V  43 mA", 233.5, 161.5), ("245 V", 258, 147.5)):
         s.text(txt, x, y, 1.1, color=(160, 0, 30))
     s.text("INPUT STAGE", 55, 44, 1.4, bold=True)

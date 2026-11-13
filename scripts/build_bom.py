@@ -72,7 +72,7 @@ CODE = {"100R": "100", "820R": "820", "1k": "1K", "1.5k": "1D5K", "1.8k": "1D8K"
 def resistor_rows():
     groups = {}
     for ref, (v, ohms, w, rating, fn, loc) in P.R.items():
-        groups.setdefault((v, w), []).append(ref)
+        groups.setdefault((v, max(w, 1)), []).append(ref)
     rows = []
     for (v, w), refs in sorted(groups.items(), key=lambda kv: P.R[kv[1][0]][1]):
         n = len(refs)

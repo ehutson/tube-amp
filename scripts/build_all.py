@@ -3,7 +3,7 @@
     python3 scripts/build_all.py            # drawings only
     python3 scripts/build_all.py --kicad    # also regenerate + export the KiCad schematic (needs kicad-cli)
 
-Requires rsvg-convert (brew install librsvg).
+Requires rsvg-convert (brew install librsvg / apt install librsvg2-bin).
 """
 import glob
 import os
@@ -78,8 +78,6 @@ def main():
         import build_schematic
         run(sys.executable, os.path.join(HERE, "build_schematic.py"))
         kc = shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-        if not os.path.exists(kc):
-            kc = "/Volumes/KiCad/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
         kdir = os.path.join(HERE, "..", "kicad")
         sch = os.path.join(kdir, "amp.kicad_sch")
         run(kc, "sch", "export", "pdf", sch, "-o", os.path.join(DRAW, "schematic.pdf"))

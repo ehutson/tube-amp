@@ -196,11 +196,11 @@ def wiring_view(path):
     lab(238, 199.5, "BRN = B+1", 1.6, "#5a3210", wt="normal")
     # B+2: power board -> screen resistor -> can
     b2 = tb("W", "B2", "B", 0)
-    r28 = pl(273, 161)
+    r28, r28j = R["V4.6"], pl(273, 161)      # pin 6 is unused in a 6V6: B+2 tie point for R28
     LP.small_res(s, R["V4.4"], r28, "R28", 470, watts=2, lab_off=(11, 3.4))
-    W("red", pl(*b2), "U", pl(b2[0] - 4, 56), pl(b2[0] - 4, 112), "U", pl(b2[0] - 4, Y_B2), pl(X_B2, Y_B2), pl(X_B2, 161), r28)
+    W("red", pl(*b2), "U", pl(b2[0] - 4, 56), pl(b2[0] - 4, 112), "U", pl(b2[0] - 4, Y_B2), pl(X_B2, Y_B2), pl(X_B2, 161), r28j, r28)
     Y2 = 170.5
-    W("red", r28, pl(273, Y2), pl(74, Y2), pl(74, 220.5), R["CAN.40"])
+    W("red", r28, r28j, pl(273, Y2), pl(74, Y2), pl(74, 220.5), R["CAN.40"])
     dot(r28)
     # can droppers
     for a_, b_, ref, ohm in (("40", "20a", "R30", 2.2e3), ("20a", "20b", "R31", 2.2e3), ("20b", "20c", "R32", 4.7e3)):
@@ -381,6 +381,11 @@ def wiring_view(path):
     W("black", R["J1.S"], fw(19, 42), fw(19, 12), pl(27, 6), pl(27, BUSY))
     dot(pl(27, BUSY))
     W("black", R["J1.SW"], fw(44.5, 48), fw(27.5, 48), R["J1.S"], sw=1.0)
+    # soldered chassis bond: lug clamped between the front-left stand-off and the chassis (backs up the J1 bushing)
+    bond = main_mp(*min(G.MAIN_MOUNTS))
+    W("black", (R["M.BUS.L"][0] + 0.5, R["M.BUSY"]), bond, sw=1.4)
+    dot(bond)
+    lab(29, 33, "CHASSIS BOND: bus to a solder lug under this stand-off", 1.4, "#111", anchor="start")
 
     # ======================= speaker selector / jacks / NFB ================================
     ots = G.GROMMETS["OT_SEC"]
@@ -401,6 +406,8 @@ def wiring_view(path):
     W("black", pl(*ots), pl(203, 249), rw(203, 62), rw(164, 62), rw(164, 58))
     W("black", rw(G.REAR["J4"]["x"] - 12.5, 58), rw(98, 58), pl(98, 242), pl(64, 236), pl(52, 226), R["CAN.G"])
     dot(rw(G.REAR["J4"]["x"] - 12.5, 58))
+    # safety load: keeps a load on the OT while SW3 is between positions or no speaker is plugged in
+    LP.small_res(s, R["SW3.1"], rw(164, 58), "R41", 470, watts=2, lab_off=(9, 0))
     # negative feedback: 8 ohm tap (yellow lead at the selector) -> R24 on V3 pin 8
     W("pink", R["SW3.2"], rw(184.5, 24), rw(193.5, 16), pl(202, 248), pl(202, 211), pl(197, 211), pl(197, 147.5), r24, r=2.0)
     dot(r24)
@@ -419,7 +426,7 @@ def wiring_view(path):
     notes = [
         "Resistors shown on tube sockets / pots / jacks are soldered directly to those lugs (grid stoppers go right at the socket pin).",
         "Pot lugs are numbered 1 = counter-clockwise end, 2 = wiper, 3 = clockwise end (seen from the knob side).  "
-        "All rear jacks sit in insulating shoulder washers; only the INPUT jack bonds circuit ground to the chassis.",
+        "All rear jacks sit in insulating shoulder washers; circuit ground meets the chassis only at the input end (J1 bushing + the soldered bond lug).",
         "Mains safety earth: IEC earth tab to its own ring terminal and bolt on the chassis - nothing else under that bolt except the transformer shield (purple).",
     ]
     for i, n in enumerate(notes):

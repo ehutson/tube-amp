@@ -55,7 +55,7 @@ Antek AS-05TC250, from Antek's datasheet and test sheet (https://www.antekinc.co
 | Winding | Rating | Use here | Load |
 |---|---|---|---|
 | 2 × 115 V primary (BLK/RED) | – | in parallel for 120 V | |
-| 2 × 250 V (YEL/WHT), 136 Ω each | 70 mA (product page) | in series = 250-0-250 V for the 5Y3 | 49 mA DC |
+| 2 × 250 V (YEL/WHT), 136 Ω each | 70 mA (product page) | in series = 250-0-250 V for the 5Y3 | 49 mA DC = 56 mA rms per winding |
 | 6.3 V (BRN/BRN) | 2 A | all heaters + pilot lamp | 1.50 A |
 | 6.3 V with 5 V tap (GRN / ORG / BLU) | 2 A | 5 V tap for the 5Y3 filament | 2.0 A |
 | static shield (PUR) | | to safety earth | |
@@ -69,8 +69,9 @@ primary resistance 22 Ω per winding.
 floats at B+ potential (that is why the rectifier needs its own winding, and why this transformer makes the tube
 rectifier possible).
 
-**HV current:** 43.3 mA (6V6 cathode) + 1.4 mA (V1) + 1.8 mA (V2) + 1.3 mA (V3) + 0.9 mA (bleeder) = **48.7 mA DC**
-against a 70 mA winding.
+**HV current:** 43.3 mA (6V6 cathode) + 1.4 mA (V1) + 1.8 mA (V2) + 1.3 mA (V3) + 0.9 mA (bleeder) = **48.7 mA DC**.
+The winding rating is an rms figure and a capacitor-input rectifier draws its current in short pulses, so the number to compare
+is the simulated **56 mA rms per winding against 70 mA** (80 %), not the DC current.
 
 **Total VA (estimate):** heaters 6.3 × 1.5 = 9.5 VA, filament 5 × 2 = 10 VA, HV ≈ 263 V × 0.049 A × ~1.8 (capacitor-input
 form factor) ≈ 23 VA. About 42 VA of 50 VA. The form factor is an estimate; the transformer will run warm, not hot.
@@ -183,6 +184,12 @@ sees their impedances in parallel: set SW3 to the combined value (two 16 Ω cabi
 its own impedance). The selector is not a make-before-break switch, so change it only with the amp off or MASTER at zero: a
 pentode output stage must never run without a load. The sleeves and the black common lead are grounded.
 
+**Safety load.** R41 (470 Ω, 2 W) is wired permanently from the 16 Ω tap to common, so the transformer still sees a load
+(about 150 kΩ reflected to the primary instead of an open circuit) while SW3 is between positions or if a speaker lead falls out.
+It is a backstop that limits the flyback voltage, not permission to play without a speaker. It takes 16/470 = 3 % of the output
+power (0.15 dB) on every selector setting and dissipates under 0.2 W at full output. It is **not in the simulation**; the
+power figures above are without it.
+
 **Negative feedback.** R24 (22 k) from the 8 Ω tap to V3b's unbypassed cathode gives 6.8 dB of feedback (simulated), as in a 5F1
 Champ. It is taken from the yellow lead at the selector lug, not from the jacks, so the feedback is the same whichever
 impedance is selected. R24 sits on V3's socket (pin 8) so the wire from the selector does not have to cross the board. It lowers the output impedance a little and roughly halves residual hum. Lift one end of R24 for a looser,
@@ -197,8 +204,8 @@ the plate resistor in parallel with whatever follows.
 
 | Stage | B+ | Plate | Cathode | Current | R_k / C_k | Gain | Notes |
 |---|---|---|---|---|---|---|---|
-| V1a input | 224 V | 153 V | 1.07 V | 0.71 mA | 1.5 k / 22 µF | 58 | Fender first stage |
-| V1b drive 1 | 224 V | 159 V | 1.17 V | 0.65 mA | 1.8 k / 1 µF | 52 above 190 Hz, 29 below | partial bypass |
+| V1a input | 223 V | 153 V | 1.07 V | 0.71 mA | 1.5 k / 22 µF | 58 | Fender first stage |
+| V1b drive 1 | 223 V | 159 V | 1.17 V | 0.65 mA | 1.8 k / 1 µF | 52 above 190 Hz, 29 below | partial bypass |
 | V2a drive 2 / tone driver | 230 V | 136 V | 0.77 V | 0.94 mA | 820 Ω / none | 28 (into the stack) | soft-clipping stage |
 | V2b send follower | 230 V | – | 88 V | 0.87 mA | 1 k bias + 100 k load | 0.97 | AC coupled, bootstrapped grid leak |
 | V3a return | 237 V | 182 V | 1.48 V | 0.55 mA | 2.7 k / none | 20 | clean to 2 V peak in |
@@ -335,7 +342,10 @@ V2a's grid to the wiper, i.e. including V2a's gain.
 - Heaters: AC, tightly twisted pair, elevated to +43 V, artificial centre tap. The pair runs behind the socket row, against the
   chassis, away from the board.
 - Ground: one bus wire along the front edge of both boards. Every stage returns to it in signal order, the reservoir capacitor and
-  the HV centre tap join at the far (power) end, and the bus is bonded to the chassis at exactly one place: the input jack.
+  the HV centre tap join at the far (power) end, and the bus is bonded to the chassis at exactly one place: the input end.
+  There the bond is made twice over, by the input jack's bushing and by a soldered wire to a lug clamped under the board
+  stand-off next to it. The jack nut clamps through the wood fascia and can work loose as the wood moves; the guitar's strings
+  must not lose their connection to safety earth when it does.
   All rear-panel jacks are insulated from the chassis so they cannot form a second bond.
 - Safety earth: the IEC earth pin goes to its own bolt on the rear panel, with only the transformer's static shield under the
   same bolt.
@@ -368,7 +378,7 @@ below full output before feedback. This is an estimate, not a measurement.
 
 | Option | Effect | Check |
 |---|---|---|
-| GZ34 / 5AR4 in place of the 5Y3 (plug-in) | B+0 rises to about 304 V, 4.5 W at 5 % THD, 6.3 W flat-out (simulated) | Plate dissipation becomes about 13 W: use a 14 W tube (JJ 6V6S) and change R27 to 330 Ω. Not the baseline. |
+| GZ34 / 5AR4 in place of the 5Y3 (plug-in) | B+0 rises to about 304 V, 4.5 W at 5 % THD, 6.3 W flat-out (simulated) | Plate dissipation becomes about 13 W: use a 14 W tube (JJ 6V6S) and change R27 to 330 Ω. HV winding current rises to about 65 mA rms of 70. Not the baseline. |
 | Lift R24 | No feedback: about 7 dB more gain after the loop, looser bass, more hum | – |
 | C3 22 µF | Full-range gain in V1b: fatter, flabbier overdrive | – |
 | Remove C19 | Darker at low GAIN settings | – |
@@ -376,10 +386,10 @@ below full output before feedback. This is an estimate, not a measurement.
 
 ## 13. Verification done, and what is not verified
 
-- The KiCad schematic passes ERC with no violations, and its netlist was compared automatically with the simulated netlist:
-  of the 59 shared resistors and capacitors, 57 trace to the same nodes automatically and the other two (C20, which the schematic
-  routes through the SHIFT switch, and R21, which hangs on the MASTER wiper) were checked by hand. The same check found and
-  removed a short between the 8 Ω and 16 Ω taps in an earlier draft of the selector drawing.
+- The KiCad schematic passes ERC with no violations, and `python3 scripts/check_netlist.py` compares its netlist with the
+  simulated netlist: every resistor, capacitor and tube electrode that both contain (82 of them) sits on the same net in both.
+  Parts only one side has (pots, jacks, switches, transformers, heater wiring, R41) are outside that check. An earlier version
+  of the check found and removed a short between the 8 Ω and 16 Ω taps in a draft of the selector drawing.
 - Both turret-board layouts were checked the same way: all 39 board-mounted parts sit between the two nets they have in the simulation.
 - The 6V6 model reproduces the datasheet point (250 V, 250 V, −12.5 V → 44.8 mA vs 45 mA).
 - **Not verified:** nothing has been built or measured. The tube models are behavioural; grid-current and overdrive behaviour in
