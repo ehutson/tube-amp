@@ -5,6 +5,7 @@ import amp_geom as G
 import parts as P
 import svg as S
 
+SPAN_LABEL = {"R40": (1.5, 7.5), "R39": (-1.5, 7.5)}     # label placed by hand: mm across the part, or (du, dv) from its middle
 NETNAME = {"B3": "B+3", "B3B": "B+4", "B4": "B+5", "B0": "B+0", "B1": "B+1", "B2": "B+2", "N25G": "N25"}
 ALU = "#d9dde1"
 ALU_EDGE = "#7b848c"
@@ -67,7 +68,7 @@ def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets
             net = c["top"] if row == "T" else c["bot"]
             if prev is not None:
                 pnet = prev["top"] if row == "T" else prev["bot"]
-                if pnet == net and net != "GND":
+                if pnet == net and net not in ("GND", None):
                     a, b = mp(prev["u"], v), mp(c["u"], v)
                     s.line(a[0], a[1], b[0], b[1], "#6b4a1e", 1.3)
                     s.line(a[0], a[1], b[0], b[1], "#d59a55", 0.9)
@@ -79,8 +80,12 @@ def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets
     # components
     for c in cols:
         pt, pb = mp(c["u"], G.ROW_TOP), mp(c["u"], G.ROW_BOT)
-        reg.setdefault(f"{tag}.{c['top']}.T", []).append(pt)
-        reg.setdefault(f"{tag}.{c['bot']}.B", []).append(pb)
+        if c["top"]:
+            reg.setdefault(f"{tag}.{c['top']}.T", []).append(pt)
+        if c["bot"]:
+            reg.setdefault(f"{tag}.{c['bot']}.B", []).append(pb)
+        if c["mid"]:
+            reg.setdefault(f"{tag}.{c['mid']}.M", []).append(mp(c["u"], G.ROW_MID))
         n = len(c["parts"])
         for i, (ref, kind) in enumerate(c["parts"]):
             off = 0.0 if n == 1 else (-3.0 if i == 0 else 2.6)
@@ -110,16 +115,41 @@ def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets
                 elif small:
                     ly = (pt[1] + pb[1]) / 2 - (13.5 if kind == "e" else 15.0)
                     s.text(lx, ly, f"{ref}", 1.75, "#222", rot=-90, halo=G10)
-        for p in (pt, pb):
+        for p, net in ((pt, c["top"]), (pb, c["bot"])):
+            if net:
+                S.turret(s, *p)
+                S.solder(s, p[0], p[1], 1.25)
+    # parts strung between two turrets (along a row, or the arms of a Y on a centre turret)
+    for ref, kind, a, b, _, _ in G.SPAN[id(cols)]:
+        pa, pb = mp(*a), mp(*b)
+        val = P.value(ref)
+        if kind == "r":
+            S.resistor(s, pa, pb, P.R[ref][1], ref, val, P.R[ref][2])
+            if annotate:        # beside the body, reading along it
+                ang = math.degrees(math.atan2(pb[1] - pa[1], pb[0] - pa[0]))
+                ang = ang - 180 if ang > 90 else ang + 180 if ang <= -90 else ang
+                if abs(abs(ang) - 90) < 1:
+                    ang = -90
+                d = SPAN_LABEL.get(ref, 3.4)
+                if isinstance(d, tuple):
+                    nx, ny, ang = d[0], -d[1] * (1 if mp(0, 1)[1] < mp(0, 0)[1] else -1), 0
+                else:
+                    nx, ny = -math.sin(math.radians(ang)) * d, math.cos(math.radians(ang)) * d
+                dtext(s, (pa[0] + pb[0]) / 2 + nx, (pa[1] + pb[1]) / 2 + ny + 0.6, f"{ref} {fmt_val(val)}", 1.75, "#222", rot=ang, halo=G10)
+        elif kind == "f":
+            S.film_cap(s, pa, pb, ref, val.replace("nF", "n"), *G.BODY[ref])
+        else:
+            S.elko(s, pa, pb, ref, val.replace("uF", "µ"), *G.BODY[ref], plus_at_start=True, color=("#2d4f86", "#7fa3d8", "#1c355e"))
+        for p in (pa, pb):
             S.turret(s, *p)
             S.solder(s, p[0], p[1], 1.25)
     # net names at the turrets
     if nets:
         seen = set()
         for c in cols:
-            for row, v, dy in (("T", G.ROW_TOP, -3.0), ("B", G.ROW_BOT, 4.4)):
-                net = c["top"] if row == "T" else c["bot"]
-                if net == "GND" or (net, row, round(c["u"])) in seen:
+            for row, v, dy in (("T", G.ROW_TOP, -3.0), ("B", G.ROW_BOT, 4.4), ("M", G.ROW_MID, -3.0)):
+                net = {"T": c["top"], "B": c["bot"], "M": c["mid"]}[row]
+                if net in ("GND", None) or (net, row, round(c["u"])) in seen:
                     continue
                 x, y = mp(c["u"], v)
                 ysign = 1 if mp(0, 1)[1] < mp(0, 0)[1] else -1

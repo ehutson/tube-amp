@@ -90,7 +90,7 @@ def resistor_rows():
 
 HW = [
     ("Boards", "-", 1, "3 mm (1/8 in) G-10 / FR-4 sheet, at least 300 x 160 mm (AP blank black G-10 11-7/8 x 7-1/16 in)", "AP", "blank G-10 3 mm", 12.00, "SKU / price not captured", "u", AP + "turrets-0172-long-brass-premium-package-10"),
-    ("Boards", "-", 9, "Swage turrets for 3 mm board, pack of 10 (84 used)", "AP", "S-HTUR-SG-3S", 2.29, "pack of 10", "v", AP + "turrets-double-plated-brass-swage-mount-fits-3mm-boards"),
+    ("Boards", "-", 8, "Swage turrets for 3 mm board, pack of 10 (76 used)", "AP", "S-HTUR-SG-3S", 2.29, "pack of 10", "v", AP + "turrets-double-plated-brass-swage-mount-fits-3mm-boards"),
     ("Boards", "-", 1, "Turret staking punch + anvil set", "AP", "S-T-STAKE-SET", 13.95, "", "v", AP + "staking-tool-eyelets-and-turrets"),
     ("Boards", "-", 3, "6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used)", "AP", "S-H172", 2.55, "pack of 4", "v", AP + "standoffs-6-32-female-aluminum"),
     ("Hardware", "-", 4, "6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends)", "AP", "S-HS632-14", 0.85, "pack of 5", "v", AP + "screw-6-32-phillips-pan-head-machine-zinc"),

@@ -208,7 +208,9 @@ def board_template(path, cols, L, mounts, name):
     n = 0
     xs = []
     for c in cols:
-        for v in (G.ROW_TOP, G.ROW_BOT):
+        for v, net in ((G.ROW_TOP, c["top"]), (G.ROW_MID, c["mid"]), (G.ROW_BOT, c["bot"])):
+            if not net:
+                continue
             x, y = P(c["u"], v)
             s.circle(x, y, G.TURRET_DRILL / 2, "#fff", "#000", 0.2)
             s.crosshair(x, y, 2.6)
@@ -229,7 +231,7 @@ def board_template(path, cols, L, mounts, name):
         s.circle(x, y, G.MOUNT_DRILL / 2, "#fff", "#000", 0.2)
         s.crosshair(x, y, 4.2)
         s.text(x, y - 4.4, f"{u:.1f}, {v:.1f}", 1.7, RED, halo="#fbfaf2")
-    for v, lab in ((G.ROW_TOP, "top row"), (G.ROW_BOT, "bottom row"), (G.ROW_BUS, "ground bus")):
+    for v, lab in ((G.ROW_TOP, "top row"), (G.ROW_MID, "centre turrets"), (G.ROW_BOT, "bottom row"), (G.ROW_BUS, "ground bus")):
         x, y = P(L, v)
         s.line(ox, y, ox + L, y, "#999", 0.1, dash="1 1")
         s.text(x + 1.5, y + 0.8, f"{v:.1f}", 2.0, RED, anchor="start")

@@ -95,12 +95,16 @@ REAR = {
 
 # ---- turret boards ----------------------------------------------------------
 BOARD_W = 76.2
-ROW_TOP, ROW_BOT, ROW_BUS = 64.0, 14.0, 5.0     # v coordinates of turret rows
+ROW_TOP, ROW_MID, ROW_BOT, ROW_BUS = 64.0, 39.0, 14.0, 5.0     # v coordinates of turret rows (MID: centre turret of the TAP Y)
+ROW_V = {"T": ROW_TOP, "M": ROW_MID, "B": ROW_BOT}
 STANDOFF = 12.7
 TURRET_DRILL = 2.6       # swage turrets S-HTUR-SG-3S (0.102 in shank) in 3 mm G-10: drill #37 / 2.6 mm
 MOUNT_DRILL = 3.7        # #6 clearance
 
-# column = (parts, top net, bottom net, width).  part = (ref, kind)
+# column = (parts, top net, bottom net, width[, centre net]).  part = (ref, kind).  A net of None means no turret
+# in that row; the optional centre net puts a turret mid-way between the rows.
+# ("gap", w) leaves room for a stand-off, ("sp", w) is plain spacing.
+# Off-board wires leave from the row nearest their destination (top row = tube sockets, bottom row = front panel).
 MAIN_COLS = [
     ([("R4", "r"), ("C1", "e")], "K1A", "GND", 12),
     ([("C2", "f")], "A1A", "P1T", 10),
@@ -111,33 +115,32 @@ MAIN_COLS = [
     ([("R9", "r")], "N9", "GND", 8),
     ([("R7", "r"), ("C3", "e")], "K1B", "GND", 12),
     ("gap", 7),
-    # V2a (drive 2) and the tone stack it drives
+    # V2a (drive 2) and the tone stack it drives; R20 lies along the top row from A2A to TSS
     ([("R12", "r")], "K2A", "GND", 7),
     ([("R11", "r")], "A2A", "B3B", 7),
     ([("C7", "m")], "A2A", "TST", 9),
-    ([("R20", "r")], "A2A", "TSS", 7),
-    # tone-stack caps: TSS on the top row (fed from R20's lower turret by an under-board link), so the wires to
-    # the pots and the SHIFT switch leave from the bottom row, straight off the front edge of the board
+    ("sp", 4),
     ([("C9", "f")], "TSS", "TSM", 10),
     ([("C8", "f")], "TSS", "TSB", 14),
     ([("C21", "f")], "TSS", "SW2B", 11),
     ([("C20", "f")], "TSS", "SW2A", 10),
-    # V2b cathode follower (FX send buffer, after the tone stack)
+    # V2b cathode follower (FX send buffer, after the tone stack); R40, R39 and R13 form a Y on the centre TAP turret
     ([("R14", "r")], "SEND", "N14", 7),
     ([("C5", "f")], "K2B", "N14", 14),
-    ([("R40", "r")], "K2B", "TAP", 7),
-    ([("R39", "r")], "G2B", "TAP", 7),
+    ("sp", 1.5),
+    ([], None, "GND", 7, "TAP"),
+    ("sp", 3.5),
     ([("C22", "f")], "G2B", "TSO", 10),
-    ([("R13", "r")], "TAPG", "GND", 7),
     ("gap", 7),
-    # V3a return recovery -> MASTER, V3b driver
+    # V3a return recovery -> MASTER, V3b driver; C10 lies along the top row from N25 to A3B
+    # (every top-row turret that takes a tube wire stays left of xb 280, clear of the power wiring beside V4)
     ([("R19", "r")], "K3A", "GND", 7),
-    ([("C6", "f")], "A3A", "P5T", 11),
-    ([("R18", "r")], "A3A", "B3", 7),
     ([("R23", "r")], "K3B", "GND", 7),
-    ([("R25", "r")], "N25G", "GND", 7),
+    ([("R25", "r")], "N25", "GND", 7),
+    ("sp", 13),
     ([("R22", "r")], "A3B", "B3", 7),
-    ([("C10", "f")], "A3B", "N25", 11),
+    ([("R18", "r")], "A3A", "B3", 7),
+    ([("C6", "f")], "A3A", "P5T", 11),
 ]
 POWER_COLS = [
     ([("R27", "r")], "K6", "GND", 9),
@@ -149,6 +152,11 @@ POWER_COLS = [
     ([("R34", "r")], "HEL", "GND", 8),
     ([("C18", "e")], "HEL", "GND", 10),
 ]
+# parts strung between two turrets other than a column's top and bottom: (ref, kind, row a, net a, row b, net b),
+# rows T / M / B, turret a to the left of (or above) turret b; the nearest such pair is used
+MAIN_SPAN = [("R20", "r", "T", "A2A", "T", "TSS"), ("C10", "f", "T", "N25", "T", "A3B"),
+             ("R40", "r", "T", "K2B", "M", "TAP"), ("R39", "r", "M", "TAP", "T", "G2B"), ("R13", "r", "M", "TAP", "B", "GND")]
+POWER_SPAN = []
 MAIN_ORIGIN = (11.0, 35.0)      # (xb, y) of the board's front-left corner in the B view
 MARGIN = 6.0
 POWER_GAP = 5.0
@@ -159,19 +167,38 @@ def layout_board(cols):
     u = MARGIN
     out, gaps = [], []
     for c in cols:
-        if c[0] == "gap":
-            gaps.append(u + c[1] / 2)
+        if c[0] in ("gap", "sp"):
+            if c[0] == "gap":
+                gaps.append(u + c[1] / 2)
             u += c[1]
             continue
-        parts, top, bot, w = c
-        out.append(dict(u=u + w / 2, top=top, bot=bot, parts=parts, w=w))
+        parts, top, bot, w = c[:4]
+        out.append(dict(u=u + w / 2, top=top, bot=bot, mid=c[4] if len(c) > 4 else None, parts=parts, w=w))
         u += w
     return u + MARGIN, out, gaps
+
+
+def place_span(cols, span):
+    """-> [(ref, kind, (u, v) a, (u, v) b, net a, net b)]"""
+    key = {"T": "top", "M": "mid", "B": "bot"}
+    out = []
+    for ref, kind, ra, na, rb, nb in span:
+        pairs = [(math.hypot(b["u"] - a["u"], ROW_V[rb] - ROW_V[ra]), a["u"], b["u"]) for a in cols for b in cols
+                 if a[key[ra]] == na and b[key[rb]] == nb and a["u"] <= b["u"] and (a is not b or ra != rb)]
+        _, ua, ub = min(pairs)
+        out.append((ref, kind, (ua, ROW_V[ra]), (ub, ROW_V[rb]), na, nb))
+    return out
 
 
 MAIN_L, MAIN, MAIN_GAPS = layout_board(MAIN_COLS)
 POWER_L, POWER, POWER_GAPS = layout_board(POWER_COLS)
 POWER_ORIGIN = (MAIN_ORIGIN[0] + MAIN_L + POWER_GAP, MAIN_ORIGIN[1])
+SPAN = {id(MAIN): place_span(MAIN, MAIN_SPAN), id(POWER): place_span(POWER, POWER_SPAN)}     # keyed by the column list
+
+
+def board_parts(cols):
+    """-> [(ref, {net, net})] for every part on a board, in a column or strung between turrets"""
+    return [(ref, {c["top"], c["bot"]}) for c in cols for ref, _ in c["parts"]] + [(s[0], {s[4], s[5]}) for s in SPAN[id(cols)]]
 
 
 def board_mounts(L, gaps):

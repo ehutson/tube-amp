@@ -104,6 +104,8 @@
 <text x="121.500" y="40.600" font-size="1.7" fill="#b00020" text-anchor="middle" font-weight="normal" stroke="#fbfaf2" stroke-width="0.48" paint-order="stroke" stroke-linejoin="round" >103.5, 69.2</text>
 <line x1="18.000" y1="50.200" x2="126.000" y2="50.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
 <text x="127.500" y="51.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >64.0</text>
+<line x1="18.000" y1="75.200" x2="126.000" y2="75.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
+<text x="127.500" y="76.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >39.0</text>
 <line x1="18.000" y1="100.200" x2="126.000" y2="100.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />
 <text x="127.500" y="101.000" font-size="2.0" fill="#b00020" text-anchor="start" font-weight="normal" >14.0</text>
 <line x1="18.000" y1="109.200" x2="126.000" y2="109.200" stroke="#999" stroke-width="0.1" stroke-linecap="round" stroke-dasharray="1 1" />

@@ -148,15 +148,9 @@ def wiring_view(path):
     def ptlead(deg, rr=1.0):
         return S.polar(ptx, pty, ptr * rr, deg)
 
-    # ======================= under-board links ====================================
-    a, b = tb("M", "B3", "B", 0), tb("M", "B3", "B", 1)
-    W("red", pl(*a), "U", pl(a[0] + 4, a[1] - 5), pl(b[0] - 4, b[1] - 5), pl(*b))
-    W("violet", pl(*tb("M", "TSS", "B")), "U", pl(*tb("M", "TSS", "T", 0)))
-    W("violet", pl(*tb("M", "N25", "B")), "U", pl(*tb("M", "N25G", "T")))
-    W("yellow", pl(*tb("M", "TAP", "B", 1)), "U", pl(*tb("M", "TAPG", "T")))
-
     # lanes (y) in the channel between the sockets and the boards
-    Y_K2B, Y_G2B, Y_SND, Y_K3A, Y_A3A, Y_K3B, Y_A3B, Y_K6 = 107.0, 110.5, 114.5, 118.0, 121.5, 125.0, 128.5, 133.0
+    # (a wire whose turret is further right takes a lane further from the board, so its drop crosses fewer lanes)
+    Y_K2B, Y_G2B, Y_SND, Y_K3A, Y_K3B, Y_A3B, Y_A3A, Y_K6, Y_N25 = 106.0, 109.2, 112.4, 115.6, 118.8, 122.0, 125.2, 128.4, 131.6
     # power lanes under V5 and their verticals in the corridor between V4 and V5
     X_K6, X_CT, X_CK0, X_CK1, X_B2, X_BRN = 280.0, 283.0, 285.6, 288.2, 290.8, 293.4
     Y_CT, Y_CK0, Y_CK1, Y_B2, Y_BRN = 117.0, 121.0, 125.0, 129.0, 133.0
@@ -214,7 +208,7 @@ def wiring_view(path):
     # B+3 / B+4 / B+5 from the can to the stages
     X_B4, X_RET, X_B3, X_SND, X_K3A = 130.0, 139.0, 143.5, 147.0, 150.5
     b3 = tb("M", "B3", "B", 0)
-    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(X_B3, 188), pl(X_B3, 112), "U", pl(140.3, 104), pl(140.3, 67.3), pl(b3[0] - 5.5, 67.3), pl(b3[0] - 3.2, 58), pl(*b3))
+    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(X_B3, 188), pl(X_B3, 112), "U", pl(137.3, 104), pl(137.3, 67.3), pl(b3[0] - 5.5, 67.3), pl(b3[0] - 3.2, 58), pl(*b3))
     b4 = tb("M", "B3B", "B", 0)
     W("red", R["CAN.20b"], pl(36.5, 193), pl(X_B4, 193), pl(X_B4, 159.3), R["V2.6"])
     W("red", pl(X_B4, 159.3), pl(X_B4, 112), "U", pl(114.5, 104), pl(114.5, 56), pl(*b4))
@@ -284,8 +278,8 @@ def wiring_view(path):
     W("yellow", R["V2.8"], pl(123.5, 145), pl(123.5, Y_K2B), pl(k2b[0], Y_K2B), pl(*k2b), r=2.0)
     W("shield", R["V2.7"], pl(127, 153), pl(127, Y_G2B), pl(g2b[0], Y_G2B), pl(*g2b), sw=2.0, r=2.0)
     lab(194.5, 113.0, "shielded: V2 pin 7 to G2B", 1.4, "#444", wt="normal")
-    W("black", pl(g2b[0], 105.0), "U", pl(203.0, 100.0), pl(203.0, BUSY), sw=0.8)       # its shield pigtail, to the bus
-    dot(pl(203.0, BUSY))
+    W("black", pl(g2b[0], 105.0), "U", pl(191.5, 102.0), pl(191.5, BUSY), sw=0.8)       # its shield pigtail, to the bus
+    dot(pl(191.5, BUSY))
     # ======================= V3: return recovery (pins 1-3) + driver (pins 6-8) =========
     r17 = pl(152.5, 146.5)
     LP.small_res(s, R["V3.2"], r17, "R17", 10e3, lab_off=(-1.5, -3.4))
@@ -304,15 +298,15 @@ def wiring_view(path):
     r24 = pl(190.5, 147.5)
     LP.small_res(s, R["V3.8"], r24, "R24", 22e3, label=False)
     lab(186.5, 150.2, "R24", 1.5, "#111")
-    XM = 210.0     # MASTER wiper cable: under the board between R39 and C22
+    XM = 204.5     # MASTER wiper cable: under the board between the TAP turret and C22
     W("shield", R["P5.2"], fw(320, 66), fw(337, 66), pl(337, 22), pl(XM, 22), pl(XM, 34), "U", pl(XM, 112), "U", pl(XM, 156), r21, sw=2.0)
     dot(r21)
     # ======================= V4 =======================================================
     r26 = pl(268.5, 142.0)
     LP.small_res(s, R["V4.5"], r26, "R26", 5.6e3, label=False)
     lab(266, 150.5, "R26 5.6k", 1.6, "#111", anchor="start")
-    n25g = tb("M", "N25G", "T")
-    W("violet", pl(*n25g), pl(n25g[0], 140.5), r26, r=1.5)
+    n25 = tb("M", "N25", "T")
+    W("violet", pl(*n25), pl(n25[0], Y_N25), pl(r26[0] - OX, Y_N25), r26, r=1.5)
     dot(r26)
     k6 = tb("W", "K6", "T", 0)
     W("yellow", R["V4.8"], pl(232.5, 143), pl(232.5, Y_K6), pl(X_K6, Y_K6), pl(X_K6, 113), pl(k6[0], 113), pl(*k6), r=2.0)
@@ -372,9 +366,9 @@ def wiring_view(path):
     W("violet", pl(*p5t), pl(p5t[0], 35.5), pl(305.5, 35.5), fw(305.5, 54.2), R["P5.3"])
     # pot grounds
     W("black", R["P1.1"], fw(100.5, 54.2), pl(100.5, 34), pl(100.5, BUSY))
-    W("black", R["P4.1"], fw(200.5, 54.2), pl(200.5, 34), pl(200.5, BUSY))
+    W("black", R["P4.1"], fw(195.0, 54.2), pl(195.0, 34), pl(195.0, BUSY))
     W("black", R["P5.1"], fw(334.5, 54.2), pl(334.5, 34), pl(334.5, BUSY))
-    for x_ in (100.5, 200.5, 334.5):
+    for x_ in (100.5, 195.0, 334.5):
         dot(pl(x_, BUSY))
     # input jack
     LP.small_res(s, R["J1.T"], R["J1.S"], "R1", 1e6, label=False)
@@ -445,14 +439,6 @@ def board_drawing(path, cols, L, mounts, title):
         return m + u, m + 8 + (G.BOARD_W - v)
     reg = LP.Reg()
     LP.draw_board(s, mp, cols, L, mounts, "X", reg)
-    if "X.TAPG.T" in reg:       # main board: the four insulated links that run under the board
-        a, b = reg.turret("X", "B3", "B", 0), reg.turret("X", "B3", "B", 1)
-        S.route(s, [a, (a[0] + 4, a[1] + 5), (b[0] - 4, b[1] + 5), b], "red", 1.2, 3.0, under=True)
-        S.route(s, [reg.turret("X", "TSS", "B"), reg.turret("X", "TSS", "T")], "violet", 1.2, 3.0, under=True)
-        S.route(s, [reg.turret("X", "N25", "B"), reg.turret("X", "N25G", "T")], "violet", 1.2, 3.0, under=True)
-        S.route(s, [reg.turret("X", "TAP", "B", 1), reg.turret("X", "TAPG", "T")], "yellow", 1.2, 3.0, under=True)
-        s.text(m, m + 8 + G.BOARD_W + 14, "Dashed = insulated links soldered under the board before it is mounted: B+3 to B+3 (red), "
-               "TSS to TSS and N25 to N25 (violet), TAP to TAPG (yellow).", 2.6, "#333", anchor="start")
     LP.flush(s)
     s.text(m, 9, title + "  -  component side, scale 1:1", 4.0, "#111", anchor="start", weight="bold")
     s.text(m, 14.5, "Top edge faces the tube sockets, bottom edge (ground bus) faces the front panel.  "

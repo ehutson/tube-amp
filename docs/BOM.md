@@ -2,7 +2,7 @@
 
 Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; their prices are estimates and are included in the total.
 
-**Estimated total: $675** (of which $127 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
+**Estimated total: $673** (of which $127 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
 
 
 ## Tubes
@@ -123,7 +123,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
 |---|---|---|---|---|---|---|---|
 | - | 1 | 3 mm (1/8 in) G-10 / FR-4 sheet, at least 300 x 160 mm (AP blank black G-10 11-7/8 x 7-1/16 in) | AP | [blank G-10 3 mm](https://www.amplifiedparts.com/products/turrets-0172-long-brass-premium-package-10) | 12.00 | SKU / price not captured | no |
-| - | 9 | Swage turrets for 3 mm board, pack of 10 (84 used) | AP | [S-HTUR-SG-3S](https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards) | 2.29 | pack of 10 | yes |
+| - | 8 | Swage turrets for 3 mm board, pack of 10 (76 used) | AP | [S-HTUR-SG-3S](https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards) | 2.29 | pack of 10 | yes |
 | - | 1 | Turret staking punch + anvil set | AP | [S-T-STAKE-SET](https://www.amplifiedparts.com/products/staking-tool-eyelets-and-turrets) | 13.95 |  | yes |
 | - | 3 | 6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used) | AP | [S-H172](https://www.amplifiedparts.com/products/standoffs-6-32-female-aluminum) | 2.55 | pack of 4 | yes |
 

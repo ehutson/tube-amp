@@ -90,18 +90,20 @@ Patterns are on `wood_parts.pdf`.
 
 ## 6. Turret boards
 
-1. Cut two boards from 3 mm G-10: main 286.0 × 76.2 mm, power 108.0 × 76.2 mm.
-2. Tape on the drilling templates, centre-punch, drill turret holes 2.6 mm and stand-off holes 3.7 mm. Main board: 65 turrets,
+1. Cut two boards from 3 mm G-10: main 276.0 × 76.2 mm, power 108.0 × 76.2 mm.
+2. Tape on the drilling templates, centre-punch, drill turret holes 2.6 mm and stand-off holes 3.7 mm. Main board: 57 turrets,
    6 stand-offs. Power board: 19 turrets, 4 stand-offs.
 3. Stake the turrets from the component side.
 4. Run the ground bus (bare 20 AWG, doubled, or 18 AWG) along the lower row of bus turrets on each board.
 5. Fit the bare links between adjacent turrets that share a net (shown as copper-coloured links on the layout), and the ground
    drops from each grounded bottom-row turret to the bus.
-6. Fit the under-board wires **before** mounting the boards, leaving 150 mm tails where they leave the board: the four links drawn
-   dashed on the main-board layout (B+3 between the lower turrets of R18 and R22; TSS from R20's lower turret to C9's upper turret; N25 from C10's lower turret to R25's upper turret;
-   TAP from the lower turret of R39/R40 to R13's upper turret), and every dashed wire in the wiring view.
+6. Fit the under-board wires **before** mounting the boards, leaving 150 mm tails where they leave the board: every dashed wire
+   in the wiring view. The boards themselves have no links underneath.
 7. Load the components as drawn. Electrolytic polarity: positive (the grooved end, marked +) to the **upper** row on every board
    capacitor (C1, C3, C11, C12, C13, C18).
+   On the main board two parts lie along the upper row between neighbouring turrets instead of across the board (R20 and C10),
+   and one turret sits in the centre of the board with three resistors meeting on it in a Y: TAP, with R40 up to K2B, R39 up
+   to G2B and R13 down to ground.
 
 ![main board](img/board_main_layout.png)
 
@@ -207,7 +209,7 @@ and insulated at the other.
 | 29 | N9 turret | R10 at V2 pin 2 | violet |
 | 30 | V2 pin 1 / 3 | A2A / K2A turrets | blue / yellow |
 | 31 | V2 pin 8 | K2B turret (C5 upper) | yellow |
-| 32 | V2 pin 7 | G2B turret (R39 upper) | shielded; shield pigtail at the board end, under the board to the ground bus |
+| 32 | V2 pin 7 | G2B turret (C22 upper) | shielded; shield pigtail at the board end, under the board to the ground bus |
 | 33 | SEND turret (R14 upper) | J3 switch lug, and on to J2 tip | violet |
 | 34 | J3 tip | R17 at V3 pin 2 | shielded; shield to J3 sleeve |
 | 35 | V3 pin 1 / 3 / 6 / 8 | A3A / K3A / A3B / K3B turrets | blue / yellow / blue / yellow |
