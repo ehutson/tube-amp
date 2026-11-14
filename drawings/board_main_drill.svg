@@ -102,22 +102,22 @@
 <line x1="133.500" y1="97.600" x2="133.500" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <text x="133.500" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 133.500 36.800)" >115.5</text>
 <text x="133.500" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 133.500 75.800)" >R20</text>
-<circle cx="144.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="141.400" y1="50.200" x2="146.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="144.000" y1="47.600" x2="144.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="144.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="141.400" y1="100.200" x2="146.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="144.000" y1="97.600" x2="144.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="144.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 144.000 36.800)" >126.0</text>
-<text x="144.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 144.000 75.800)" >C8</text>
-<circle cx="156.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="153.400" y1="50.200" x2="158.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="156.000" y1="47.600" x2="156.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<circle cx="156.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
-<line x1="153.400" y1="100.200" x2="158.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<line x1="156.000" y1="97.600" x2="156.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
-<text x="156.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 156.000 36.800)" >138.0</text>
-<text x="156.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 156.000 75.800)" >C9</text>
+<circle cx="142.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="139.400" y1="50.200" x2="144.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="142.000" y1="47.600" x2="142.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="142.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="139.400" y1="100.200" x2="144.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="142.000" y1="97.600" x2="142.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="142.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 142.000 36.800)" >124.0</text>
+<text x="142.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 142.000 75.800)" >C9</text>
+<circle cx="154.000" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="151.400" y1="50.200" x2="156.600" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="154.000" y1="47.600" x2="154.000" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<circle cx="154.000" cy="100.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
+<line x1="151.400" y1="100.200" x2="156.600" y2="100.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<line x1="154.000" y1="97.600" x2="154.000" y2="102.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
+<text x="154.000" y="36.800" font-size="1.7" fill="#b00020" text-anchor="start" font-weight="normal" transform="rotate(-90.00 154.000 36.800)" >136.0</text>
+<text x="154.000" y="75.800" font-size="1.7" fill="#777" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 154.000 75.800)" >C8</text>
 <circle cx="166.500" cy="50.200" r="1.300" fill="#fff" stroke="#000" stroke-width="0.2" />
 <line x1="163.900" y1="50.200" x2="169.100" y2="50.200" stroke="#000" stroke-width="0.15" stroke-linecap="round" />
 <line x1="166.500" y1="47.600" x2="166.500" y2="52.800" stroke="#000" stroke-width="0.15" stroke-linecap="round" />

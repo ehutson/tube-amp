@@ -116,10 +116,12 @@ MAIN_COLS = [
     ([("R11", "r")], "A2A", "B3B", 7),
     ([("C7", "m")], "A2A", "TST", 9),
     ([("R20", "r")], "A2A", "TSS", 7),
-    ([("C8", "f")], "TSB", "TSS", 14),
-    ([("C9", "f")], "TSM", "TSS", 10),
-    ([("C21", "f")], "SW2B", "TSS", 11),
-    ([("C20", "f")], "SW2A", "TSS", 10),
+    # tone-stack caps: TSS on the top row (fed from R20's lower turret by an under-board link), so the wires to
+    # the pots and the SHIFT switch leave from the bottom row, straight off the front edge of the board
+    ([("C9", "f")], "TSS", "TSM", 10),
+    ([("C8", "f")], "TSS", "TSB", 14),
+    ([("C21", "f")], "TSS", "SW2B", 11),
+    ([("C20", "f")], "TSS", "SW2A", 10),
     # V2b cathode follower (FX send buffer, after the tone stack)
     ([("R14", "r")], "SEND", "N14", 7),
     ([("C5", "f")], "K2B", "N14", 14),

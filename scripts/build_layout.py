@@ -151,6 +151,7 @@ def wiring_view(path):
     # ======================= under-board links ====================================
     a, b = tb("M", "B3", "B", 0), tb("M", "B3", "B", 1)
     W("red", pl(*a), "U", pl(a[0] + 4, a[1] - 5), pl(b[0] - 4, b[1] - 5), pl(*b))
+    W("violet", pl(*tb("M", "TSS", "B")), "U", pl(*tb("M", "TSS", "T", 0)))
     W("violet", pl(*tb("M", "N25", "B")), "U", pl(*tb("M", "N25G", "T")))
     W("yellow", pl(*tb("M", "TAP", "B", 1)), "U", pl(*tb("M", "TAPG", "T")))
 
@@ -213,7 +214,7 @@ def wiring_view(path):
     # B+3 / B+4 / B+5 from the can to the stages
     X_B4, X_RET, X_B3, X_SND, X_K3A = 130.0, 139.0, 143.5, 147.0, 150.5
     b3 = tb("M", "B3", "B", 0)
-    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(X_B3, 188), pl(X_B3, 112), "U", pl(141.6, 104), pl(141.6, 67.3), pl(b3[0] - 5.5, 67.3), pl(b3[0] - 3.2, 58), pl(*b3))
+    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(X_B3, 188), pl(X_B3, 112), "U", pl(140.3, 104), pl(140.3, 67.3), pl(b3[0] - 5.5, 67.3), pl(b3[0] - 3.2, 58), pl(*b3))
     b4 = tb("M", "B3B", "B", 0)
     W("red", R["CAN.20b"], pl(36.5, 193), pl(X_B4, 193), pl(X_B4, 159.3), R["V2.6"])
     W("red", pl(X_B4, 159.3), pl(X_B4, 112), "U", pl(114.5, 104), pl(114.5, 56), pl(*b4))
@@ -339,19 +340,20 @@ def wiring_view(path):
     s.text(X, Y, "C19 47pF across lugs 3-2", 1.7, "#111", weight="bold", halo="#fff")
     tst = tb("M", "TST", "B")
     W("violet", pl(*tst), pl(tst[0], 26), pl(255.5, 26), fw(255.5, 54.2), R["P2.3"])
-    tsb = tb("M", "TSB", "T")
-    W("blue", pl(*tsb), "U", pl(tsb[0] - 5.4, tsb[1] - 5), pl(tsb[0] - 5.4, 35), "U", pl(tsb[0] - 5.4, 18), pl(284.5, 18), fw(284.5, 54.2), R["P2.1"])
-    W("blue", pl(*tsb), "U", pl(tsb[0] - 7.2, tsb[1] - 5), pl(tsb[0] - 7.2, 35), "U", pl(tsb[0] - 7.2, 14), pl(150.5, 14), fw(150.5, 54.2), R["P3.1"])
-    tsm = tb("M", "TSM", "T")
-    W("green", pl(*tsm), "U", pl(tsm[0] - 4.3, tsm[1] - 5), pl(tsm[0] - 4.3, 35), "U", pl(tsm[0] - 4.3, 10), pl(121.5, 10), fw(121.5, 54.2), R["P3.3"])
+    # TSB / TSM / SW2A / SW2B are bottom-row turrets: straight off the front edge of the board to the controls
+    tsb = tb("M", "TSB", "B")
+    W("blue", pl(*tsb), fw(tsb[0], 54.2), R["P3.1"])
+    W("blue", pl(*tsb), pl(tsb[0] + 2.5, tsb[1] - 4), pl(tsb[0] + 2.5, 18), pl(284.5, 18), fw(284.5, 54.2), R["P2.1"])
+    tsm = tb("M", "TSM", "B")
+    W("green", pl(*tsm), pl(tsm[0], 10), pl(121.5, 10), fw(121.5, 54.2), R["P3.3"])
     W("bare", R["P3.3"], R["P3.2"], sw=0.9)
     W("green", R["P3.2"], fw(136, 66), fw(171.5, 66), fw(171.5, 54.2), R["P4.3"])
     W("bare", R["P4.3"], R["P4.2"], sw=0.9)
     W("green", R["P4.2"], fw(186, 62), fw(213, 62), fw(213, 38), R["SW2.2"])
     W("bare", R["SW2.2"], R["SW2.5"], sw=0.9)
-    swb, swa = tb("M", "SW2B", "T"), tb("M", "SW2A", "T")
-    W("pink", pl(*swb), "U", pl(swb[0] - 5.0, swb[1] - 5), pl(swb[0] - 5.0, 35), "U", pl(swb[0] - 5.0, 6), pl(225.3, 6), R["SW2.1"])
-    W("orange", pl(*swa), "U", pl(swa[0] - 4.8, swa[1] - 5), pl(swa[0] - 4.8, 35), "U", pl(swa[0] - 4.8, 9.5), pl(230.7, 9.5), R["SW2.4"])
+    swb, swa = tb("M", "SW2B", "B"), tb("M", "SW2A", "B")
+    W("pink", pl(*swb), pl(swb[0], 6), pl(225.3, 6), R["SW2.1"])
+    W("orange", pl(*swa), pl(swa[0], 9.5), pl(230.7, 9.5), R["SW2.4"])
     # anti-pop bleeders on the switch lugs
     for ref, la, lb, sx in (("R36", "SW2.1", "SW2.2", -1), ("R35", "SW2.4", "SW2.5", 1)):
         a_, b_ = R[la], R[lb]
@@ -443,13 +445,14 @@ def board_drawing(path, cols, L, mounts, title):
         return m + u, m + 8 + (G.BOARD_W - v)
     reg = LP.Reg()
     LP.draw_board(s, mp, cols, L, mounts, "X", reg)
-    if "X.TAPG.T" in reg:       # main board: the three insulated links that run under the board
+    if "X.TAPG.T" in reg:       # main board: the four insulated links that run under the board
         a, b = reg.turret("X", "B3", "B", 0), reg.turret("X", "B3", "B", 1)
         S.route(s, [a, (a[0] + 4, a[1] + 5), (b[0] - 4, b[1] + 5), b], "red", 1.2, 3.0, under=True)
+        S.route(s, [reg.turret("X", "TSS", "B"), reg.turret("X", "TSS", "T")], "violet", 1.2, 3.0, under=True)
         S.route(s, [reg.turret("X", "N25", "B"), reg.turret("X", "N25G", "T")], "violet", 1.2, 3.0, under=True)
         S.route(s, [reg.turret("X", "TAP", "B", 1), reg.turret("X", "TAPG", "T")], "yellow", 1.2, 3.0, under=True)
         s.text(m, m + 8 + G.BOARD_W + 14, "Dashed = insulated links soldered under the board before it is mounted: B+3 to B+3 (red), "
-               "N25 to N25 (violet), TAP to TAPG (yellow).", 2.6, "#333", anchor="start")
+               "TSS to TSS and N25 to N25 (violet), TAP to TAPG (yellow).", 2.6, "#333", anchor="start")
     LP.flush(s)
     s.text(m, 9, title + "  -  component side, scale 1:1", 4.0, "#111", anchor="start", weight="bold")
     s.text(m, 14.5, "Top edge faces the tube sockets, bottom edge (ground bus) faces the front panel.  "

@@ -97,8 +97,8 @@ Patterns are on `wood_parts.pdf`.
 4. Run the ground bus (bare 20 AWG, doubled, or 18 AWG) along the lower row of bus turrets on each board.
 5. Fit the bare links between adjacent turrets that share a net (shown as copper-coloured links on the layout), and the ground
    drops from each grounded bottom-row turret to the bus.
-6. Fit the under-board wires **before** mounting the boards, leaving 150 mm tails where they leave the board: the three links drawn
-   dashed on the main-board layout (B+3 between the lower turrets of R18 and R22; N25 from C10's lower turret to R25's upper turret;
+6. Fit the under-board wires **before** mounting the boards, leaving 150 mm tails where they leave the board: the four links drawn
+   dashed on the main-board layout (B+3 between the lower turrets of R18 and R22; TSS from R20's lower turret to C9's upper turret; N25 from C10's lower turret to R25's upper turret;
    TAP from the lower turret of R39/R40 to R13's upper turret), and every dashed wire in the wiring view.
 7. Load the components as drawn. Electrolytic polarity: positive (the grooved end, marked +) to the **upper** row on every board
    capacitor (C1, C3, C11, C12, C13, C18).
@@ -212,10 +212,10 @@ and insulated at the other.
 | 34 | J3 tip | R17 at V3 pin 2 | shielded; shield to J3 sleeve |
 | 35 | V3 pin 1 / 3 / 6 / 8 | A3A / K3A / A3B / K3B turrets | blue / yellow / blue / yellow |
 | 36 | TST turret (C7 lower) | P2 lug 3 | violet |
-| 37 | TSB turret (C8 upper, under board) | P2 lug 1 and P3 lug 1 | blue |
-| 38 | TSM turret (C9 upper, under board) | P3 lug 3 (linked to lug 2), on to P4 lug 3 (linked to lug 2), on to SW2 terminals 2 and 5 | green |
-| 39 | SW2A turret (C20 upper, under board) | SW2 terminal 4 | orange |
-| 40 | SW2B turret (C21 upper, under board) | SW2 terminal 1 | pink |
+| 37 | TSB turret (C8 lower) | P2 lug 1 and P3 lug 1 | blue |
+| 38 | TSM turret (C9 lower) | P3 lug 3 (linked to lug 2), on to P4 lug 3 (linked to lug 2), on to SW2 terminals 2 and 5 | green |
+| 39 | SW2A turret (C20 lower) | SW2 terminal 4 | orange |
+| 40 | SW2B turret (C21 lower) | SW2 terminal 1 | pink |
 | 41 | P4 lug 1 | ground bus | black |
 | 42 | P2 lug 2 (TREBLE wiper) | TSO turret (C22 lower) | shielded; shield to the ground bus beside the turret |
 | 43 | P5T turret (C6 lower) | P5 lug 3 | violet |
