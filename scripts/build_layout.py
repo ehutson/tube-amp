@@ -150,7 +150,7 @@ def wiring_view(path):
 
     # lanes (y) in the channel between the sockets and the boards
     # (a wire whose turret is further right takes a lane further from the board, so its drop crosses fewer lanes)
-    Y_K2B, Y_G2B, Y_SND, Y_K3A, Y_K3B, Y_A3B, Y_A3A, Y_K6, Y_N25 = 106.0, 109.2, 112.4, 115.6, 118.8, 122.0, 125.2, 128.4, 131.6
+    Y_K2B, Y_G2B, Y_SND, Y_K3A, Y_K3B, Y_A3B, Y_A3A, Y_B3, Y_K6, Y_N25 = 105.5, 108.5, 111.5, 114.5, 117.5, 120.5, 123.5, 126.5, 129.5, 132.5
     # power lanes under V5 and their verticals in the corridor between V4 and V5
     X_K6, X_CT, X_CK0, X_CK1, X_B2, X_BRN = 280.0, 283.0, 285.6, 288.2, 290.8, 293.4
     Y_CT, Y_CK0, Y_CK1, Y_B2, Y_BRN = 117.0, 121.0, 125.0, 129.0, 133.0
@@ -208,7 +208,9 @@ def wiring_view(path):
     # B+3 / B+4 / B+5 from the can to the stages
     X_B4, X_RET, X_B3, X_SND, X_K3A = 130.0, 139.0, 143.5, 147.0, 150.5
     b3 = tb("M", "B3", "B", 0)
-    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(X_B3, 188), pl(X_B3, 112), "U", pl(137.3, 104), pl(137.3, 67.3), pl(b3[0] - 5.5, 67.3), pl(b3[0] - 3.2, 58), pl(*b3))
+    X_B3 = 215.0                    # comes down between V3 and V4 ...
+    XU_B3 = b3[0] - 5.0             # ... and goes under the board through the clear strip below C10
+    W("red", R["CAN.20a"], pl(66, 203.5), pl(66, 188), pl(X_B3, 188), pl(X_B3, Y_B3), pl(XU_B3, Y_B3), pl(XU_B3, 112), "U", pl(XU_B3, 58), pl(*b3))
     b4 = tb("M", "B3B", "B", 0)
     W("red", R["CAN.20b"], pl(36.5, 193), pl(X_B4, 193), pl(X_B4, 159.3), R["V2.6"])
     W("red", pl(X_B4, 159.3), pl(X_B4, 112), "U", pl(114.5, 104), pl(114.5, 56), pl(*b4))

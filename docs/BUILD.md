@@ -191,7 +191,7 @@ and insulated at the other.
 | 12 | T2 blue | V4 pin 3 | OT lead |
 | 13 | B+2 turret (R29 bottom, under board) | V4 pin 6 (R28 tie point) | red |
 | 14 | V4 pin 6 | can 40 µF lug | red |
-| 15 | can 20 µF lug "B+3" | R18 lower turret (under board) | red |
+| 15 | can 20 µF lug "B+3" | B+3 turret (R22 lower); the wire comes down between V3 and V4 and goes under the board below C10 | red |
 | 16 | can 20 µF lug "B+4" | V2 pin 6, and on to R11 lower turret (under board) | red |
 | 17 | can 20 µF lug "B+5" | R3 lower turret (under board) | red |
 | 18 | can ground lug | ground bus, input end | black |
