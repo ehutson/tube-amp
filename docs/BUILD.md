@@ -63,6 +63,12 @@ or a variac, and an 8 Ω 10 W resistor as a dummy load.
 
 ## 4. Metalwork
 
+0. **Headphone hum test, before punching the T2 and L1 holes.** Put T1 roughly in place with only its primary wired to the mains
+   (fused, insulated, nothing on the secondaries) and switch it on. Clip headphones or a small speaker across T2's black and white
+   (16 Ω) leads and slide and rotate T2 over its marked position on the top plate: listen for the orientation with the least hum.
+   T2's core axis should end up at right angles to T1's (the toroid's axis is vertical). If the best spot is more than a few mm
+   from the template, move the T2 holes and check that the grommets still clear. Repeat for L1 with headphones across its leads.
+   Unplug T1 before going on.
 1. Tape the top template to the chassis, front edge to front edge. Centre-punch every crosshair. Do the same for the front, rear and
    both end panels.
 2. Drill 3 mm pilots everywhere, then open each hole to size (sizes are on the templates and in their tables). Large holes: tube
@@ -161,7 +167,7 @@ Pin use: 12AX7: 1/2/3 = plate/grid/cathode of the first triode, 6/7/8 of the sec
 | PURPLE | safety-earth bolt |
 | YELLOW (winding 1) | V5 pin 4 |
 | WHITE (winding 2) | V5 pin 6 |
-| WHITE (winding 1) + YELLOW (winding 2), joined | fuse F2, then to the ground bus at C12 |
+| WHITE (winding 1) + YELLOW (winding 2), joined | fuse F2, then directly to C12's negative turret (not to the bus) |
 | BROWN + BROWN | heater pair (V4 pins 2 and 7, then on to V3, V2, V1, and to the pilot lamp) |
 | BLUE | V5 pin 2 |
 | ORANGE | V5 pin 8 |
@@ -183,7 +189,7 @@ and insulated at the other.
 | 4 | IEC E | earth bolt (ring lug, star washer, own nut) | green, 18 AWG |
 | 5 | T1 purple | earth bolt | – |
 | 6 | T1 HV, 5 V, heater leads | as in §8 | transformer leads |
-| 7 | F2 | ground bus, power-board end | black |
+| 7 | F2 | C12 negative turret (power board), under the board; nothing else joins this wire, so the rectifier's charging pulses stay in the T1–V5–C12 loop | black |
 | 8 | V5 pin 8 | C12 + (B+0) | red |
 | 9 | L1 lead 1 | C12 + (B+0) | choke lead |
 | 10 | L1 lead 2 | C13 + (B+1) | choke lead |
@@ -194,8 +200,8 @@ and insulated at the other.
 | 15 | can 20 µF lug "B+3" | B+3 turret (R22 lower); the wire comes down between V3 and V4 and goes under the board below C10 | red |
 | 16 | can 20 µF lug "B+4" | V2 pin 6, and on to R11 lower turret (under board) | red |
 | 17 | can 20 µF lug "B+5" | R3 lower turret (under board) | red |
-| 18 | can ground lug | ground bus, input end | black |
-| 19 | J2 sleeve, J3 sleeve | can ground lug | black |
+| 18 | can ground lug | ground bus, input end | black, **18 AWG**: it carries the return current of the screen supply (C14) and three preamp filters. Nothing else lands on the can lug |
+| 19 | J2 sleeve, linked to J3 sleeve | ground bus beside R19's ground turret (main board, V3a cathode); run it alongside the shielded return cable (#34) and under the board. Not to the can lug | black |
 | 20 | main-board bus | power-board bus | bare / black, short |
 | 21 | HEL turret (R33/R34/C18, under board) | junction of R37 + R38 at the pilot lamp | orange |
 | 22 | heater pairs | V4 2/7 to V3, V2, V1 (4+5 and 9), and V4 2/7 to the pilot lamp lugs | green + white twisted pair: GRN to 12AX7 4+5 and V4 pin 2, WHT to 12AX7 pin 9 and V4 pin 7 (keeps every heater in phase) |
@@ -222,13 +228,13 @@ and insulated at the other.
 | 42 | P2 lug 2 (TREBLE wiper) | TSO turret (C22 lower) | shielded; shield to the ground bus beside the turret |
 | 43 | P5T turret (C6 lower) | P5 lug 3 | violet |
 | 44 | P5 lug 2 | R21 at V3 pin 7 (under the board) | shielded; shield to P5 lug 1 |
-| 45 | P5 lug 1 | ground bus (power board) | black |
+| 45 | P5 lug 1 | ground bus beside R23's ground turret (main board, V3b cathode), run alongside the MASTER cable | black |
 | 46 | N25 turret (R25 upper) | free end of R26 at V4 pin 5 | violet |
 | 47 | V4 pin 8 | K6 turret (R27 / C11 upper) | yellow |
 | 48 | T2 green / yellow / white | SW3 lugs A1 / B2 / B4 (4 / 8 / 16 Ω) | OT leads |
 | 49 | SW3 lug A2 (common) | J4 tip, and on to J5 tip; a short link joins A2 to B3 | 18–20 AWG (orange in the drawing) |
 | 50 | T2 black | J4 + J5 sleeves (linked with bare wire) | OT lead |
-| 51 | J4 / J5 sleeve link | can ground lug | black |
+| 51 | J4 / J5 sleeve link | ground bus beside R23's ground turret (main board), where the feedback is applied; run it alongside the NFB wire (#52) and under the board between R19 and R23 | black |
 | 52 | SW3 lug B2 (together with the yellow lead) | free end of R24 at V3 pin 8 | pink in the drawing |
 | 53 | T2 orange | not used: insulate | – |
 

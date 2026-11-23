@@ -344,8 +344,19 @@ V2a's grid to the wiper, i.e. including V2a's gain.
 
 - Heaters: AC, tightly twisted pair, elevated to +43 V, artificial centre tap. The pair runs behind the socket row, against the
   chassis, away from the board.
-- Ground: one bus wire along the front edge of both boards. Every stage returns to it in signal order, the reservoir capacitor and
-  the HV centre tap join at the far (power) end, and the bus is bonded to the chassis at exactly one place: the input end.
+- Ground: one bus wire along the front edge of both boards. Every stage returns to it in signal order, and the bus is bonded to
+  the chassis at exactly one place: the input end. The layout follows Blencowe, *Designing Valve Guitar Amplifiers*, ch. 14
+  (`docs/Grounding.pdf`):
+  - The HV centre tap goes straight to C12's negative turret, so the rectifier charging pulses stay in the T1–V5–C12 loop and
+    never flow along the bus (fig. 14.10).
+  - MASTER's ground (V3b's grid reference) and the speaker common both land on the bus at R23, V3b's cathode, which is where
+    the feedback is applied (figs. 14.13, 14.18). The speaker common runs beside the NFB wire.
+  - The FX jack sleeves (J2 linked to J3) land on the bus at R19, V3a's cathode: J3 is V3a's grid reference, with 45 dB of gain
+    behind it. Their wire runs beside the shielded return cable. Any ground-loop current from external pedal power then
+    enters the bus at R19 rather than through the can's ground lug, which carries the filter return currents.
+  - The can (C14–C17) has a single ground lug, so C14's screen-supply return shares wire 18 to the input end with the preamp
+    filters. Wire 18 is 18 AWG to keep that shared impedance low (the book's fallback for can caps). Moving C14 to a separate
+    cap on the power board would be the cleaner fix if hum or instability shows up.
   There the bond is made twice over, by the input jack's bushing and by a soldered wire to a lug clamped under the board
   stand-off next to it. The jack nut clamps through the wood fascia and can work loose as the wood moves; the guitar's strings
   must not lose their connection to safety earth when it does.
