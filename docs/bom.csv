@@ -15,7 +15,7 @@ Controls,P2 P3,2,CTS 450 pot 250k audio,AP,R-VC250KA-M,5.25,,yes,https://www.amp
 Controls,P4,1,CTS 450 pot 25k linear,AP,R-VC25KL-M,5.25,,yes,https://www.amplifiedparts.com/products/potentiometer-cts-linear-solid-shaft
 Controls,SW1,1,Carling 110-63 SPST toggle 3 A 250 VAC,AP,P-H495,6.45,,yes,https://www.amplifiedparts.com/products/toggle-switch-carling-spst-replacement-fender
 Controls,SW2,1,Carling 2M1-DP6 mini toggle DPDT ON-ON-ON,AP,P-H542,5.69,,yes,https://www.amplifiedparts.com/products/mini-toggle-switch-carling-dpdt-solder-lug-0
-Controls,SW3,1,"Rotary impedance selector 4/8/16 ohm, 1 pole 3 position, 6.3 A 250 VAC, screwdriver slot, 20.3 mm keyed hole",AP,P-H1701,23.95,,yes,https://www.amplifiedparts.com/products/switch-rotary-impedance-selector-3-position
+Controls,SW3,1,"Switchcraft 11D1049X slide switch DP3T on-on-on, 3 A 125 VAC (impedance 4/8/16 ohm)",AP,Switchcraft 11D1049X,15.00,price estimated,no,https://www.amplifiedparts.com/products/slide-switch-switchcraft-dptt-3-position
 Controls,PL1,1,Fender-style pilot lamp holder,AP,P-L124-P,7.89,,yes,https://www.amplifiedparts.com/products/dial-lamp-fender-style-premium-pilot-assembly
 Controls,PL1,1,"Jewel, amber",AP,P-L117,3.39,,yes,https://www.amplifiedparts.com/products/jewel-fender-style-lamps-bulbs
 Controls,PL1,1,#47 lamp 6.3 V 0.15 A,AP,P-47,4.85,pack of 10,yes,https://www.amplifiedparts.com/products/dial-lamp-47-t-3-14-63v-015a-bayonet-base
@@ -72,7 +72,7 @@ Boards,-,8,"Swage turrets for 3 mm board, pack of 10 (76 used)",AP,S-HTUR-SG-3S,
 Boards,-,1,Turret staking punch + anvil set,AP,S-T-STAKE-SET,13.95,,yes,https://www.amplifiedparts.com/products/staking-tool-eyelets-and-turrets
 Boards,-,3,"6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used)",AP,S-H172,2.55,pack of 4,yes,https://www.amplifiedparts.com/products/standoffs-6-32-female-aluminum
 Hardware,-,4,"6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends)",AP,S-HS632-14,0.85,pack of 5,yes,https://www.amplifiedparts.com/products/screw-6-32-phillips-pan-head-machine-zinc
-Hardware,-,3,"4-40 x 3/8 in screws, pack of 5 (sockets, can clamp)",AP,S-HS440-38,0.85,pack of 5,yes,https://www.amplifiedparts.com/products/screw-4-40-phillips-pan-head-machine-zinc
+Hardware,-,3,"4-40 x 3/8 in screws, pack of 5 (sockets, can clamp, SW3)",AP,S-HS440-38,0.85,pack of 5,yes,https://www.amplifiedparts.com/products/screw-4-40-phillips-pan-head-machine-zinc
 Hardware,-,2,"8-32 x 3/8 in screws, pack of 5 (T2, L1, earth)",AP,S-HS832-38,1.39,pack of 5,yes,https://www.amplifiedparts.com/products/screw-8-32-phillips-pan-head-machine-zinc
 Hardware,-,2,"8-32 x 1 in screws, pack of 5 (cheeks, 6 used)",AP,S-HS832-1,1.45,pack of 5,yes,https://www.amplifiedparts.com/products/screw-8-32-phillips-pan-head-machine-zinc
 Hardware,-,3,"Keps nuts 4-40 / 6-32 / 8-32, pack of 10 each",AP,S-HKEP-xxx,1.45,pack of 10,yes,https://www.amplifiedparts.com/products/nut-kep-hex-nut-external-tooth-coarse-thread-zinc

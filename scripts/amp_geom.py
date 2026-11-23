@@ -86,8 +86,10 @@ REAR = {
     "J3": dict(x=75.0, hole=11.2, label="FX RETURN", kind="jack"),
     "J4": dict(x=118.0, hole=11.2, label="SPEAKER", kind="jack"),
     "J5": dict(x=148.0, hole=11.2, label="SPEAKER", kind="jack"),
-    # Schurter-type 4/8/16 ohm selector: 20.3 mm hole + 2 mm anti-rotation notch, 24.5 mm bezel, 23 mm deep
-    "SW3": dict(x=182.0, hole=20.3, label="IMPEDANCE 4 / 8 / 16 Ω", kind="selector", notch=2.0, bezel=24.5),
+    # Switchcraft 11D1049X DP3T slide switch, slider vertical: 0.234 x 0.768 in slot, #4-40 screws 1.406 in apart,
+    # 1.66 in flange, lugs 0.281 in pitch, rows 0.250 in apart, about 16 mm deep behind the panel
+    "SW3": dict(x=182.0, slot=(5.94, 19.5), screw=35.71, screw_hole=3.2, pitch=7.14, row=6.35, throw=6.35,
+                label="IMPEDANCE", kind="slide"),
     "F2": dict(x=280.0, hole=12.7, label="HT FUSE T250mA", kind="fuse"),
     "IEC": dict(x=318.0, cut_w=27.5, cut_h=31.5, screw=36.0, screw_hole=3.2, label="MAINS 120 V~  FUSE T1A", kind="iec"),
     "EARTH": dict(x=352.0, hole=4.4, label="", kind="earth"),

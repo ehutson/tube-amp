@@ -51,13 +51,13 @@ These dimensions could not be confirmed from manufacturer drawings:
 | Hammond 125DSE core width | 68.8 mm | The drawing repeats the smaller 125CSE's figure. Only the 90.4 mm bolt spacing matters for drilling. |
 | Chassis bottom flange | about 10 mm lip all round | Affects only how you get the boards in; they go in at an angle. |
 | Turret drill size | 2.6 mm for S-HTUR-SG-3S | Drill one hole in an offcut and stake a turret before drilling the boards. |
-| SW3 impedance selector | 20.3 mm hole with a 2 mm key notch (22.0 mm overall), 24.5 mm bezel, 23 mm deep; lugs 3 / 2 / 1 = 4 / 8 / 16 Ω, lug 5 = common | Dimensions are from the P-H1701 data sheet. The lug numbers are moulded next to the tags; confirm with a continuity meter which lug connects to lug 5 in each of the positions marked 4, 8 and 16. |
+| SW3 impedance switch | Switchcraft 11D1049X DP3T slide, mounted with the slider vertical: 5.95 × 19.5 mm slot, two #4-40 screws 35.7 mm apart on the slot axis, 42 mm × 14 mm flange, about 16 mm deep. Two rows (A, B) of four lugs, numbered 1–4 from the top of the panel | Dimensions are from the data sheet (docs/w-sc-w11.pdf). The lugs are not numbered on the part. In each row the slider bridges lugs 1–2 (slider up), 2–3 (centre) or 3–4 (down); confirm this with a continuity meter before soldering. |
 | SW2 terminal numbering | Carling 2M1-DP6: 1-2-3 one pole, 4-5-6 the other, 2 and 5 common | Confirm with a meter which outer terminal connects in which lever position. |
 
 ## 3. Tools
 
-Step drill (to 32 mm) or chassis punches (3/4 in, 1-3/16 in), drill bits 2.6 / 3 / 3.2 / 3.5 / 3.7 / 4.4 / 4.8 / 6.4 / 9.5 / 11.2 / 12 / 12.7 / 17.5 mm,
-41 mm hole saw, nibbler or jigsaw and file for the IEC cut-out, a small square file for the selector's key notch, centre punch, deburring tool, turret staking tool,
+Step drill (to 32 mm) or chassis punches (3/4 in, 1-3/16 in), drill bits 2.6 / 3 / 3.2 / 3.5 / 5.95 (15/64 in) / 3.7 / 4.4 / 4.8 / 6.4 / 9.5 / 11.2 / 12 / 12.7 / 17.5 mm,
+41 mm hole saw, nibbler or jigsaw and file for the IEC cut-out, a small flat file for the SW3 slot, centre punch, deburring tool, turret staking tool,
 40–60 W temperature-controlled iron, multimeter rated for 600 V DC, a "dim bulb" tester (60 W incandescent lamp in series with the mains)
 or a variac, and an 8 Ω 10 W resistor as a dummy load.
 
@@ -68,8 +68,8 @@ or a variac, and an 8 Ω 10 W resistor as a dummy load.
 2. Drill 3 mm pilots everywhere, then open each hole to size (sizes are on the templates and in their tables). Large holes: tube
    sockets 19 mm and 30.2 mm, can 41.3 mm, grommets 12.7 mm.
 3. Cut the IEC opening (27.5 × 31.5 mm) and drill its two M3 holes 36 mm apart.
-4. SW3: step-drill to 20 mm (13/16 in is 20.6 mm and also works), ease to 20.3 mm, then file the 2 mm wide key notch at the top of
-   the hole until the selector drops in and cannot rotate.
+4. SW3: drill 15/64 in (5.95 mm) at each end of the 19.5 mm slot, cut out between them and file straight until the knob slides
+   freely end to end. Drill the two 3.2 mm screw holes 17.9 mm above and below the slot centre.
 5. F2's holder wants a 12.7 mm hole with a flat (12.0 mm across). Drill 12 mm and file to fit so it cannot rotate.
 6. Deburr both sides. Scrape or sand the inside surface bare around the input jack hole, the earth bolt hole and the main
    board's stand-off hole nearest the input jack (the chassis bond lug sits there) so they make metal-to-metal contact.
@@ -119,10 +119,10 @@ Parts that are **not** on the boards:
 | R15 1.5 k | across J2 tip and sleeve |
 | R16 1 M | across J3 tip and sleeve |
 | R17 10 k, R21 10 k | on V3 pins 2 and 7 (free ends to the shielded cables) |
-| R24 22 k | on V3 pin 8; its free end takes the feedback wire from SW3 lug 2 |
+| R24 22 k | on V3 pin 8; its free end takes the feedback wire from SW3 lug B2 |
 | R26 5.6 k | on V4 pin 5; its free end takes the wire from the N25 turret |
 | R28 470 Ω 2 W | on V4, from pin 4 to pin 6. Pin 6 has no connection inside a 6V6 and is the B+2 tie point: wires 13 and 14 land there. Do not leave this joint hanging in the air. |
-| R41 470 Ω 2 W | SW3 lug 1 (16 Ω, with the white lead) to the bare link joining the J4 / J5 sleeves |
+| R41 470 Ω 2 W | SW3 lug B4 (16 Ω, with the white lead) to the bare link joining the J4 / J5 sleeves |
 | R30, R31, R32 | across the can capacitor lugs |
 | R35, R36 10 M | on SW2, each from an outer terminal to its common |
 | R37, R38 100 Ω | pilot lamp lugs to the HEL wire |
@@ -132,8 +132,8 @@ Parts that are **not** on the boards:
 
 1. Sockets (orientation below), can clamp and can, grommets, output transformer and choke (leads through the grommets), earth bolt.
 2. Rear panel: jacks J2–J5 in their insulating shoulder washers (check with a meter that each sleeve is isolated from the chassis),
-   impedance selector SW3 (key in its notch, nut on the outside), fuse holder, IEC inlet. It is easiest to solder the three
-   output-transformer leads and the common wire to SW3 before it goes into the panel.
+   impedance switch SW3 (slider vertical, two #4-40 × 3/8 in screws from the outside into its threaded flange), fuse holder, IEC inlet.
+   It is easiest to wire SW3 before it goes into the panel: the A2–B3 link, the three output-transformer leads and the common wire.
 3. Heater wiring first: a tightly twisted pair from socket to socket, pressed into the corner behind the sockets.
 4. Toroid on its rubber pads with the dish washer and bolt. **The bolt must touch the chassis at one end only** (top plate). A metal
    path from the bottom of the bolt back to the chassis forms a shorted turn and will burn out the transformer.
@@ -198,7 +198,7 @@ and insulated at the other.
 | 19 | J2 sleeve, J3 sleeve | can ground lug | black |
 | 20 | main-board bus | power-board bus | bare / black, short |
 | 21 | HEL turret (R33/R34/C18, under board) | junction of R37 + R38 at the pilot lamp | orange |
-| 22 | heater pair | V4 2/7, V3, V2, V1 (4+5 and 9), pilot lamp lugs | green twisted pair |
+| 22 | heater pairs | V4 2/7 to V3, V2, V1 (4+5 and 9), and V4 2/7 to the pilot lamp lugs | green + white twisted pair: GRN to 12AX7 4+5 and V4 pin 2, WHT to 12AX7 pin 9 and V4 pin 7 (keeps every heater in phase) |
 | 23 | J1 tip | R2 at V1 pin 2 | shielded; shield to J1 sleeve |
 | 24 | J1 sleeve + switch lug | ground bus, input end | black |
 | 24a | ground bus, input end | chassis bond lug under the stand-off beside it | black 18–20 AWG, as short as possible, soldered at both ends |
@@ -225,11 +225,11 @@ and insulated at the other.
 | 45 | P5 lug 1 | ground bus (power board) | black |
 | 46 | N25 turret (R25 upper) | free end of R26 at V4 pin 5 | violet |
 | 47 | V4 pin 8 | K6 turret (R27 / C11 upper) | yellow |
-| 48 | T2 green / yellow / white | SW3 lugs 3 / 2 / 1 (4 / 8 / 16 Ω) | OT leads |
-| 49 | SW3 lug 5 (common) | J4 tip, and on to J5 tip | 18–20 AWG (orange in the drawing) |
+| 48 | T2 green / yellow / white | SW3 lugs A1 / B2 / B4 (4 / 8 / 16 Ω) | OT leads |
+| 49 | SW3 lug A2 (common) | J4 tip, and on to J5 tip; a short link joins A2 to B3 | 18–20 AWG (orange in the drawing) |
 | 50 | T2 black | J4 + J5 sleeves (linked with bare wire) | OT lead |
 | 51 | J4 / J5 sleeve link | can ground lug | black |
-| 52 | SW3 lug 2 (together with the yellow lead) | free end of R24 at V3 pin 8 | pink in the drawing |
+| 52 | SW3 lug B2 (together with the yellow lead) | free end of R24 at V3 pin 8 | pink in the drawing |
 | 53 | T2 orange | not used: insulate | – |
 
 Lead dress: keep the blue T2 plate lead and the speaker leads away from V1 and the input cable; cross signal wires over the heater
@@ -241,7 +241,7 @@ Use the dim-bulb tester (or a variac) for steps 2–5. Meter black lead on the c
 
 1. **No tubes, not plugged in.** Earth pin of the mains plug to chassis: under 0.5 Ω. Each mains pin to chassis: open circuit.
    B+0 to chassis: rises towards about 270 kΩ as the meter charges the capacitors (not a short). Speaker jack sleeves to chassis:
-   under 1 Ω (via the bus and the bond at the input end). OT secondary: SW3 common to a speaker sleeve
+   under 1 Ω (via the bus and the bond at the input end). OT secondary: SW3 lug A2 to a speaker sleeve
    reads under 1 Ω in each detent (the winding; R41 is in parallel with it).
 2. **No tubes, power on.** Lamp lights. AC between V5 pins 4 and 6: about 520 V; each to chassis: about 260 V. If you read near zero
    between pins 4 and 6, the two HV windings are in opposition: swap the yellow and white of one winding at the centre-tap joint.
@@ -293,5 +293,5 @@ Use the dim-bulb tester (or a variac) for steps 2–5. Meter black lead on the c
 | Pop when SHIFT is switched | R35/R36 missing |
 | FX send level changes when the tone controls are turned | normal: the loop is after the tone stack |
 | No sound, or very thin sound, with all three tone controls at 0 | normal for this tone stack; turn one up |
-| No output in one selector position | OT lead on the wrong SW3 lug, or selector not fully in its detent |
+| No output in one selector position | OT lead on the wrong SW3 lug, A2–B3 link missing (no 16 Ω), or slider not fully in its detent |
 | Loop silent with nothing plugged in | J3 is not the switched type, or the send wire is on the wrong J3 lug |

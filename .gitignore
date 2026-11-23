@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+*.lck
 kicad/*.kicad_prl
 kicad/*-backups/
 kicad/.history/

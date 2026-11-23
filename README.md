@@ -11,7 +11,7 @@ effects loop, and a wood-wrapped chassis with the tubes on show. Designed around
 | Tubes | 3 × 12AX7, 6V6GT (cathode bias, 9.75 W plate), 5Y3GT |
 | Controls | Gain, Bass, Middle, mid-scoop Shift (355 / 550 / 870 Hz), Treble, Master |
 | Effects loop | After the tone stack, ahead of the master. Send about 1 V peak maximum from a 1.5 kΩ cathode-follower source; 1 MΩ return, clean to 2 V peak |
-| Speaker outputs | Rotary 4 / 8 / 16 Ω selector feeding two paralleled jacks (for one or two cabinets) |
+| Speaker outputs | 4 / 8 / 16 Ω slide switch feeding two paralleled jacks (for one or two cabinets) |
 | B+ | 263 V at the reservoir, 254 V after the 10 H choke |
 | Chassis | Hammond 1444-32 (17 × 10 × 3 in); finished head about 470 × 270 × 180 mm including tubes and feet |
 | Parts cost | about $680 excluding the power transformer (see `docs/BOM.md`) |

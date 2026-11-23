@@ -25,7 +25,7 @@ R = {
     "R21": ("10k", 10e3, 0.5, "", "V3b grid stopper", "on V3 socket pin 7"),
     "R22": ("100k", 100e3, 1, "", "V3b plate load", "main board"),
     "R23": ("1.5k", 1.5e3, 1, "", "V3b cathode bias (unbypassed, NFB summing point)", "main board"),
-    "R24": ("22k", 22e3, 1, "", "Negative feedback from the 8 ohm tap (yellow lead at SW3)", "on V3 socket pin 8"),
+    "R24": ("22k", 22e3, 1, "", "Negative feedback from the 8 ohm tap (yellow lead at SW3 B2)", "on V3 socket pin 8"),
     "R25": ("220k", 220e3, 1, "", "V4 grid leak", "main board"),
     "R26": ("5.6k", 5.6e3, 0.5, "", "V4 grid stopper", "on V4 socket pin 5 (free end to the wire from R25)"),
     "R27": ("270R", 270, 3, "3 W", "V4 cathode bias", "power board"),
@@ -42,7 +42,7 @@ R = {
     "R38": ("100R", 100, 0.5, "", "Heater artificial centre tap", "on pilot lamp lugs"),
     "R39": ("1M", 1e6, 0.5, "", "V2b grid leak (bootstrapped to the cathode tap)", "main board"),
     "R40": ("1k", 1e3, 1, "", "V2b cathode bias", "main board"),
-    "R41": ("470R", 470, 2, "2 W", "Output-transformer safety load (16 ohm tap to common, always connected)", "SW3 lug 1 to the speaker-jack sleeve link"),
+    "R41": ("470R", 470, 2, "2 W", "Output-transformer safety load (16 ohm tap to common, always connected)", "SW3 lug B4 to the speaker-jack sleeve link"),
 }
 
 # ref: (value text, voltage, type, function, location)
@@ -79,7 +79,7 @@ OTHER = {
     "P5": ("1M audio", "MASTER", "front panel"),
     "SW1": ("SPST toggle 3 A 250 VAC", "POWER", "front panel"),
     "SW2": ("DPDT ON-ON-ON mini toggle", "SHIFT (HI / MID / LO)", "front panel"),
-    "SW3": ("Rotary selector 1 pole 3 position, 6.3 A", "SPEAKER IMPEDANCE 4 / 8 / 16 ohm", "rear panel"),
+    "SW3": ("Slide switch DP3T on-on-on, 3 A 125 VAC", "SPEAKER IMPEDANCE 4 / 8 / 16 ohm", "rear panel"),
     "PL1": ("6.3 V #47 jewel lamp", "Pilot", "front panel"),
     "J1": ("1/4 in mono, shunt, long bushing", "INPUT", "front panel"),
     "J2": ("1/4 in mono", "FX SEND", "rear panel (insulated)"),

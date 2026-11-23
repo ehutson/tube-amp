@@ -245,17 +245,23 @@ def mini_dpdt(s, cx, cy, ref, reg):
     dtext(s, cx, cy - 8.2, f"{ref} SHIFT", 2.1, "#111", weight="bold", halo="#fff")
 
 
-def selector(s, cx, cy, ref, reg):
-    """Rotary 4/8/16 ohm impedance selector seen from inside (4 solder lugs)."""
-    s.circle(cx, cy, 11.0, s.radgrad([(0, "#4a4f55"), (1, "#1c1f22")]), "#000", 0.25)
-    s.circle(cx, cy, 3.0, "#2c3136", "#000", 0.2)
-    for name, dx, dy in (("3", -6.0, 5.0), ("2", 0.0, 7.5), ("1", 6.0, 5.0), ("5", 0.0, -7.5)):
-        x, y = cx + dx, cy + dy
-        s.rect(x - 1.5, y - 1.5, 3.0, 3.0, "#e3c27a", "#7a6020", 0.2)
-        reg[f"{ref}.{name}"] = (x, y)
-        dtext(s, x + (0 if dx == 0 else (-3.2 if dx < 0 else 3.2)), y + (0.6 if dx else (-2.6 if dy < 0 else 3.6)), name, 1.6, "#fff" if not dx and dy < 0 else "#111", weight="bold", halo=None if not dx and dy < 0 else "#fff")
-    dtext(s, cx, cy - 13.0, f"{ref} IMPEDANCE", 2.1, "#111", weight="bold", halo="#fff")
-    dtext(s, cx, cy - 15.6, "lug 3 = 4\u03a9, 2 = 8\u03a9, 1 = 16\u03a9, 5 = common", 1.45, "#333", halo="#fff")
+def slide(s, cx, cy, ref, reg, d):
+    """DP3T slide switch on the folded rear wall, seen from inside.  Lug 1 is at the TOP of the panel, which is the
+    end nearest the top plate (lower on the page).  Rows A (left) and B (right)."""
+    p, r = d["pitch"], d["row"]
+    s.rect(cx - 7.0, cy - 21.1, 14.0, 42.2, "#c9ced3", "#59626a", 0.2, rx=2)
+    s.rect(cx - 6.7, cy - 14.0, 13.4, 28.0, s.lingrad([(0, "#4a4f55"), (1, "#23272b")]), "#111", 0.25, rx=0.8)
+    for sz in (-1, 1):
+        s.circle(cx, cy + sz * d["screw"] / 2, 1.6, "#8b949b", "#333", 0.2)
+    for col, dx in (("A", -r / 2), ("B", r / 2)):
+        for k in range(1, 5):
+            x, y = cx + dx, cy + (2.5 - k) * p
+            s.rect(x - 1.2, y - 1.4, 2.4, 2.8, "#e3c27a", "#7a6020", 0.2)
+            reg[f"{ref}.{col}{k}"] = (x, y)
+            dtext(s, x + (-3.6 if col == "A" else 3.6), y + 0.6, f"{col}{k}", 1.4, "#111", weight="bold", halo="#fff")
+    dtext(s, cx + 9.5, cy - 15.0, f"{ref} IMPEDANCE", 2.1, "#111", weight="bold", halo="#fff", anchor="start")
+    dtext(s, cx + 9.5, cy - 12.4, "(slide)", 1.6, "#111", halo="#fff", anchor="start")
+    dtext(s, cx, cy + 25.2, "slider toward top plate = 4\u03a9", 1.4, "#333", halo="#fff")
 
 
 def toggle(s, cx, cy, ref, reg):

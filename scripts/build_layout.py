@@ -101,8 +101,8 @@ def wiring_view(path):
         cx, cy = rw(d["x"], G.ZC)
         if d["kind"] == "jack":
             LP.jack(s, cx, cy, ref, reg, d["label"].replace("FX ", ""), switched=(ref == "J3"), flip=False)
-        elif d["kind"] == "selector":
-            LP.selector(s, cx, cy, ref, reg)
+        elif d["kind"] == "slide":
+            LP.slide(s, cx, cy, ref, reg, d)
         elif d["kind"] == "fuse":
             LP.fuseholder(s, cx, cy, ref, reg)
         elif d["kind"] == "iec":
@@ -236,22 +236,38 @@ def wiring_view(path):
     W("orange", hj, fw(391, 64), pl(391, 22), pl(hel[0] + 4.5, 30), "U", pl(hel[0] + 4.5, 92), pl(*hel))
 
     # ======================= heaters ================================================
-    hy = 176.0
-    S.twisted(s, [ptlead(206), pl(346, hy + 1), pl(300, hy), pl(58, hy)], "green", "green")
-    lab(300, hy + 3.2, "6.3 V: BRN + BRN from T1, then green twisted pair", 1.6, "#14602b", wt="normal")
-    w("green", [pl(243, hy), R["V4.2"]], sw=1.0)
-    w("green", [pl(237, hy), pl(230, 166), pl(229.5, 147), pl(236, 139.5), R["V4.7"]], sw=1.0)
-    for tube, x in (("V3", 172), ("V2", 110), ("V1", 48)):
-        w("green", [pl(x, hy), R[f"{tube}.5"]], sw=1.0)
-        w("green", [R[f"{tube}.5"], R[f"{tube}.4"]], sw=0.9)
-        # pin 9 is reached straight across the socket, between pins 5 and 6
-        w("green", [pl(x + 5, hy), pl(x + 2.7, 166), pl(x + 2.7, 155), R[f"{tube}.9"]], sw=1.0)
+    # daisy chain: T1 BRN pair -> V4 2/7; separate GRN/WHT pairs V4 -> V3 -> V2 -> V1 and V4 -> pilot lamp.
+    # each pair untwists just above a socket into two leads, one per heater pin. GRN -> 12AX7 pins 4/5 (V4 pin 2), WHT -> pin 9 (V4 pin 7),
+    # so every 12AX7 heater is in the same phase.
+    hy, hp = 176.0, 180.0                   # lanes: socket-to-socket pairs / T1 + pilot pairs
     HX = G.POWER_ORIGIN[0] + 44.0          # under-board lane between C12 and C13
-    S.twisted(s, [ptlead(197), pl(357, 138), pl(HX + 2, 118), pl(HX, 112)], "green", "green", sw=0.9)
-    S.twisted(s, [pl(HX, 34), pl(HX + 0.5, 12), fw(360, 8), fw(372, 20)], "green", "green", sw=0.9)
+
+    def v4_leads(c, e, dx, c7=None):
+        w(c, [e, pl(243 + dx, 169), R["V4.2"]], sw=1.0)
+        w(c7 or c, [e, pl(231 + dx, 170), pl(229 + dx, 147), pl(236, 139.5), R["V4.7"]], sw=1.0)
+
+    S.twisted(s, [ptlead(206), pl(355, hp + 1), pl(256, hp)], "brown", "brown")
+    v4_leads("brown", pl(256, hp), 1.5)
+    lab(300, hp + 3.2, "6.3 V: BRN + BRN from T1 to V4", 1.6, "#5a3210", wt="normal")
+    S.twisted(s, [pl(252, hy), pl(347, hy), pl(347, 138), pl(HX + 2, 118), pl(HX, 112)], "green", "white", sw=0.9)
+    v4_leads("green", pl(252, hy), 3.0, "white")
+    lab(300, hy - 3.2, "GRN/WHT pair V4 to pilot lamp", 1.6, "#14602b", wt="normal")
+    S.twisted(s, [pl(236, hy), pl(186, hy)], "green", "white")
+    v4_leads("green", pl(236, hy), 0.0, "white")
+    for tube, x in (("V3", 172), ("V2", 110), ("V1", 48)):
+        w("green", [R[f"{tube}.5"], R[f"{tube}.4"]], sw=0.9)
+        # in from the right: pins 5 and 9 (9 straight across the socket, between pins 5 and 6)
+        w("green", [pl(x + 14, hy), pl(x, 168), R[f"{tube}.5"]], sw=1.0)
+        w("white", [pl(x + 14, hy), pl(x + 3.6, 167), pl(x + 3.6, 155), R[f"{tube}.9"]], sw=1.0)
+        if tube != "V1":                    # out to the left: pins 4 and 9
+            w("green", [pl(x - 14, hy), pl(x - 5.3, 168), R[f"{tube}.4"]], sw=1.0)
+            w("white", [pl(x - 14, hy), pl(x + 1.6, 167), pl(x + 1.6, 155), R[f"{tube}.9"]], sw=1.0)
+            S.twisted(s, [pl(x - 14, hy), pl(x - 48, hy)], "green", "white")
+    lab(79, hy + 3.2, "GRN/WHT pairs: GRN 4+5, WHT 9", 1.6, "#14602b", wt="normal")
+    S.twisted(s, [pl(HX, 34), pl(HX + 0.5, 12), fw(360, 8), fw(372, 20)], "green", "white", sw=0.9)
     W("green", pl(HX, 112), "U", pl(HX, 34), sw=1.6)
     W("green", fw(372, 20), fw(361, 24), fw(361, 49.2), R["PL1.A"], sw=1.0)
-    W("green", fw(372, 20), fw(383, 24), fw(383, 49.2), R["PL1.B"], sw=1.0)
+    W("white", fw(372, 20), fw(383, 24), fw(383, 49.2), R["PL1.B"], sw=1.0)
     w("green", [ptlead(180), pl(374, 139)], sw=1.0)
     lab(374, 135.5, "GRN (6.3 V tap) unused: insulate", 1.6, "#14602b", wt="normal")
 
@@ -387,16 +403,18 @@ def wiring_view(path):
 
     # ======================= speaker selector / jacks / NFB ================================
     ots = G.GROMMETS["OT_SEC"]
-    w("green", [pl(*ots), pl(192, 249), rw(176, 12), R["SW3.3"]])
-    w("yellow", [pl(*ots), pl(195, 250), rw(182, 12), R["SW3.2"]])
-    w("white", [pl(*ots), pl(198, 250), rw(188, 12), R["SW3.1"]])
-    lab(226, 244.5, "GRN 4Ω to lug 3, YEL 8Ω to lug 2, WHT 16Ω to lug 1,", 1.5, "#333", anchor="start", wt="normal")
+    # SW3 slide switch: slider up bridges lugs 1-2, centre 2-3, down 3-4 (each row).  A2 and B3 are the common.
+    w("green", [pl(*ots), pl(192, 249), rw(178.8, 12), R["SW3.A1"]])
+    w("yellow", [pl(*ots), pl(195, 250), rw(190, 12), rw(190, 34.5), R["SW3.B2"]])
+    w("white", [pl(*ots), pl(198, 250), rw(194, 12), rw(194, 48.8), R["SW3.B4"]])
+    lab(226, 244.5, "GRN 4Ω to A1, YEL 8Ω to B2, WHT 16Ω to B4,", 1.5, "#333", anchor="start", wt="normal")
     lab(226, 241.8, "BLK common to the jack sleeves, ORG unused (insulate)", 1.5, "#333", anchor="start", wt="normal")
-    W("orange", R["SW3.5"], rw(166, 45.6), rw(166, 16), rw(118, 16), R["J4.T"], sw=1.4)
+    W("orange", R["SW3.A2"], R["SW3.B3"], sw=1.0)
+    W("orange", R["SW3.A2"], rw(166, 34.5), rw(166, 16), rw(118, 16), R["J4.T"], sw=1.4)
     W("orange", rw(148, 16), R["J5.T"], sw=1.4)
     dot(rw(148, 16))
     X, Y = rw(142, 12.5)
-    s.text(X, Y, "selector common (lug 5) to both tips", 1.5, "#333", halo="#fff")
+    s.text(X, Y, "common (A2, linked to B3) to both tips", 1.5, "#333", halo="#fff")
     for j in ("J4", "J5"):
         x_ = G.REAR[j]["x"]
         W("bare", R[f"{j}.S"], rw(x_ - 12.5, 34), rw(x_ - 12.5, 58), sw=1.0, r=1.5)
@@ -405,17 +423,18 @@ def wiring_view(path):
     W("black", rw(G.REAR["J4"]["x"] - 12.5, 58), rw(98, 58), pl(98, 242), pl(64, 236), pl(52, 226), R["CAN.G"])
     dot(rw(G.REAR["J4"]["x"] - 12.5, 58))
     # safety load: keeps a load on the OT while SW3 is between positions or no speaker is plugged in
-    LP.small_res(s, R["SW3.1"], rw(164, 58), "R41", 470, watts=2, lab_off=(9, 0))
-    # negative feedback: 8 ohm tap (yellow lead at the selector) -> R24 on V3 pin 8
-    W("pink", R["SW3.2"], rw(184.5, 24), rw(193.5, 16), pl(202, 248), pl(202, 211), pl(197, 211), pl(197, 147.5), r24, r=2.0)
+    W("bare", R["SW3.B4"], rw(185.2, 57), sw=1.0)
+    LP.small_res(s, rw(185.2, 57), rw(164, 58), "R41", 470, watts=2, lab_off=(0, -2.6))
+    # negative feedback: 8 ohm tap (yellow lead at SW3 B2) -> R24 on V3 pin 8
+    W("pink", R["SW3.B2"], rw(185.2, 30), rw(198, 30), rw(198, 16), pl(202, 248), pl(202, 211), pl(197, 211), pl(197, 147.5), r24, r=2.0)
     dot(r24)
-    lab(204.6, 229, "NFB (pink) from lug 2", 1.5, "#333", rot=-90, wt="normal")
+    lab(204.6, 229, "NFB (pink) from B2", 1.5, "#333", rot=-90, wt="normal")
 
     LP.flush(s)
     # legend
     ly = y0 + G.D + G.H + 14
     items = [("red", "B+ (HT)"), ("blue", "plates"), ("yellow", "cathodes"), ("violet", "signal / grids"),
-             ("green", "tone-stack mid node / heaters (twisted)"), ("black", "ground"), ("shield", "shielded cable (shield grounded at one end only)")]
+             ("green", "tone-stack mid node / heaters (twisted with WHT)"), ("black", "ground"), ("shield", "shielded cable (shield grounded at one end only)")]
     x = OX
     for col, lab in items:
         S.wire(s, [(x, ly), (x + 14, ly)], col, 1.3 if col != "shield" else 2.2)

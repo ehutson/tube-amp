@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "amp.kicad_sch")
-		(date "2026-11-12T22:01:10")
+		(date "2026-11-22T21:41:42")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -69,7 +69,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -123,7 +123,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -177,7 +177,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -231,7 +231,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -285,7 +285,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -339,7 +339,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -393,7 +393,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -447,7 +447,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -501,7 +501,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -555,7 +555,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -609,7 +609,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -663,7 +663,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -717,7 +717,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -771,7 +771,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -825,7 +825,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -879,7 +879,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -933,7 +933,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -987,7 +987,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C_Polarized_US")
 				(description "Polarized capacitor, US symbol")
 			)
@@ -1041,7 +1041,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -1095,7 +1095,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -1149,7 +1149,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -1203,7 +1203,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "C")
 				(description "Unpolarized capacitor")
 			)
@@ -1257,7 +1257,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "Fuse")
 				(description "Fuse")
 			)
@@ -1311,7 +1311,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "Fuse")
 				(description "Fuse")
 			)
@@ -1365,7 +1365,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Connector_Audio")
 				(part "AudioJack2_SwitchT")
 				(description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
 			)
@@ -1422,7 +1422,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Connector_Audio")
 				(part "AudioJack2")
 				(description "Audio Jack, 2 Poles (Mono / TS)")
 			)
@@ -1476,7 +1476,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Connector_Audio")
 				(part "AudioJack2_SwitchT")
 				(description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
 			)
@@ -1533,7 +1533,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Connector_Audio")
 				(part "AudioJack2")
 				(description "Audio Jack, 2 Poles (Mono / TS)")
 			)
@@ -1587,7 +1587,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Connector_Audio")
 				(part "AudioJack2")
 				(description "Audio Jack, 2 Poles (Mono / TS)")
 			)
@@ -1641,9 +1641,9 @@
 				)
 			)
 			(libsource
-				(lib "amp")
-				(part "IEC_C14_FUSED")
-				(description "IEC C14")
+				(lib "Connector")
+				(part "IEC_60320_C14_Receptacle")
+				(description "C14 Plug, 10A max")
 			)
 			(property
 				(name "Sheetname")
@@ -1652,6 +1652,14 @@
 			(property
 				(name "Sheetfile")
 				(value "amp.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Plug C14 IEC320")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C*14*Receptacle*")
 			)
 			(sheetpath
 				(names "/")
@@ -1663,13 +1671,13 @@
 					(name "A")
 					(pins
 						(pin
-							(num "L")
+							(num "1")
 						)
 						(pin
-							(num "N")
+							(num "3")
 						)
 						(pin
-							(num "E")
+							(num "2")
 						)
 					)
 				)
@@ -1690,7 +1698,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "L_Iron")
 				(description "Inductor with iron core")
 			)
@@ -1744,7 +1752,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_Potentiometer_US")
 				(description "Potentiometer, US symbol")
 			)
@@ -1801,7 +1809,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_Potentiometer_US")
 				(description "Potentiometer, US symbol")
 			)
@@ -1858,7 +1866,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_Potentiometer_US")
 				(description "Potentiometer, US symbol")
 			)
@@ -1915,7 +1923,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_Potentiometer_US")
 				(description "Potentiometer, US symbol")
 			)
@@ -1972,7 +1980,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_Potentiometer_US")
 				(description "Potentiometer, US symbol")
 			)
@@ -2029,7 +2037,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "Lamp")
 				(description "Lamp")
 			)
@@ -2079,7 +2087,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2133,7 +2141,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2187,7 +2195,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2241,7 +2249,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2295,7 +2303,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2349,7 +2357,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2403,7 +2411,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2457,7 +2465,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2511,7 +2519,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2565,7 +2573,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2619,7 +2627,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2673,7 +2681,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2727,7 +2735,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2781,7 +2789,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2835,7 +2843,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2889,7 +2897,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2943,7 +2951,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -2997,7 +3005,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3051,7 +3059,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3105,7 +3113,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3159,7 +3167,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3213,7 +3221,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3267,7 +3275,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3321,7 +3329,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3375,7 +3383,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3429,7 +3437,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3483,7 +3491,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3537,7 +3545,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3591,7 +3599,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3645,7 +3653,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3699,7 +3707,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3753,7 +3761,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3807,7 +3815,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3861,7 +3869,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3915,7 +3923,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -3969,7 +3977,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -4023,7 +4031,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -4077,7 +4085,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -4131,7 +4139,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -4185,7 +4193,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -4239,7 +4247,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Device")
 				(part "R_US")
 				(description "Resistor, US symbol")
 			)
@@ -4293,7 +4301,7 @@
 				)
 			)
 			(libsource
-				(lib "amp")
+				(lib "Switch")
 				(part "SW_SPST")
 				(description "Single Pole Single Throw (SPST) switch")
 			)
@@ -4343,9 +4351,9 @@
 				)
 			)
 			(libsource
-				(lib "amp")
-				(part "SW_DPDT_ON-ON-ON")
-				(description "DPDT on-on-on")
+				(lib "Switch")
+				(part "SW_DPDT_x2")
+				(description "Switch, dual pole double throw, separate symbols")
 			)
 			(property
 				(name "Sheetname")
@@ -4355,17 +4363,25 @@
 				(name "Sheetfile")
 				(value "amp.kicad_sch")
 			)
+			(property
+				(name "ki_keywords")
+				(value "switch dual-pole double-throw DPDT spdt ON-ON")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SW*DPDT*")
+			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5a5ff6c7-0202-5d0f-bf70-4af9fbcebcc7")
+			(tstamps "9ffa717c-4dd6-5f9f-91e3-b505d2872db5" "5a5ff6c7-0202-5d0f-bf70-4af9fbcebcc7")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
-							(num "4")
+							(num "2")
 						)
 						(pin
 							(num "1")
@@ -4373,14 +4389,19 @@
 						(pin
 							(num "3")
 						)
-						(pin
-							(num "6")
-						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
 						(pin
 							(num "5")
 						)
 						(pin
-							(num "2")
+							(num "4")
+						)
+						(pin
+							(num "6")
 						)
 					)
 				)
@@ -4402,8 +4423,8 @@
 			)
 			(libsource
 				(lib "amp")
-				(part "SW_SP3T_ROTARY")
-				(description "1P3T")
+				(part "SW_SP3T_11D1049X")
+				(description "Switch, three position, single pole triple throw, 3 position switch, SP3T")
 			)
 			(property
 				(name "Sheetname")
@@ -4412,6 +4433,14 @@
 			(property
 				(name "Sheetfile")
 				(value "amp.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch sp3t ON-ON-ON")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SW* SP3T*")
 			)
 			(sheetpath
 				(names "/")
@@ -4423,16 +4452,16 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "A2")
 						)
 						(pin
-							(num "2")
+							(num "B4")
 						)
 						(pin
-							(num "3")
+							(num "B2")
 						)
 						(pin
-							(num "5")
+							(num "A1")
 						)
 					)
 				)
@@ -4478,13 +4507,13 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
 							(num "3")
 						)
 						(pin
 							(num "4")
+						)
+						(pin
+							(num "2")
 						)
 						(pin
 							(num "5")
@@ -4493,13 +4522,13 @@
 							(num "6")
 						)
 						(pin
-							(num "7")
-						)
-						(pin
 							(num "8")
 						)
 						(pin
 							(num "9")
+						)
+						(pin
+							(num "7")
 						)
 						(pin
 							(num "10")
@@ -4508,13 +4537,13 @@
 							(num "11")
 						)
 						(pin
-							(num "12")
-						)
-						(pin
 							(num "13")
 						)
 						(pin
 							(num "14")
+						)
+						(pin
+							(num "12")
 						)
 					)
 				)
@@ -4970,6 +4999,452 @@
 	(variants)
 	(libparts
 		(libpart
+			(lib "Connector")
+			(part "IEC_60320_C14_Receptacle")
+			(description "C14 Plug, 10A max")
+			(footprints
+				(fp "C*14*Receptacle*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "IEC_60320_C14_Receptacle")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "C14 Plug, 10A max")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "L")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "N")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "PE")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Audio")
+			(part "AudioJack2")
+			(description "Audio Jack, 2 Poles (Mono / TS)")
+			(footprints
+				(fp "Jack*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "AudioJack2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Audio Jack, 2 Poles (Mono / TS)")
+			)
+			(pins
+				(pin
+					(num "S")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "T")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Audio")
+			(part "AudioJack2_SwitchT")
+			(description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+			(footprints
+				(fp "Jack*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "AudioJack2_SwitchT")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+			)
+			(pins
+				(pin
+					(num "S")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "T")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "TN")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized_US")
+			(description "Polarized capacitor, US symbol")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized_US")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor, US symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Fuse")
+			(description "Fuse")
+			(footprints
+				(fp "*Fuse*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "L_Iron")
+			(description "Inductor with iron core")
+			(footprints
+				(fp "Choke_*")
+				(fp "*Coil*")
+				(fp "Inductor_*")
+				(fp "L_*")
+			)
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L_Iron")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Inductor with iron core")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Lamp")
+			(description "Lamp")
+			(fields
+				(field
+					(name "Reference") "LA")
+				(field
+					(name "Value") "Lamp")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Lamp")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "+")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R_Potentiometer_US")
+			(description "Potentiometer, US symbol")
+			(footprints
+				(fp "Potentiometer*")
+			)
+			(fields
+				(field
+					(name "Reference") "RV")
+				(field
+					(name "Value") "R_Potentiometer_US")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Potentiometer, US symbol")
+				(field
+					(name "Sim.Device") "R")
+				(field
+					(name "Sim.Type") "POT")
+				(field
+					(name "Sim.Pins") "1=r0 2=wiper 3=r1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R_US")
+			(description "Resistor, US symbol")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R_US")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor, US symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_DPDT_x2")
+			(description "Switch, dual pole double throw, separate symbols")
+			(footprints
+				(fp "SW*DPDT*")
+			)
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_DPDT_x2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Switch, dual pole double throw, separate symbols")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "C")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_SPST")
+			(description "Single Pole Single Throw (SPST) switch")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_SPST")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Single Pole Single Throw (SPST) switch")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "amp")
 			(part "12AX7")
 			(description "double triode")
@@ -5133,285 +5608,6 @@
 		)
 		(libpart
 			(lib "amp")
-			(part "AudioJack2")
-			(description "Audio Jack, 2 Poles (Mono / TS)")
-			(footprints
-				(fp "Jack*")
-			)
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "AudioJack2")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Audio Jack, 2 Poles (Mono / TS)")
-			)
-			(pins
-				(pin
-					(num "S")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "T")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "AudioJack2_SwitchT")
-			(description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
-			(footprints
-				(fp "Jack*")
-			)
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "AudioJack2_SwitchT")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
-			)
-			(pins
-				(pin
-					(num "S")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "T")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "TN")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "C")
-			(description "Unpolarized capacitor")
-			(footprints
-				(fp "C_*")
-			)
-			(fields
-				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "C")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "C_Polarized_US")
-			(description "Polarized capacitor, US symbol")
-			(footprints
-				(fp "CP_*")
-			)
-			(fields
-				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "C_Polarized_US")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Polarized capacitor, US symbol")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "Fuse")
-			(description "Fuse")
-			(footprints
-				(fp "*Fuse*")
-			)
-			(fields
-				(field
-					(name "Reference") "F")
-				(field
-					(name "Value") "Fuse")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Fuse")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "IEC_C14_FUSED")
-			(description "IEC C14")
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "IEC C14")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "IEC C14")
-			)
-			(pins
-				(pin
-					(num "E")
-					(name "E")
-					(type "passive")
-				)
-				(pin
-					(num "L")
-					(name "L")
-					(type "passive")
-				)
-				(pin
-					(num "N")
-					(name "N")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "L_Iron")
-			(description "Inductor with iron core")
-			(footprints
-				(fp "Choke_*")
-				(fp "*Coil*")
-				(fp "Inductor_*")
-				(fp "L_*")
-			)
-			(fields
-				(field
-					(name "Reference") "L")
-				(field
-					(name "Value") "L_Iron")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Inductor with iron core")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "Lamp")
-			(description "Lamp")
-			(fields
-				(field
-					(name "Reference") "LA")
-				(field
-					(name "Value") "Lamp")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Lamp")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "-")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "+")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
 			(part "OT_125DSE")
 			(description "Hammond 125DSE 5k")
 			(fields
@@ -5512,22 +5708,22 @@
 				)
 				(pin
 					(num "6")
-					(name "YEL_250V_(1)")
+					(name "YEL_250V")
 					(type "passive")
 				)
 				(pin
 					(num "7")
-					(name "WHT_250V_(2)")
+					(name "WHT_250V")
 					(type "passive")
 				)
 				(pin
 					(num "8")
-					(name "WHT_0_(1)")
+					(name "WHT_0")
 					(type "passive")
 				)
 				(pin
 					(num "9")
-					(name "YEL_0_(2)")
+					(name "YEL_0")
 					(type "passive")
 				)
 				(pin
@@ -5559,92 +5755,17 @@
 		)
 		(libpart
 			(lib "amp")
-			(part "R_Potentiometer_US")
-			(description "Potentiometer, US symbol")
+			(part "SW_SP3T_11D1049X")
+			(description "Switch, three position, single pole triple throw, 3 position switch, SP3T")
 			(footprints
-				(fp "Potentiometer*")
+				(fp "SW*")
+				(fp "SP3T*")
 			)
-			(fields
-				(field
-					(name "Reference") "RV")
-				(field
-					(name "Value") "R_Potentiometer_US")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Potentiometer, US symbol")
-				(field
-					(name "Sim.Device") "R")
-				(field
-					(name "Sim.Type") "POT")
-				(field
-					(name "Sim.Pins") "1=r0 2=wiper 3=r1")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "R_US")
-			(description "Resistor, US symbol")
-			(footprints
-				(fp "R_*")
-			)
-			(fields
-				(field
-					(name "Reference") "R")
-				(field
-					(name "Value") "R_US")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor, US symbol")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "SW_DPDT_ON-ON-ON")
-			(description "DPDT on-on-on")
 			(fields
 				(field
 					(name "Reference") "SW")
 				(field
-					(name "Value") "DPDT on-on-on")
+					(name "Value") "SW_SP3T_11D1049X")
 				(field
 					(name "Footprint")
 				)
@@ -5652,115 +5773,49 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "DPDT on-on-on")
+					(name "Description") "Switch, three position, single pole triple throw, 3 position switch, SP3T")
 			)
 			(pins
 				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
+					(num "A1")
 					(name "4")
 					(type "passive")
 				)
 				(pin
-					(num "5")
-					(name "5")
+					(num "A2")
+					(name "3")
 					(type "passive")
 				)
 				(pin
-					(num "6")
-					(name "6")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "SW_SP3T_ROTARY")
-			(description "1P3T")
-			(fields
-				(field
-					(name "Reference") "SW")
-				(field
-					(name "Value") "1P3T")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "1P3T")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "16R")
+					(num "B2")
+					(name "2")
 					(type "passive")
 				)
 				(pin
-					(num "2")
-					(name "8R")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "4R")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "COM")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "amp")
-			(part "SW_SPST")
-			(description "Single Pole Single Throw (SPST) switch")
-			(fields
-				(field
-					(name "Reference") "SW")
-				(field
-					(name "Value") "SW_SPST")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Single Pole Single Throw (SPST) switch")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "B")
+					(num "B4")
+					(name "1")
 					(type "passive")
 				)
 			)
 		)
 	)
 	(libraries
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_symdir")
+		)
+		(library
+			(logical "Connector_Audio")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Audio.kicad_symdir")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_symdir")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_symdir")
+		)
 		(library
 			(logical "amp")
 			(uri "${KIPRJMOD}/amp.kicad_sym")
@@ -6080,6 +6135,23 @@
 		)
 		(net
 			(code "10")
+			(name "/HT2")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "7")
+				(pinfunction "WHT_250V_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "V5")
+				(pin "6")
+				(pinfunction "A2_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
 			(name "/NFB")
 			(class "Default")
 			(node
@@ -6089,8 +6161,8 @@
 			)
 			(node
 				(ref "SW3")
-				(pin "2")
-				(pinfunction "8R_2")
+				(pin "B2")
+				(pinfunction "2_B2")
 				(pintype "passive")
 			)
 			(node
@@ -6101,7 +6173,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "/SEND")
 			(class "Default")
 			(node
@@ -6126,14 +6198,14 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
 			(name "Earth")
 			(class "Default")
 			(node
 				(ref "J7")
-				(pin "E")
-				(pinfunction "E_E")
-				(pintype "passive")
+				(pin "3")
+				(pinfunction "PE_3")
+				(pintype "bidirectional")
 			)
 			(node
 				(ref "T1")
@@ -6143,7 +6215,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "14")
 			(name "GND")
 			(class "Default")
 			(node
@@ -6327,7 +6399,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "Net-(C4-Pad2)")
 			(class "Default")
 			(node
@@ -6342,7 +6414,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "Net-(C5-Pad2)")
 			(class "Default")
 			(node
@@ -6357,7 +6429,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "Net-(C6-Pad2)")
 			(class "Default")
 			(node
@@ -6373,7 +6445,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "Net-(C7-Pad2)")
 			(class "Default")
 			(node
@@ -6389,7 +6461,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "Net-(C8-Pad2)")
 			(class "Default")
 			(node
@@ -6407,62 +6479,6 @@
 				(ref "P3")
 				(pin "1")
 				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "19")
-			(name "Net-(C9-Pad2)")
-			(class "Default")
-			(node
-				(ref "C9")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "P3")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "P3")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "P4")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "P4")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R35")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R36")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW2")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW2")
-				(pin "5")
-				(pinfunction "5_5")
 				(pintype "passive")
 			)
 		)
@@ -6560,48 +6576,6 @@
 		)
 		(net
 			(code "24")
-			(name "Net-(C20-Pad2)")
-			(class "Default")
-			(node
-				(ref "C20")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R35")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW2")
-				(pin "4")
-				(pinfunction "4_4")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "25")
-			(name "Net-(C21-Pad2)")
-			(class "Default")
-			(node
-				(ref "C21")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R36")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW2")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "26")
 			(name "Net-(C22-Pad1)")
 			(class "Default")
 			(node
@@ -6617,23 +6591,7 @@
 			)
 		)
 		(net
-			(code "27")
-			(name "Net-(F1-Pad1)")
-			(class "Default")
-			(node
-				(ref "F1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J7")
-				(pin "L")
-				(pinfunction "L_L")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "28")
+			(code "25")
 			(name "Net-(J1-PadT)")
 			(class "Default")
 			(node
@@ -6653,7 +6611,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "26")
 			(name "Net-(J3-PadT)")
 			(class "Default")
 			(node
@@ -6673,14 +6631,30 @@
 			)
 		)
 		(net
-			(code "30")
-			(name "Net-(J7-PadN)")
+			(code "27")
+			(name "Net-(J7-L)")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "L_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "28")
+			(name "Net-(J7-N)")
 			(class "Default")
 			(node
 				(ref "J7")
-				(pin "N")
-				(pinfunction "N_N")
-				(pintype "passive")
+				(pin "2")
+				(pinfunction "N_2")
+				(pintype "power_in")
 			)
 			(node
 				(ref "T1")
@@ -6696,7 +6670,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "29")
 			(name "Net-(P5-Pad2)")
 			(class "Default")
 			(node
@@ -6712,7 +6686,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "30")
 			(name "Net-(R10-Pad1)")
 			(class "Default")
 			(node
@@ -6732,7 +6706,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "31")
 			(name "Net-(R13-Pad1)")
 			(class "Default")
 			(node
@@ -6752,7 +6726,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "32")
 			(name "Net-(SW1-A)")
 			(class "Default")
 			(node
@@ -6768,7 +6742,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "33")
 			(name "Net-(SW1-B)")
 			(class "Default")
 			(node
@@ -6791,25 +6765,106 @@
 			)
 		)
 		(net
-			(code "36")
-			(name "Net-(SW3-4R)")
+			(code "34")
+			(name "Net-(SW2A-A)")
 			(class "Default")
 			(node
-				(ref "SW3")
-				(pin "3")
-				(pinfunction "4R_3")
+				(ref "C21")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "T2")
+				(ref "R36")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "Net-(SW2A-B)")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "P3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "P3")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "P4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "P4")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
 				(pin "5")
-				(pinfunction "GRN_4R_5")
+				(pinfunction "B_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "Net-(SW2B-A)")
+			(class "Default")
+			(node
+				(ref "C20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "4")
+				(pinfunction "A_4")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "37")
-			(name "Net-(SW3-16R)")
+			(name "Net-(SW3-1)")
 			(class "Default")
 			(node
 				(ref "R41")
@@ -6818,8 +6873,8 @@
 			)
 			(node
 				(ref "SW3")
-				(pin "1")
-				(pinfunction "16R_1")
+				(pin "B4")
+				(pinfunction "1_B4")
 				(pintype "passive")
 			)
 			(node
@@ -6831,7 +6886,7 @@
 		)
 		(net
 			(code "38")
-			(name "Net-(SW3-COM)")
+			(name "Net-(SW3-3)")
 			(class "Default")
 			(node
 				(ref "J4")
@@ -6845,13 +6900,30 @@
 			)
 			(node
 				(ref "SW3")
-				(pin "5")
-				(pinfunction "COM_5")
+				(pin "A2")
+				(pinfunction "3_A2")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "39")
+			(name "Net-(SW3-4)")
+			(class "Default")
+			(node
+				(ref "SW3")
+				(pin "A1")
+				(pinfunction "4_A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T2")
+				(pin "5")
+				(pinfunction "GRN_4R_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
 			(name "Net-(T1-BLU_0)")
 			(class "Default")
 			(node
@@ -6868,8 +6940,8 @@
 			)
 		)
 		(net
-			(code "40")
-			(name "Net-(T1-WHT_0_(1))")
+			(code "41")
+			(name "Net-(T1-WHT_0)")
 			(class "Default")
 			(node
 				(ref "F2")
@@ -6879,41 +6951,24 @@
 			(node
 				(ref "T1")
 				(pin "8")
-				(pinfunction "WHT_0_(1)_8")
+				(pinfunction "WHT_0_8")
 				(pintype "passive")
 			)
 			(node
 				(ref "T1")
 				(pin "9")
-				(pinfunction "YEL_0_(2)_9")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "41")
-			(name "Net-(T1-WHT_250V_(2))")
-			(class "Default")
-			(node
-				(ref "T1")
-				(pin "7")
-				(pinfunction "WHT_250V_(2)_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "V5")
-				(pin "6")
-				(pinfunction "A2_6")
+				(pinfunction "YEL_0_9")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "42")
-			(name "Net-(T1-YEL_250V_(1))")
+			(name "Net-(T1-YEL_250V)")
 			(class "Default")
 			(node
 				(ref "T1")
 				(pin "6")
-				(pinfunction "YEL_250V_(1)_6")
+				(pinfunction "YEL_250V_6")
 				(pintype "passive")
 			)
 			(node
@@ -7322,23 +7377,23 @@
 		)
 		(net
 			(code "64")
-			(name "unconnected-(SW2-Pad3)")
+			(name "unconnected-(SW2A-C-Pad3)")
 			(class "Default")
 			(node
 				(ref "SW2")
 				(pin "3")
-				(pinfunction "3_3")
+				(pinfunction "C_3")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "65")
-			(name "unconnected-(SW2-Pad6)")
+			(name "unconnected-(SW2B-C-Pad6)")
 			(class "Default")
 			(node
 				(ref "SW2")
 				(pin "6")
-				(pinfunction "6_6")
+				(pinfunction "C_6")
 				(pintype "passive+no_connect")
 			)
 		)

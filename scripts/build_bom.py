@@ -31,7 +31,7 @@ ROWS = [
     ("Controls", "P4", 1, "CTS 450 pot 25k linear", "AP", "R-VC25KL-M", 5.25, "", "v", AP + "potentiometer-cts-linear-solid-shaft"),
     ("Controls", "SW1", 1, "Carling 110-63 SPST toggle 3 A 250 VAC", "AP", "P-H495", 6.45, "", "v", AP + "toggle-switch-carling-spst-replacement-fender"),
     ("Controls", "SW2", 1, "Carling 2M1-DP6 mini toggle DPDT ON-ON-ON", "AP", "P-H542", 5.69, "", "v", AP + "mini-toggle-switch-carling-dpdt-solder-lug-0"),
-    ("Controls", "SW3", 1, "Rotary impedance selector 4/8/16 ohm, 1 pole 3 position, 6.3 A 250 VAC, screwdriver slot, 20.3 mm keyed hole", "AP", "P-H1701", 23.95, "", "v", AP + "switch-rotary-impedance-selector-3-position"),
+    ("Controls", "SW3", 1, "Switchcraft 11D1049X slide switch DP3T on-on-on, 3 A 125 VAC (impedance 4/8/16 ohm)", "AP", "Switchcraft 11D1049X", 15.00, "price estimated", "u", AP + "slide-switch-switchcraft-dptt-3-position"),
     ("Controls", "PL1", 1, "Fender-style pilot lamp holder", "AP", "P-L124-P", 7.89, "", "v", AP + "dial-lamp-fender-style-premium-pilot-assembly"),
     ("Controls", "PL1", 1, "Jewel, amber", "AP", "P-L117", 3.39, "", "v", AP + "jewel-fender-style-lamps-bulbs"),
     ("Controls", "PL1", 1, "#47 lamp 6.3 V 0.15 A", "AP", "P-47", 4.85, "pack of 10", "v", AP + "dial-lamp-47-t-3-14-63v-015a-bayonet-base"),
@@ -94,7 +94,7 @@ HW = [
     ("Boards", "-", 1, "Turret staking punch + anvil set", "AP", "S-T-STAKE-SET", 13.95, "", "v", AP + "staking-tool-eyelets-and-turrets"),
     ("Boards", "-", 3, "6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used)", "AP", "S-H172", 2.55, "pack of 4", "v", AP + "standoffs-6-32-female-aluminum"),
     ("Hardware", "-", 4, "6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends)", "AP", "S-HS632-14", 0.85, "pack of 5", "v", AP + "screw-6-32-phillips-pan-head-machine-zinc"),
-    ("Hardware", "-", 3, "4-40 x 3/8 in screws, pack of 5 (sockets, can clamp)", "AP", "S-HS440-38", 0.85, "pack of 5", "v", AP + "screw-4-40-phillips-pan-head-machine-zinc"),
+    ("Hardware", "-", 3, "4-40 x 3/8 in screws, pack of 5 (sockets, can clamp, SW3)", "AP", "S-HS440-38", 0.85, "pack of 5", "v", AP + "screw-4-40-phillips-pan-head-machine-zinc"),
     ("Hardware", "-", 2, "8-32 x 3/8 in screws, pack of 5 (T2, L1, earth)", "AP", "S-HS832-38", 1.39, "pack of 5", "v", AP + "screw-8-32-phillips-pan-head-machine-zinc"),
     ("Hardware", "-", 2, "8-32 x 1 in screws, pack of 5 (cheeks, 6 used)", "AP", "S-HS832-1", 1.45, "pack of 5", "v", AP + "screw-8-32-phillips-pan-head-machine-zinc"),
     ("Hardware", "-", 3, "Keps nuts 4-40 / 6-32 / 8-32, pack of 10 each", "AP", "S-HKEP-xxx", 1.45, "pack of 10", "v", AP + "nut-kep-hex-nut-external-tooth-coarse-thread-zinc"),
@@ -145,9 +145,10 @@ def main():
     md += ["", "## Substitutions and sourcing notes", "",
            "- **C20 / C21** were designed as 12 nF / 27 nF; neither exists as a 630 V axial part at the vendor, so the stocked values 15 nF / 33 nF are used "
            "(simulated scoop positions 355 / 550 / 870 Hz).",
-           "- **SW3** is the Schurter-type screwdriver-slot selector sold as P-H1701 (data sheet: 6.3 A / 250 VAC, M20 x 1 thread, 20.3 mm hole with a 2 mm key, "
-           "24.5 mm bezel, 23 mm deep). The lug-to-position mapping in the drawings (3 = 4 ohm, 2 = 8 ohm, 1 = 16 ohm, 5 = common) is read from the data-sheet diagram - "
-           "confirm it with a continuity meter before soldering.",
+           "- **SW3** is the Switchcraft 11D1049X DP3T slide switch (Mustang type; data sheet in docs/w-sc-w11.pdf: 3 A 125 VAC, 0.234 x 0.768 in slot, "
+           "#4-40 threaded flange holes 1.406 in apart, two rows of four lugs). Each row's slider bridges lugs 1-2, 2-3 or 3-4; wired as 4 ohm A1-A2, "
+           "8 ohm B2-B3, 16 ohm B3-B4 with A2 linked to B3 (lug 1 = top of the panel). The AP page could not be read automatically, so the price is an estimate - "
+           "confirm the bridging with a continuity meter before soldering.",
            "- **R27** 270 ohm is not offered in 5 W cement; the 3 W PR03 part dissipates 0.5 W here.",
            "- **F2** 250 mA slow and its panel holder are not stocked at AP - order the Littelfuse / Schurter parts from DigiKey or Mouser together with the chassis and IEC inlet.",
            "- **Film caps**: the AP C-TD '630 V metal film tubular' series is listed as tubular; if you prefer a known axial series, Mallory 150 (C-MD...-630) has every value except 15 nF "

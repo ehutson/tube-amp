@@ -168,7 +168,7 @@ So this is honestly a "3 W clean, 4 W clean-ish, 5 W flat-out" amplifier at 120 
 If you want the full 5 W, see §12.
 
 **Output transformer.** Hammond 125DSE: 10 W, 70 mA maximum DC, primary 126.5 Ω, universal secondary. For a 5 k primary the
-connections are BLU–BRN primary, BLK common, GRN 4 Ω, YEL 8 Ω, WHT 16 Ω (ORG unused). The three taps go to a rotary selector
+connections are BLU–BRN primary, BLK common, GRN 4 Ω, YEL 8 Ω, WHT 16 Ω (ORG unused). The three taps go to a slide switch
 (SW3) whose common feeds two speaker jacks wired in parallel, so a 2×12 can be wired any way and two cabinets can be connected
 (see "Speaker outputs" below). The smaller 125CSE (60 mA) would also work; the DSE has more margin over the
 43 mA idle current and a bigger core. Hammond rates the series 100 Hz–15 kHz ±1 dB; the low-E fundamental (82 Hz) is therefore
@@ -178,10 +178,13 @@ from that rating (**assumption**; Hammond's own 1 kHz small-signal figure is 4.5
 **Grid and screen.** R25 (220 k) is the grid leak, well under the 500 k maximum for cathode bias. R26 (5.6 k) at the socket stops
 parasitic oscillation and limits grid current when the stage is overdriven. R28 (470 Ω, 2 W) does the same for the screen.
 
-**Speaker outputs.** SW3 is a single-pole, three-position selector rated 6.3 A / 250 VAC (data sheet); the largest speaker
-current here is √(5 W / 4 Ω) = 1.1 A rms. J4 and J5 are in parallel, so two cabinets see the same voltage and the amplifier
+**Speaker outputs.** SW3 is a Switchcraft 11D1049X three-position, two-pole slide switch rated 3 A / 125 VAC (data sheet); the
+largest speaker current here is √(5 W / 4 Ω) = 1.1 A rms, about 9 V rms on the 16 Ω tap. Each pole has four lugs and a slider that
+bridges lugs 1–2, 2–3 or 3–4, so one pole cannot select three taps on its own: pole A does 4 Ω (A1–A2), pole B does 8 Ω (B2–B3)
+and 16 Ω (B3–B4), with A2 and B3 linked as the common. In every position exactly one tap reaches the common, and no position
+joins two taps (A3, A4 and B1 are unused). Slider up = 4 Ω, centre = 8 Ω, down = 16 Ω. J4 and J5 are in parallel, so two cabinets see the same voltage and the amplifier
 sees their impedances in parallel: set SW3 to the combined value (two 16 Ω cabinets → 8 Ω, two 8 Ω cabinets → 4 Ω; one cabinet →
-its own impedance). The selector is not a make-before-break switch, so change it only with the amp off or MASTER at zero: a
+its own impedance). Assume the switch opens the circuit (or briefly joins two taps) while it moves, so change it only with the amp off or MASTER at zero: a
 pentode output stage must never run without a load. The sleeves and the black common lead are grounded.
 
 **Safety load.** R41 (470 Ω, 2 W) is wired permanently from the 16 Ω tap to common, so the transformer still sees a load
@@ -191,7 +194,7 @@ power (0.15 dB) on every selector setting and dissipates under 0.2 W at full out
 power figures above are without it.
 
 **Negative feedback.** R24 (22 k) from the 8 Ω tap to V3b's unbypassed cathode gives 6.8 dB of feedback (simulated), as in a 5F1
-Champ. It is taken from the yellow lead at the selector lug, not from the jacks, so the feedback is the same whichever
+Champ. It is taken from the yellow lead at SW3 lug B2, not from the jacks, so the feedback is the same whichever
 impedance is selected. R24 sits on V3's socket (pin 8) so the wire from the selector does not have to cross the board. It lowers the output impedance a little and roughly halves residual hum. Lift one end of R24 for a looser,
 louder amp. If the amp howls at first switch-on the feedback is positive: swap the BLU and BRN primary leads.
 

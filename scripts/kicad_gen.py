@@ -97,6 +97,36 @@ def box_symbol(name, ref, pins, w=20.32, top=None, bot=None, title=None, body=No
             g, pn]
 
 
+def transformer(name, ref, left, right, xpin, title):
+    """Transformer drawn like KiCad's Device:Transformer_* symbols (coils either side of a two-line core).
+    left / right: windings, each a top-to-bottom list of (pin, name, y) taps; consecutive taps are joined by
+    coil turns 2.54 high.  A one-tap winding is a bare lead: name containing 'shield' runs to the core."""
+    g = ["symbol", q(f"{name}_0_1")]
+    ys = [y for side in (left, right) for w in side for _, _, y in w]
+    top, bot = max(ys) + 2.54, min(ys) - 2.54
+    for dx in (-0.508, 0.508):
+        g.append(line([(dx, top), (dx, bot)]))
+    pn = ["symbol", q(f"{name}_1_1")]
+    for side, sx in ((left, -1), (right, 1)):
+        cx = sx * 2.54
+        for w in side:
+            for (_, _, y0), (_, _, y1) in zip(w, w[1:]):
+                y = y0
+                while y > y1 + 0.01:
+                    g.append(["arc", ["start", f"{cx:g}", f"{y:g}"], ["mid", f"{cx - sx * 1.27:g}", f"{y - 1.27:g}"],
+                              ["end", f"{cx:g}", f"{y - 2.54:g}"], ["stroke", ["width", "0"], ["type", "default"]], ["fill", ["type", "none"]]])
+                    y -= 2.54
+            for num, nm, y in w:
+                end = sx * 0.508 if "shield" in nm else cx
+                pn.append(["pin", "passive", "line", ["at", f"{sx * xpin:g}", f"{y:g}", "0" if sx < 0 else "180"],
+                           ["length", f"{xpin - abs(end):g}"],
+                           ["name", q(nm), ["effects", ["font", ["size", "1.0", "1.0"]]]],
+                           ["number", q(num), ["effects", ["font", ["size", "1.0", "1.0"]]]]])
+    return ["symbol", q(name), ["pin_names", ["offset", "0"]], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
+            prop("Reference", ref, 0, top + 1.5), prop("Value", title, 0, bot - 1.5),
+            prop("Footprint", "", hide=True), prop("Datasheet", "", hide=True), prop("Description", title, hide=True), g, pn]
+
+
 def line(pts, width=0.254):
     return ["polyline", ["pts"] + [["xy", f"{x:g}", f"{y:g}"] for x, y in pts], ["stroke", ["width", str(width)], ["type", "default"]],
             ["fill", ["type", "none"]]]
@@ -121,6 +151,7 @@ class Sheet:
         self.project, self.title, self.paper, self.rev, self.date, self.comments = project, title, paper, rev, date, comments
         self.root = rawuid("root", project)
         self.libs, self.items, self.wires, self.juncs = {}, [], [], set()
+        self.lib_of = {}
         self.npwr = 0
         self.placed = {}
 
@@ -129,11 +160,14 @@ class Sheet:
         sym = copy.deepcopy(sym)
         sym[1] = q(f"{libname}:{name}")
         self.libs[name] = sym
+        self.lib_of[name] = libname
         return name
 
     def lib_file(self):
         out = ["kicad_symbol_lib", ["version", "20241209"], ["generator", q("amp_generator")], ["generator_version", q("9.0")]]
         for name, sym in self.libs.items():
+            if self.lib_of[name] != "amp":      # standard KiCad symbols are linked, not copied
+                continue
             s = copy.deepcopy(sym)
             s[1] = q(name)
             out.append(s)
@@ -158,7 +192,7 @@ class Sheet:
         ra = ref_at or (2.54, -1.9)
         va = val_at or (2.54, 1.9)
         key = f"{ref}:{unit}"
-        it = ["symbol", ["lib_id", q(f"amp:{lib}")], ["at", f"{x:g}", f"{y:g}", str(rot)]]
+        it = ["symbol", ["lib_id", q(f"{self.lib_of[lib]}:{lib}")], ["at", f"{x:g}", f"{y:g}", str(rot)]]
         if mirror:
             it.append(["mirror", mirror])
         it += [["unit", str(unit)], ["exclude_from_sim", "no"], ["in_bom", "yes" if not ref.startswith("#") else "no"], ["on_board", "yes"], ["dnp", "no"],

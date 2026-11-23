@@ -29,8 +29,9 @@ def build():
     for lib, name in (("Device", "R_US"), ("Device", "C"), ("Device", "C_Polarized_US"), ("Device", "R_Potentiometer_US"),
                       ("Device", "L_Iron"), ("Device", "Fuse"), ("Device", "Lamp"),
                       ("Connector_Audio", "AudioJack2"), ("Connector_Audio", "AudioJack2_SwitchT"), ("Switch", "SW_SPST"),
+                      ("Switch", "SW_DPDT_x2"), ("Connector", "IEC_60320_C14_Receptacle"),
                       ("power", "GND"), ("power", "Earth"), ("power", "PWR_FLAG")):
-        s.add_lib(K.fetch(lib, name))
+        s.add_lib(K.fetch(lib, name), libname=lib)
     s.add_lib(K.fetch("Valve", "ECC81", "12AX7", swap_units={1: 2, 2: 1}, ref="V"))
     s.add_lib(K.fetch("Valve", "EL84", "6V6GT", pin_map={"2": "5", "3": "8", "7": "3", "9": "4", "4": "2", "5": "7"}, ref="V"))
     # 5Y3GT
@@ -43,21 +44,17 @@ def build():
     s.add_lib(["symbol", K.q("5Y3GT"), ["pin_names", ["offset", "0"], ["hide", "yes"]], ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
                K.prop("Reference", "V", 3.81, 8.89), K.prop("Value", "5Y3GT", 3.81, 6.35), K.prop("Footprint", "", hide=True),
                K.prop("Datasheet", "", hide=True), K.prop("Description", "Full-wave directly heated rectifier", hide=True), g, pn])
-    s.add_lib(K.box_symbol("PT_AS-05TC250", "T", [
-        ("1", "BLK 115V", "L", 5.08), ("2", "BLK 115V", "L", 0), ("3", "RED 0", "L", -10.16), ("4", "RED 0", "L", -15.24), ("5", "PUR shield", "L", -20.32),
-        ("6", "YEL 250V (1)", "R", 12.7), ("7", "WHT 250V (2)", "R", 7.62), ("8", "WHT 0 (1)", "R", 2.54), ("9", "YEL 0 (2)", "R", -2.54),
-        ("10", "BRN 6.3V", "R", -7.62), ("11", "BRN 6.3V", "R", -12.7), ("12", "GRN 6.3V", "R", -17.78), ("13", "BLU 0", "R", -22.86),
-        ("14", "ORG 5V", "R", -27.94)], w=30.48, title="Antek AS-05TC250"))
-    s.add_lib(K.box_symbol("OT_125DSE", "T", [
-        ("1", "BLU", "L", 5.08), ("2", "BRN", "L", -5.08),
-        ("3", "WHT 16R", "R", 7.62), ("4", "YEL 8R", "R", 2.54), ("5", "GRN 4R", "R", -2.54), ("6", "BLK COM", "R", -7.62), ("7", "ORG n/c", "R", -12.7)],
-        w=22.86, title="Hammond 125DSE 5k"))
-    s.add_lib(K.box_symbol("SW_DPDT_ON-ON-ON", "SW", [
-        ("4", "4", "L", 3.81), ("1", "1", "L", -3.81), ("5", "5", "R", 3.81), ("2", "2", "R", -3.81), ("3", "3", "B", -2.54), ("6", "6", "B", 2.54)],
-        w=10.16, title="DPDT on-on-on"))
-    s.add_lib(K.box_symbol("SW_SP3T_ROTARY", "SW", [
-        ("1", "16R", "L", 5.08), ("2", "8R", "L", 0), ("3", "4R", "L", -5.08), ("5", "COM", "R", 0)], w=12.7, title="1P3T"))
-    s.add_lib(K.box_symbol("IEC_C14_FUSED", "J", [("L", "L", "R", 5.08), ("N", "N", "R", 0), ("E", "E", "R", -5.08)], w=10.16, title="IEC C14"))
+    # no standard KiCad symbol has these winding sets, so they are drawn the way Device:Transformer_* are
+    s.add_lib(K.transformer("PT_AS-05TC250", "T", [
+        [("1", "BLK 115V", 5.08), ("3", "RED 0", 0)], [("4", "RED 0", -10.16), ("2", "BLK 115V", -15.24)], [("5", "PUR shield", -20.32)]], [
+        [("6", "YEL 250V", 12.7), ("8", "WHT 0", 7.62)], [("9", "YEL 0", 2.54), ("7", "WHT 250V", -2.54)],
+        [("10", "BRN 6.3V", -7.62), ("11", "BRN 6.3V", -12.7)], [("13", "BLU 0", -17.78), ("14", "ORG 5V", -22.86), ("12", "GRN 6.3V", -27.94)]],
+        17.78, "Antek AS-05TC250"))
+    s.add_lib(K.transformer("OT_125DSE", "T", [[("1", "BLU", 5.08), ("2", "BRN", -5.08)]], [
+        [("3", "WHT 16R", 7.62), ("4", "YEL 8R", 2.54), ("5", "GRN 4R", -2.54), ("6", "BLK COM", -7.62)], [("7", "ORG n/c", -12.7)]],
+        13.97, "Hammond 125DSE 5k"))
+    # Switchcraft 11D1049X slide switch drawn as the single-pole selector it is wired as (A2 is linked to B3)
+    s.add_lib(K.fetch("Switch", "SW_SP3T", "SW_SP3T_11D1049X", pin_map={"1": "B4", "2": "B2", "4": "A1", "3": "A2"}))
 
     def R(ref, x, y, rot=0, **kw):
         if rot == 0:
@@ -172,19 +169,21 @@ def build():
     # shift switch
     TSMX = 154.94
     s.wire(T(124.46, 175.26), T(TSMX, 175.26), T(TSMX, 189.23), T(TSMX, 195.58), T(TSMX, 203.2), T(TSMX, 209.55))
-    sw2 = s.place("SW_DPDT_ON-ON-ON", "SW2", "SHIFT", *T(142.24, 199.39), 0, ref_at=(7.0, 8.6), val_at=(0, 12.8, "center"), hide_val=True)
-    s.wire(c20b, sw2["4"])
-    s.wire(c21b, sw2["1"])
-    s.wire(sw2["5"], T(TSMX, 195.58))
-    s.wire(sw2["2"], T(TSMX, 203.2))
-    s.nc(sw2["3"])
-    s.nc(sw2["6"])
+    sw2b = s.place("SW_DPDT_x2", "SW2", "SHIFT", *T(142.24, 198.12), 0, unit=2, mirror="y", ref_at=(7.62, 2.2), hide_val=True)
+    sw2a = s.place("SW_DPDT_x2", "SW2", "SHIFT", *T(142.24, 205.74), 0, unit=1, mirror="y", ref_at=(7.62, 2.2), hide_val=True)
+    s.wire(c20b, sw2b["4"])
+    s.wire(c21b, sw2a["1"])
+    s.wire(sw2b["5"], T(TSMX, 198.12))
+    s.wire(sw2a["2"], T(TSMX, 205.74))
+    s.nc(sw2b["6"])
+    s.nc(sw2a["3"])
     r35a, r35b = R("R35", *T(142.24, 189.23), 90)
     s.wire(T(127.0, 195.58), T(127.0, 189.23), r35a)
     s.wire(r35b, T(TSMX, 189.23))
-    r36a, r36b = R("R36", *T(142.24, 210.82), 90)
-    s.wire(T(129.54, 203.2), T(129.54, 210.82), r36a)
-    s.wire(r36b, T(TSMX, 210.82), T(TSMX, 209.55))
+    r36 = s.place("R_US", "R36", val("R36"), *T(142.24, 212.09), 90, ref_at=(-9.0, 0.5, "right"), val_at=(0, 3.3, "center"))
+    r36a, r36b = r36["1"], r36["2"]
+    s.wire(T(129.54, 203.2), T(129.54, 212.09), r36a)
+    s.wire(r36b, T(TSMX, 212.09), T(TSMX, 209.55))
     s.text("SHIFT (Carling 2M1-DP6): HI = 2-3 / 5-6 (C9 only, dip ~870 Hz)\nMID = 2-3 / 5-4 (+C20, ~550 Hz)   LO = 2-1 / 5-4 (+C20+C21, ~355 Hz)", 284, 102.5, 1.2)
     s.text("TONE STACK (driven by V2a, ahead of the loop)", 206, 50.5, 1.4, bold=True)
     # ---- AC-coupled cathode follower V2b: FX send buffer ----
@@ -267,16 +266,17 @@ def build():
     s.wire(v4["3"], (248.92, 134.62), t2["1"])
     s.wire(t2["2"], (275.59, 144.78), (275.59, 157.48))
     s.label("B+1", (275.59, 157.48), 270)
-    sw3 = s.place("SW_SP3T_ROTARY", "SW3", "IMPEDANCE", 326.39, 139.7, 0, ref_at=(0, -10.0, "center"), val_at=(0, 10.6, "center"))
-    s.wire(t2["3"], (309.88, 132.08), (309.88, 134.62), sw3["1"])
-    s.wire(t2["4"], (312.42, 137.16), (312.42, 139.7), sw3["2"])
-    s.wire(t2["5"], (309.88, 142.24), (309.88, 144.78), sw3["3"])
+    sw3 = s.place("SW_SP3T_11D1049X", "SW3", "IMPEDANCE", 322.58, 137.16, 0, mirror="y", ref_at=(0, -5.5, "center"), val_at=(0, -8.0, "center"))
+    s.wire(t2["3"], (309.88, 132.08), (309.88, 134.62), sw3["B4"])
+    s.wire(t2["4"], sw3["B2"])
+    s.wire(t2["5"], (309.88, 142.24), (309.88, 139.7), sw3["A1"])
     jx = 355.6
     j4 = s.place("AudioJack2", "J4", "SPEAKER", jx, 134.62, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
     j5 = s.place("AudioJack2", "J5", "SPEAKER", jx, 147.32, 180, ref_at=(9.5, -0.6), val_at=(9.5, 1.8))
     cx_ = 340.36
-    s.wire(sw3["5"], (cx_, 139.7), (cx_, 134.62), j4["T"])
-    s.wire((cx_, 139.7), (cx_, 147.32), j5["T"])
+    s.wire(sw3["A2"], (cx_, 137.16), (cx_, 134.62), j4["T"])
+    s.wire((cx_, 137.16), (cx_, 147.32), j5["T"])
+    s.text("11D1049X lugs: A2 linked to B3;\nA3, A4, B1 unused", 314, 145.5, 1.0)
     bx = jx - 10.16
     for j in (j4, j5):
         s.wire(j["S"], (bx, j["S"][1]))
@@ -291,43 +291,48 @@ def build():
     s.gnd(r41["1"], rot=180)
     s.wire((312.42, 137.16), (312.42, 119.38))
     s.label("NFB", (312.42, 119.38), 90)
-    s.text("SW3 selects the tap; J4 and J5 are in parallel (two cabinets:\nset SW3 to half the impedance of each cabinet).", 318, 168.5, 1.2)
+    s.text("SW3 (slide, up = 4R) selects the tap; J4 and J5 are in parallel (two cabinets:\nset SW3 to half the impedance of each cabinet).", 318, 168.5, 1.2)
 
     # ================= row 3 : power supply ============================================
     YR = 236.22
-    j7 = s.place("IEC_C14_FUSED", "J7", "IEC C14", 25.4, 254.0, 0, ref_at=(0, -9.6, "center"), val_at=(0, 10.6, "center"))
+    j7 = s.place("IEC_60320_C14_Receptacle", "J7", "IEC C14", 25.4, 254.0, 0, ref_at=(0, -9.6, "center"), val_at=(0, 10.6, "center"))
     f1 = s.place("Fuse", "F1", "T1A", 43.18, 248.92, 90, ref_at=(0, -2.6, "center"), val_at=(0, 3.4, "center"))
     sw1 = s.place("SW_SPST", "SW1", "POWER", 57.15, 248.92, 0, ref_at=(0, -4.2, "center"), val_at=(0, 3.0, "center"))
-    t1 = s.place("PT_AS-05TC250", "T1", "Antek AS-05TC250", 88.9, 254.0, 0, ref_at=(-8, -17.2, "center"), val_at=(6, -17.2, "center"))
-    s.wire(j7["L"], f1["1"])
+    t1 = s.place("PT_AS-05TC250", "T1", "Antek AS-05TC250", 88.9, 254.0, 0, ref_at=(-14, -17.2, "center"), val_at=(1, -17.2, "center"))
+    s.wire(j7["L"], (36.83, 248.92), f1["1"])
+    s.place("PWR_FLAG", "#FLG03", "PWR_FLAG", 36.83, 248.92, hide_val=True)     # IEC L / N pins are power inputs
+    s.place("PWR_FLAG", "#FLG04", "PWR_FLAG", 39.37, 259.08, rot=180, hide_val=True)
     s.wire(f1["2"], sw1["1"])
     s.wire(sw1["2"], t1["1"])
-    s.wire((68.58, 248.92), (68.58, 254.0), t1["2"])
-    s.wire(j7["N"], (40.64, 254.0), (40.64, 264.16), t1["3"])
-    s.wire((71.12, 264.16), (71.12, 269.24), t1["4"])
-    s.wire(j7["E"], (35.56, 259.08), (35.56, 274.32), t1["5"])
+    s.wire((68.58, 248.92), (68.58, 269.24), t1["2"])
+    s.wire(t1["3"], t1["4"])
+    s.wire(j7["N"], (39.37, 259.08), (71.12, 259.08))
+    s.wire(j7["PE"], (36.83, 254.0), (36.83, 274.32), t1["5"])
     s.wire((45.72, 274.32), (45.72, 276.86))
     s.place("Earth", "#PWR901", "Earth", 45.72, 276.86, hide_val=True)
-    s.place("PWR_FLAG", "#FLG01", "PWR_FLAG", 35.56, 274.32, hide_val=True)
+    s.place("PWR_FLAG", "#FLG01", "PWR_FLAG", 36.83, 274.32, hide_val=True)
     s.text("120 V~ 60 Hz\nprimaries in parallel", 47, 243.0, 1.2)
     s.text("safety earth: own bolt on chassis", 30, 284.5, 1.2)
     # rectifier
     v5 = s.place("5Y3GT", "V5", "5Y3GT", 124.46, 243.84, 0, ref_at=(4.0, -9.5), val_at=(4.0, -7.3))
     s.wire(t1["6"], v5["4"])
-    s.wire(t1["7"], v5["6"])
-    s.wire(t1["8"], (106.68, 251.46), (106.68, 256.54))
-    s.wire(t1["9"], (106.68, 256.54), (111.76, 256.54))
-    f2 = s.place("Fuse", "F2", "T250mA", 111.76, 261.62, 0, ref_at=(2.2, -1.0), val_at=(2.2, 1.4))
-    s.wire((111.76, 256.54), f2["1"])
-    s.wire(f2["2"], (111.76, 267.97))
-    s.gnd((111.76, 267.97))
-    s.wire(t1["10"], (104.14, 261.62))
-    s.label("H1", (104.14, 261.62), 0)
-    s.wire(t1["11"], (104.14, 266.7))
-    s.label("H2", (104.14, 266.7), 0)
+    s.wire(t1["8"], t1["9"])
+    s.wire(t1["9"], (116.84, 251.46))
+    f2 = s.place("Fuse", "F2", "T250mA", 116.84, 261.62, 0, ref_at=(2.2, -1.0), val_at=(2.2, 1.4))
+    s.wire((116.84, 251.46), f2["1"])
+    s.wire(f2["2"], (116.84, 267.97))
+    s.gnd((116.84, 267.97))
+    s.wire(t1["7"], (109.22, 256.54))
+    s.label("HT2", (109.22, 256.54), 0)
+    s.wire(v5["6"], (111.76, 246.38))
+    s.label("HT2", (111.76, 246.38), 180, just="right")
+    s.wire(t1["10"], (109.22, 261.62))
+    s.label("H1", (109.22, 261.62), 0)
+    s.wire(t1["11"], (109.22, 266.7))
+    s.label("H2", (109.22, 266.7), 0)
     s.nc(t1["12"])
-    s.wire(t1["13"], (121.92, 276.86), v5["2"])
-    s.wire(t1["14"], (127.0, 281.94), v5["8"])
+    s.wire(t1["13"], (121.92, 271.78), v5["2"])
+    s.wire(t1["14"], (127.0, 276.86), v5["8"])
     s.text("5 V 2 A", 108, 280.5, 1.2)
     s.text("250-0-250 V", 104, 237.5, 1.2)
     # B+ chain
@@ -396,7 +401,7 @@ def build():
     s.text("6.3 V 2 A winding: 1.5 A load", 330, 240.5 + DY, 1.2)
     s.text("HEATERS", 304, 240.5 + DY, 1.4, bold=True)
     s.text("POWER SUPPLY", 20, 232, 1.4, bold=True)
-    s.place("PWR_FLAG", "#FLG02", "PWR_FLAG", 111.76, 267.97, rot=0, hide_val=True)
+    s.place("PWR_FLAG", "#FLG02", "PWR_FLAG", 116.84, 267.97, rot=0, hide_val=True)
     # DC voltage annotations (simulated)
     for txt, x, y in (("153 V", 67.5, 62.5), ("1.1 V", 58, 91), ("159 V", 128.5, 62.5), ("1.2 V", 119, 91),
                       ("136 V", 189.5, 62.5), ("0.8 V", 180, 91), ("88 V", 313, 70.2),
