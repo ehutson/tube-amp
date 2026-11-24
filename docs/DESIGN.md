@@ -149,6 +149,13 @@ failures than they prevent.
 would want 250 Ω; with 20 V less supply than the datasheet assumes, 270 Ω settles at 11.7 V and 43 mA. R27 dissipates
 11.7² / 270 = 0.5 W in a 3 W part. C11 (47 µF) bypasses it down to about 26 Hz: 1/(2π · 47 µF · 130 Ω), where 130 Ω is R27 in parallel with the cathode's own 1/gm ≈ 250 Ω.
 
+**Why R27 and C11 are on the power board.** About 43 mA of cathode current flows through them, and it carries the full
+audio signal. On the power board their ground end lands next to C12/C13, where the output stage's current returns anyway; on the
+main board that current would flow along the preamp's ground bus. The power board also keeps R27's 0.5 W away from the
+preamp parts. Wire #47 from V4 pin 8 to K6 is about 5 cm, which makes no difference at a cathode. The costs are small: C11
+sits warm, under V5 and next to R27, but it sees 11.7 V on a 63 V rating, so it should still last decades. K6 also sits
+next to the B+ caps, so probe it with care.
+
 **Load.** For a pentode in class A the ideal load is about V_q / I_q = 237 / 0.041 = 5.8 k. The standard 5 k tap is the closest
 choice and matches the datasheet. On the 5 k line the plate swings from 54 V (grid at 0 V, 78 mA) to 399 V (grid at −23 V, 9 mA):
 
@@ -221,7 +228,10 @@ pedal overdrives it softly, exactly as it would a Fender. C1 (22 µF) bypasses d
 
 **GAIN.** C2 (4.7 nF) into the 1 M pot is a 33 Hz high-pass. C19 (47 pF, "bright") across the upper part of the pot keeps the
 treble from being lost in the pot's own resistance and V1b's Miller capacitance when GAIN is below maximum
-(Deluxe Reverb value).
+(Deluxe Reverb value). C19 runs from lug 3 (input) to lug 2 (wiper). Turning GAIN down puts a large resistance above the
+wiper, and with V1b's ~100 pF input capacitance that would dull the highs. C19 lets them past that resistance at nearly
+full level while the lows and mids are attenuated. With a few hundred kΩ above the wiper it acts from about 4–7 kHz up.
+The lower GAIN is set, the stronger the lift, and at GAIN 10 the cap is shorted and does nothing.
 
 **V1b.** R5 (100 k) right at the grid softens grid-current clipping and prevents blocking distortion. C3 is only 1 µF: with
 R_k ∥ (r_a + R_L)/(µ + 1) = 1.8 k ∥ 1.63 k = 860 Ω that puts the bypass corner at 190 Hz, so bass below that gets 5 dB less gain.
@@ -253,6 +263,22 @@ and the tone controls well above 5, where the signal is already a clipped wavefo
 
 D1, the protection diode of the first version's DC-coupled follower, is gone: the grid is now tied to its own cathode
 through R39 and R40 and cannot be pulled away from it at switch-on.
+
+**Why the output comes from the cathode.** The reason is impedance, not phase. The only loop where polarity matters is the
+global feedback, from the OT back to V3b, and it starts after the return. An extra inversion ahead of the send would only flip
+the absolute polarity at the speaker. A plate-output stage would not do the job here:
+
+- *Output impedance.* A 12AX7 plate stage has 40–60 kΩ of output impedance, barely better than the wiper itself. The follower's
+  is about 1/gm, well under 1 kΩ (1.5 kΩ after the send divider), so cable and pedal inputs do not load it.
+- *Gain.* A plate stage would add about ×50 to a signal that is already clipped, far past guitar level. The follower adds none.
+- *Load on the stack.* Whatever follows the stack connects from the wiper to ground and forms a divider with the stack's
+  100–250 kΩ source impedance. That source impedance changes with frequency and with the knob settings, so a load
+  changes the shape of the curves, not just the level. A plate stage's grid leak goes to ground, so the stack sees the whole
+  1 MΩ, which is what a Fender stack normally drives, so stock curves. The follower's R39 is bootstrapped (see above) and looks like more
+  than 20 MΩ, so the stack is loaded a little less than stock. The larger difference is Miller capacitance. A plate
+  stage with a gain of 50 shows about 100 pF at its grid, which against the stack's source impedance rolls off treble from about
+  6–16 kHz depending on the settings. The follower's plate is at AC ground and its cathode follows the grid, so its input capacitance
+  is a few pF.
 
 **V3a, return recovery.** R19 (2.7 k) is not bypassed. That sets the gain to
 µ·R_L / (R_L + r_a + (µ+1)·R19) = 100 × 91 k / (91 k + 65 k + 273 k) ≈ 21 (simulated 20) and gives the return a wide
@@ -339,6 +365,18 @@ without also changing its depth and the overall level; switching the capacitor d
 
 From V2a's plate to the TREBLE wiper the stack loses 13.5 dB at 1 kHz with the controls at 5. The plots show the response from
 V2a's grid to the wiper, i.e. including V2a's gain.
+
+**What C7 does.** C7 is the only path from V2a's plate to the top of the TREBLE pot. The bass and middle sections sit on the
+other side of R20. Being small, C7 passes mostly upper mids and treble, and the TREBLE wiper blends that path (near 10) with the
+bass/mid path (near 0). Into the 250 k pot its corner is about 1/(2π · 250 k · 250 pF) ≈ 2.5 kHz. Because C7 carries the
+highs, BASS and MIDDLE also change how much treble gets through, as in any Fender stack.
+
+**Why C7 and C19 are silver mica.** Below about 1 nF, film capacitors are hard to get at 500 V: polyester and polypropylene
+start around 1 nF, and polystyrene is scarce. The choice is silver mica or ceramic. Silver mica holds ±5 % and barely
+drifts with temperature, which matters for a 250 pF treble cap and a 47 pF bright cap, where a few pF moves the response.
+Ordinary ceramics (other than C0G/NP0) change value with voltage and temperature and can be microphonic. The 500 V rating
+covers C7, which sits on V2a's plate at 136 V. These are also the parts Fender used in the same places. A 500 V C0G
+ceramic would work just as well.
 
 ## 10. Heaters, grounding and hum
 

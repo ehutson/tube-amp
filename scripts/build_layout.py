@@ -138,6 +138,13 @@ def wiring_view(path):
     def dot(p):
         S.solder(s, p[0], p[1], 1.0)
 
+    def pigtail(a, b, to, t=0.35):
+        """shield braid pigtail: from a point t of the way along the cable's first leg a->b, to the ground lug"""
+        p = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+        W("black", p, to, sw=0.8)
+        dot(p)
+        dot(to)
+
     def lab(x, y, txt, size=1.8, col="#222", rot=0, anchor="middle", wt="bold"):
         X, Y = pl(x, y)
         LP.dtext(s, X, Y, txt, size, col, rot=rot, anchor=anchor, weight=wt, halo="#fff")
@@ -175,7 +182,10 @@ def wiring_view(path):
     lab(321, 203, "HV centre tap", 1.6, "#333", anchor="end", wt="normal")
     lab(321, 200, "(WHT 1 + YEL 2)", 1.6, "#333", anchor="end", wt="normal")
     W("black", ct, pl(322, 239), pl(286.6, 239), rw(286.6, 20), R["F2.B"])
-    W("black", R["F2.A"], rw(X_CT, 28), pl(X_CT, Y_CT), pl(GAPX, Y_CT), pl(GAPX, BUSY + 1.2), (R["W.BUS.L"][0], R["W.BUSY"]))
+    # HV centre tap straight to C12's negative turret: the rectifier/reservoir loop shares no bus (Blencowe fig 14.10)
+    c12g = tb("W", "GND", "B", 2)
+    W("black", R["F2.A"], rw(X_CT, 28), pl(X_CT, Y_CT), pl(GAPX, Y_CT), pl(GAPX, 112), "U", pl(GAPX, 54), pl(c12g[0] - 2.5, 54), pl(*c12g))
+    dot(pl(*c12g))
     # 5 V filament
     w("orange", [ptlead(234), pl(333, 150), R["V5.8"]])
     w("blue", [ptlead(224), pl(340, 138), pl(318, 135.5), R["V5.2"]])
@@ -221,10 +231,13 @@ def wiring_view(path):
     lab(100, 195.2, "B+4", 1.5, "#a01818", wt="normal")
     lab(100, Y2 + 2.2, "B+2", 1.5, "#a01818", wt="normal")
     lab(19.5, 135, "B+5", 1.5, "#a01818", rot=-90, wt="normal")
-    # grounds: can -> bus, FX sleeves -> can
-    W("black", R["CAN.G"], pl(45, 228), pl(9, 228), pl(9, 31), pl(23.5, 31), (R["M.BUS.L"][0] + 0.5, R["M.BUSY"]))
-    w("black", [R["J2.S"], rw(31.5, 6), pl(33, 240), pl(42, 230), R["CAN.G"]])
-    w("black", [R["J3.S"], rw(66.5, 6), pl(62, 240), pl(49, 230), R["CAN.G"]])
+    # grounds: can -> bus (18 AWG); FX sleeves -> bus at V3a's cathode (R19), beside the return cable (Blencowe fig 14.13)
+    W("black", R["CAN.G"], pl(45, 228), pl(9, 228), pl(9, 31), pl(23.5, 31), (R["M.BUS.L"][0] + 0.5, R["M.BUSY"]), sw=1.7)
+    w("black", [R["J2.S"], rw(31.5, 6), rw(66.5, 6), R["J3.S"]])
+    r19g = tb("M", "GND", "B", 5)
+    W("black", rw(66.5, 6), rw(71.5, 9), pl(71.5, 247), pl(135.5, 247), pl(135.5, 112), "U", pl(135.5, 53), pl(r19g[0] - 1.5, 53), pl(r19g[0] - 1.5, BUSY))
+    dot(rw(66.5, 6))
+    dot(pl(r19g[0] - 1.5, BUSY))
     W("black", R["M.BUS.R"], R["W.BUS.L"], sw=1.6)
     # heater elevation to pilot-lamp centre-tap resistors
     hel = tb("W", "HEL", "T", 1)
@@ -279,11 +292,13 @@ def wiring_view(path):
     r2 = pl(29.5, 158.5)
     LP.small_res(s, R["V1.2"], r2, "R2", 33e3, lab_off=(-4, -3.6))
     W("shield", R["J1.T"], fw(36, 62), fw(5, 62), pl(5, 166), pl(23, 166), r2, sw=2.0)
+    pigtail(R["J1.T"], fw(36, 62), R["J1.S"])
     dot(r2)
     lab(2.2, 60, "shielded input cable", 1.6, "#444", rot=-90, wt="normal")
     r5 = pl(68.5, 160.5)
     LP.small_res(s, R["V1.7"], r5, "R5", 100e3, lab_off=(3, -3.4))
     W("shield", R["P1.2"], fw(86, 64), fw(103, 64), pl(103, 6), pl(80, 6), pl(79.6, 6), pl(79.6, 34), "U", pl(79.6, 112), "U", pl(79.6, 166), pl(72, 166), r5, sw=2.0)
+    pigtail(R["P1.2"], fw(86, 64), R["P1.1"])
     dot(r5)
     # ======================= V2: drive 2 (pins 1-3) + send follower (pins 6-8) ==========
     r10 = pl(90.5, 157.5)
@@ -302,6 +317,7 @@ def wiring_view(path):
     r17 = pl(152.5, 146.5)
     LP.small_res(s, R["V3.2"], r17, "R17", 10e3, lab_off=(-1.5, -3.4))
     W("shield", R["J3.T"], rw(75, 4), pl(75, 250), pl(X_RET, 250), pl(X_RET, 146.5), r17, sw=2.0)
+    pigtail(R["J3.T"], rw(75, 4), R["J3.S"])
     dot(r17)
     lab(107, 252.3, "shielded return cable", 1.5, "#444", wt="normal")
     k3a, a3a = tb("M", "K3A", "T"), tb("M", "A3A", "T", 0)
@@ -318,6 +334,7 @@ def wiring_view(path):
     lab(186.5, 150.2, "R24", 1.5, "#111")
     XM = 204.5     # MASTER wiper cable: under the board between the TAP turret and C22
     W("shield", R["P5.2"], fw(320, 66), fw(337, 66), pl(337, 22), pl(XM, 22), pl(XM, 34), "U", pl(XM, 112), "U", pl(XM, 156), r21, sw=2.0)
+    pigtail(R["P5.2"], fw(320, 66), R["P5.1"])
     dot(r21)
     # ======================= V4 =======================================================
     r26 = pl(268.5, 142.0)
@@ -385,8 +402,10 @@ def wiring_view(path):
     # pot grounds
     W("black", R["P1.1"], fw(100.5, 54.2), pl(100.5, 34), pl(100.5, BUSY))
     W("black", R["P4.1"], fw(195.0, 54.2), pl(195.0, 34), pl(195.0, BUSY))
-    W("black", R["P5.1"], fw(334.5, 54.2), pl(334.5, 34), pl(334.5, BUSY))
-    for x_ in (100.5, 195.0, 334.5):
+    # MASTER is V3b's grid reference: ground it at V3b's own cathode (R23), beside its shielded wiper cable
+    r23g = tb("M", "GND", "B", 6)
+    W("black", R["P5.1"], fw(334.5, 54.2), pl(334.5, 20), pl(r23g[0] + 1.5, 20), pl(r23g[0] + 1.5, BUSY))
+    for x_ in (100.5, 195.0, r23g[0] + 1.5):
         dot(pl(x_, BUSY))
     # input jack
     LP.small_res(s, R["J1.T"], R["J1.S"], "R1", 1e6, label=False)
@@ -420,8 +439,9 @@ def wiring_view(path):
         W("bare", R[f"{j}.S"], rw(x_ - 12.5, 34), rw(x_ - 12.5, 58), sw=1.0, r=1.5)
     W("bare", rw(G.REAR["J4"]["x"] - 12.5, 58), rw(164, 58), sw=1.2)
     W("black", pl(*ots), pl(203, 249), rw(203, 62), rw(164, 62), rw(164, 58))
-    W("black", rw(G.REAR["J4"]["x"] - 12.5, 58), rw(98, 58), pl(98, 242), pl(64, 236), pl(52, 226), R["CAN.G"])
-    dot(rw(G.REAR["J4"]["x"] - 12.5, 58))
+    # speaker common: grounded where the feedback is applied (V3b cathode, R23), run beside the NFB wire (Blencowe fig 14.18)
+    W("black", rw(164, 58), rw(164, 70), rw(207.5, 70), pl(207.5, 246), pl(207.5, 138), pl(229, 138), pl(229, 112), "U", pl(229, BUSY + 4), pl(r23g[0] - 1.5, BUSY))
+    dot(pl(r23g[0] - 1.5, BUSY))
     # safety load: keeps a load on the OT while SW3 is between positions or no speaker is plugged in
     W("bare", R["SW3.B4"], rw(185.2, 57), sw=1.0)
     LP.small_res(s, rw(185.2, 57), rw(164, 58), "R41", 470, watts=2, lab_off=(0, -2.6))
@@ -445,6 +465,7 @@ def wiring_view(path):
         "Pot lugs are numbered 1 = counter-clockwise end, 2 = wiper, 3 = clockwise end (seen from the knob side).  "
         "All rear jacks sit in insulating shoulder washers; circuit ground meets the chassis only at the input end (J1 bushing + the soldered bond lug).",
         "Mains safety earth: IEC earth tab to its own ring terminal and bolt on the chassis - nothing else under that bolt except the transformer shield (purple).",
+        "Shielded cables: the braid is grounded only where a thin black pigtail is drawn; at the other end trim it back and cover it with heat-shrink.",
     ]
     for i, n in enumerate(notes):
         s.text(OX, ly + 7 + i * 4.2, n, 2.5, "#333", anchor="start")
