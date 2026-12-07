@@ -258,5 +258,5 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 - **F2** 250 mA slow and its panel holder are not stocked at AP - order the Littelfuse / Schurter parts from DigiKey or Mouser together with the chassis and IEC inlet.
 - **Film caps**: the AP C-TD '630 V metal film tubular' series is listed as tubular; if you prefer a known axial series, Mallory 150 (C-MD...-630) has every value except 15 nF (use Orange Drop 715P 0.015).
 - **Tubes**: any 12AX7 / 6V6GT / 5Y3GT works. The Sovtek 5Y3GT is an indirectly heated type and is reported to give a higher B+ than a true 5Y3 - re-check the 6V6 dissipation if you use it (see BUILD.md).
-- **Turrets**: the drill size on the board templates (2.6 mm) is for S-HTUR-SG-3S (0.102 in shank). If you buy different turrets, drill to suit them.
+- **Turrets**: the drill size on the board templates (2.6 mm, #37) is for S-HTUR-SG-3S (0.102 in shank). If you buy different turrets, drill to suit them.
 - **Wood**: the listed walnut is plain black walnut. Bubinga and padauk are listed at the same supplier in the same sizes; figured or exotic stock (cocobolo, zebrawood) was not found in thin sizes and would need to be resawn.

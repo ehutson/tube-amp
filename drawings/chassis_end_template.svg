@@ -4,7 +4,7 @@
 <rect x="0" y="0" width="314.0" height="162.2" fill="#fff"/>
 <text x="20.000" y="9.000" font-size="4.6" fill="#111" text-anchor="start" font-weight="bold" >END WALLS (both) - CHEEK SCREW HOLES  1:1</text>
 <text x="20.000" y="14.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >254.0 x 76.2 mm, seen from outside.  The pattern is symmetrical front-to-back, so it serves both ends.</text>
-<text x="20.000" y="18.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >Clearance holes for #8-32 machine screws that pull the wood cheeks against the chassis (brass inserts in the wood).</text>
+<text x="20.000" y="18.500" font-size="2.7" fill="#333" text-anchor="start" font-weight="normal" >Clearance holes 4.4 mm (11/64 in) for #8-32 machine screws that pull the wood cheeks against the chassis (brass inserts in the wood).</text>
 <rect x="20.000" y="42.000" width="254.000" height="76.200" rx="0" fill="#f4f5f6" stroke="#000" stroke-width="0.35" />
 <circle cx="50.000" cy="100.000" r="2.200" fill="#ffffff" stroke="#000" stroke-width="0.2" />
 <line x1="46.300" y1="100.000" x2="53.700" y2="100.000" stroke="#000" stroke-width="0.12" stroke-linecap="round" />

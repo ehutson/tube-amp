@@ -44,20 +44,39 @@ These dimensions could not be confirmed from manufacturer drawings:
 
 | Item | Template assumes | Check |
 |---|---|---|
-| 9-pin socket screw spacing | 28 mm | Belton lists 28 mm and 1-1/8 in in different places. Mark the two screw holes through the socket. |
+| 9-pin socket screw spacing | 28 mm (1.10 in), 3.5 mm (9/64 in) holes | Belton lists 28 mm and 1-1/8 in in different places. Mark the two screw holes through the socket. |
 | Octal socket hole | 30.2 mm (1-3/16 in) | Listing says 1-3/16 to 1-1/4 in. Test in scrap or open the hole gradually. |
-| Can capacitor hole and clamp screws | 41.3 mm hole, 50.8 mm screw spacing | Measure the JJ can (nominal 40 mm) and mark the clamp holes from the clamp. |
-| Toroid centre bolt | 6.5 mm hole | Antek supplies the bolt, dish washer and two rubber pads; drill to suit the bolt. |
+| Can capacitor hole and clamp screws | 41.3 mm (1-5/8 in) hole, 4.0 mm (5/32 in) clamp holes 50.8 mm (2 in) apart | Measure the JJ can (nominal 40 mm) and mark the clamp holes from the clamp. |
+| Toroid centre bolt | 6.5 mm (17/64 in) hole | Antek supplies the bolt, dish washer and two rubber pads; drill to suit the bolt. |
 | Hammond 125DSE core width | 68.8 mm | The drawing repeats the smaller 125CSE's figure. Only the 90.4 mm bolt spacing matters for drilling. |
 | Chassis bottom flange | about 10 mm lip all round | Affects only how you get the boards in; they go in at an angle. |
-| Turret drill size | 2.6 mm for S-HTUR-SG-3S | Drill one hole in an offcut and stake a turret before drilling the boards. |
-| SW3 impedance switch | Switchcraft 11D1049X DP3T slide, mounted with the slider vertical: 5.95 × 19.5 mm slot, two #4-40 screws 35.7 mm apart on the slot axis, 42 mm × 14 mm flange, about 16 mm deep. Two rows (A, B) of four lugs, numbered 1–4 from the top of the panel | Dimensions are from the data sheet (docs/w-sc-w11.pdf). The lugs are not numbered on the part. In each row the slider bridges lugs 1–2 (slider up), 2–3 (centre) or 3–4 (down); confirm this with a continuity meter before soldering. |
+| Turret drill size | 2.6 mm (#37) for S-HTUR-SG-3S | Drill one hole in an offcut and stake a turret before drilling the boards. |
+| SW3 impedance switch | Switchcraft 11D1049X DP3T slide, mounted with the slider vertical: 5.95 × 19.5 mm (0.234 × 0.768 in) slot, two #4-40 screws 35.7 mm apart on the slot axis, 42 mm × 14 mm flange, about 16 mm deep. Two rows (A, B) of four lugs, numbered 1–4 from the top of the panel | Dimensions are from the data sheet (docs/w-sc-w11.pdf). The lugs are not numbered on the part. In each row the slider bridges lugs 1–2 (slider up), 2–3 (centre) or 3–4 (down); confirm this with a continuity meter before soldering. |
 | SW2 terminal numbering | Carling 2M1-DP6: 1-2-3 one pole, 4-5-6 the other, 2 and 5 common | Confirm with a meter which outer terminal connects in which lever position. |
 
 ## 3. Tools
 
-Step drill (to 32 mm) or chassis punches (3/4 in, 1-3/16 in), drill bits 2.6 / 3 / 3.2 / 3.5 / 5.95 (15/64 in) / 3.7 / 4.4 / 4.8 / 6.4 / 9.5 / 11.2 / 12 / 12.7 / 17.5 mm,
-41 mm hole saw, nibbler or jigsaw and file for the IEC cut-out, a small flat file for the SW3 slot, centre punch, deburring tool, turret staking tool,
+Step drill (to 1-1/4 in / 32 mm) or chassis punches (3/4 in, 1-3/16 in), and these drill bits:
+
+| Metric | US bit | Used for |
+|---|---|---|
+| 2.6 mm | #37 | turrets |
+| 3.0 / 3.2 mm | 1/8 in | pilots, IEC and SW3 screws |
+| 3.5 mm | 9/64 in | tube socket screws |
+| 3.7 mm | #27 (or 5/32 in) | board stand-offs |
+| 4.0 mm | 5/32 in | can clamp screws |
+| 4.4 mm | 11/64 in | earth bolt, end-wall cheek screws |
+| 4.8 mm | 3/16 in | T2 and L1 bolts |
+| 5.95 mm | 15/64 in | SW3 slot ends |
+| 6.4 mm | 1/4 in | SW2, cheek inserts |
+| 6.5 mm | 17/64 in | toroid centre bolt |
+| 9.5 mm | 3/8 in | pots, J1 |
+| 11.2 mm | 7/16 in | rear jacks |
+| 12 mm | 15/32 in | SW1, F2 (before filing the flat) |
+| 12.7 mm | 1/2 in | grommets |
+| 17.5 mm | 11/16 in | pilot lamp |
+
+1-5/8 in (41 mm) hole saw, nibbler or jigsaw and file for the IEC cut-out, a small flat file for the SW3 slot, centre punch, deburring tool, turret staking tool,
 40–60 W temperature-controlled iron, multimeter rated for 600 V DC, a "dim bulb" tester (60 W incandescent lamp in series with the mains)
 or a variac, and an 8 Ω 10 W resistor as a dummy load.
 
@@ -71,12 +90,12 @@ or a variac, and an 8 Ω 10 W resistor as a dummy load.
    Unplug T1 before going on.
 1. Tape the top template to the chassis, front edge to front edge. Centre-punch every crosshair. Do the same for the front, rear and
    both end panels.
-2. Drill 3 mm pilots everywhere, then open each hole to size (sizes are on the templates and in their tables). Large holes: tube
-   sockets 19 mm and 30.2 mm, can 41.3 mm, grommets 12.7 mm.
-3. Cut the IEC opening (27.5 × 31.5 mm) and drill its two M3 holes 36 mm apart.
-4. SW3: drill 15/64 in (5.95 mm) at each end of the 19.5 mm slot, cut out between them and file straight until the knob slides
-   freely end to end. Drill the two 3.2 mm screw holes 17.9 mm above and below the slot centre.
-5. F2's holder wants a 12.7 mm hole with a flat (12.0 mm across). Drill 12 mm and file to fit so it cannot rotate.
+2. Drill 3 mm (1/8 in) pilots everywhere, then open each hole to size (sizes are on the templates and in their tables). Large holes: tube
+   sockets 19 mm (3/4 in) and 30.2 mm (1-3/16 in), can 41.3 mm (1-5/8 in), grommets 12.7 mm (1/2 in).
+3. Cut the IEC opening (27.5 × 31.5 mm, 1.083 × 1.240 in) and drill its two M3 holes 3.2 mm (1/8 in), 36 mm (1.417 in) apart.
+4. SW3: drill 15/64 in (5.95 mm) at each end of the 19.5 mm (0.768 in) slot, cut out between them and file straight until the knob slides
+   freely end to end. Drill the two 3.2 mm (1/8 in) screw holes 17.9 mm (0.703 in) above and below the slot centre.
+5. F2's holder wants a 12.7 mm (1/2 in) hole with a flat (12.0 mm, 0.472 in across). Drill 12 mm (15/32 in) and file to fit so it cannot rotate.
 6. Deburr both sides. Scrape or sand the inside surface bare around the input jack hole, the earth bolt hole and the main
    board's stand-off hole nearest the input jack (the chassis bond lug sits there) so they make metal-to-metal contact.
 7. Fit grommets in G1–G3.
@@ -85,19 +104,19 @@ or a variac, and an 8 Ω 10 W resistor as a dummy load.
 
 Patterns are on `wood_parts.pdf`.
 
-- **Fascia** (3.2 mm): drill using the front panel pattern; holes are 0.3–0.5 mm oversize. Finish it, then bond it to the chassis
+- **Fascia** (3.2 mm): drill using the front panel pattern; holes are 0.3–0.5 mm oversize (25/64 in for pots and J1, 17/64 in SW2, 31/64 in SW1, 45/64 in or 23/32 in pilot lamp). Finish it, then bond it to the chassis
   front with contact adhesive or high-bond tape. The pot, jack, lamp and switch nuts clamp it as well. Dry-transfer or engraved
   legends go on before the final clear coat.
-- **Deck** (6.4 mm): drill the ten 9 mm × 3 mm relief pockets in its underside for the stand-off screw heads. Chamfer or round the
+- **Deck** (6.4 mm): drill the ten 9 mm × 3 mm (3/8 in Forstner, 1/8 in deep) relief pockets in its underside for the stand-off screw heads. Chamfer or round the
   rear edge (the one facing the tubes). Bond it after the boards are in and tested, so the screws stay accessible until then.
-- **Cheeks** (19 mm): fit three #8-32 brass inserts in each, pull them up with #8-32 × 1 in screws from inside the chassis ends.
+- **Cheeks** (19 mm): fit three #8-32 brass inserts in each (6.4 mm / 1/4 in holes, 12 mm / 1/2 in deep), pull them up with #8-32 × 1 in screws from inside the chassis ends.
   Fit the right-hand cheek (wiring view) before the toroid goes in, or use a stubby screwdriver.
 - Snap off the pots' anti-rotation tabs; the nut and a star washer hold them.
 
 ## 6. Turret boards
 
 1. Cut two boards from 3 mm G-10: main 276.0 × 76.2 mm, power 108.0 × 76.2 mm.
-2. Tape on the drilling templates, centre-punch, drill turret holes 2.6 mm and stand-off holes 3.7 mm. Main board: 57 turrets,
+2. Tape on the drilling templates, centre-punch, drill turret holes 2.6 mm (#37) and stand-off holes 3.7 mm (#27 or 5/32 in). Main board: 57 turrets,
    6 stand-offs. Power board: 19 turrets, 4 stand-offs.
 3. Stake the turrets from the component side.
 4. Run the ground bus (bare 20 AWG, doubled, or 18 AWG) along the lower row of bus turrets on each board.
