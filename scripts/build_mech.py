@@ -78,21 +78,21 @@ def top_holes():
         geo = G.NOVAL if t["kind"] == "noval" else G.OCTAL
         hs.append((name, t["x"], t["y"], geo["hole"], f"{t['type']} socket"))
         for i, sx in enumerate((-1, 1)):
-            hs.append((f"{name}{'ab'[i]}", t["x"] + sx * geo["mount"] / 2, t["y"], geo["mount_hole"], "socket screw (mark from the socket)"))
-    for nm, d, what in (("T2", G.OT, "output transformer bolt"), ("L1", G.CHOKE, "choke bolt")):
+            hs.append((f"{name}{'ab'[i]}", t["x"] + sx * geo["mount"] / 2, t["y"], geo["mount_hole"], "socket screw M3 x 10 (mark from socket)"))
+    for nm, d, what in (("T2", G.OT, "T2 bolt M4 x 10"), ("L1", G.CHOKE, "choke bolt M4 x 10")):
         for i, sx in enumerate((-1, 1)):
             hs.append((f"{nm}{'ab'[i]}", d["x"] + sx * d["mount"] / 2, d["y"], d["hole"], what))
-    hs.append(("T1", G.PT["x"], G.PT["y"], G.PT["bolt_hole"], "toroid centre bolt (match the bolt)"))
+    hs.append(("T1", G.PT["x"], G.PT["y"], G.PT["bolt_hole"], "toroid bolt, supplied kit (match it)"))
     hs.append(("CAN", G.CAN["x"], G.CAN["y"], G.CAN["hole"], "can capacitor (check against the can)"))
     for i, sx in enumerate((-1, 1)):
-        hs.append((f"CAN{'ab'[i]}", G.CAN["x"] + sx * G.CAN["clamp"] / 2, G.CAN["y"], G.CAN["clamp_hole"], "can clamp screw (mark from the clamp)"))
+        hs.append((f"CAN{'ab'[i]}", G.CAN["x"] + sx * G.CAN["clamp"] / 2, G.CAN["y"], G.CAN["clamp_hole"], "can clamp screw M3 x 10 (mark from clamp)"))
     gh = 12.7
     for k, (x, y) in G.GROMMETS.items():
         hs.append(({"OT_PRI": "G1", "OT_SEC": "G2", "CHOKE": "G3"}[k], x, y, gh, "grommet: " + {"OT_PRI": "T2 primary leads", "OT_SEC": "T2 secondary leads", "CHOKE": "L1 leads"}[k]))
     for i, (u, v) in enumerate(G.MAIN_MOUNTS):
-        hs.append((f"M{i+1}", G.MAIN_ORIGIN[0] + u, G.MAIN_ORIGIN[1] + v, G.MOUNT_DRILL, "main board stand-off"))
+        hs.append((f"M{i+1}", G.MAIN_ORIGIN[0] + u, G.MAIN_ORIGIN[1] + v, G.MOUNT_DRILL, "main board stand-off 6-32 x 1/4"))
     for i, (u, v) in enumerate(G.POWER_MOUNTS):
-        hs.append((f"W{i+1}", G.POWER_ORIGIN[0] + u, G.POWER_ORIGIN[1] + v, G.MOUNT_DRILL, "power board stand-off"))
+        hs.append((f"W{i+1}", G.POWER_ORIGIN[0] + u, G.POWER_ORIGIN[1] + v, G.MOUNT_DRILL, "power board stand-off 6-32 x 1/4"))
     return hs
 
 
@@ -161,7 +161,7 @@ def wall_template(path, which):
             for sx in (-1, 1):
                 hole(s, x + sx * d["screw"] / 2, y, d["screw_hole"])
             rows.append(("IEC", f"{xv:.1f}", f"{G.ZC:.1f}", f"{cw} x {ch} cut-out, R1.5", "Schurter 6200.2300 inlet"))
-            rows.append(("IEC a/b", f"{xv - 18:.1f} / {xv + 18:.1f}", f"{G.ZC:.1f}", drill(d["screw_hole"]) + "  M3", "inlet screws (36 mm centres)"))
+            rows.append(("IEC a/b", f"{xv - 18:.1f} / {xv + 18:.1f}", f"{G.ZC:.1f}", drill(d["screw_hole"]), "M3 x 8 screws + nuts (36 mm centres)"))
             continue
         if d["kind"] == "slide":          # vertical slot, screw holes above and below
             sw, sh = d["slot"]
@@ -176,14 +176,14 @@ def wall_template(path, which):
             s.text(x, y + 26.5, d["label"], 2.2, "#555")
             rows.append((ref, f"{xv:.1f}", f"{G.ZC:.1f}", f"slot {sw} x {sh} ({sw/25.4:.3f} x {sh/25.4:.3f} in)", "Switchcraft 11D1049X slide switch, slider vertical"))
             rows.append((f"{ref} a/b", f"{xv:.1f}", f"{G.ZC - d['screw'] / 2:.1f} / {G.ZC + d['screw'] / 2:.1f}", drill(d["screw_hole"]),
-                         "#4-40 x 1/4 in screws into the switch flange"))
+                         "4-40 x 3/8 screws into the switch flange"))
             continue
         hole(s, x, y, d["hole"], ref)
         if d.get("label"):
             s.text(x, y + d["hole"] / 2 + 5.5, d["label"], 2.2, "#555")
         note = {"pot": "CTS 450 pot", "jack": "Switchcraft jack" + ("" if front else " in S1029 shoulder washer"),
                 "mini": "Carling 2M1 mini toggle", "pilot": "Fender-style pilot lamp", "toggle": "Carling 110 toggle",
-                "fuse": "Schurter FEF fuse holder (12.7 with 12.0 flat)", "earth": "safety-earth bolt #8-32"}[d["kind"]]
+                "fuse": "Schurter FEF fuse holder (12.7 with 12.0 flat)", "earth": "safety-earth bolt M4 x 10 + toothed washer"}[d["kind"]]
         rows.append((ref, f"{xv:.1f}", f"{G.ZC:.1f}", drill(d["hole"]), note))
     rows.sort(key=lambda r: float(r[1].split()[0]))
     coord_table(s, ox, oy + G.H + 16, rows, head=("Hole", "X mm", "Z mm", "Dia mm (drill)", "For"))
@@ -204,7 +204,7 @@ def end_template(path):
     ox, oy = m, m + 22
     title(s, m, 9, "END WALLS (both) - CHEEK SCREW HOLES  1:1",
           ["254.0 x 76.2 mm, seen from outside.  The pattern is symmetrical front-to-back, so it serves both ends.",
-           "Clearance holes 4.4 mm (11/64 in) for #8-32 machine screws that pull the wood cheeks against the chassis (brass inserts in the wood)."])
+           "Clearance holes 4.4 mm (11/64 in) for 8-32 x 1 in machine screws that pull the wood cheeks against the chassis (brass inserts in the wood)."])
     s.rect(ox, oy, G.D, G.H, "#f4f5f6", "#000", 0.35)
     for i, (y, z) in enumerate(G.CHEEK_SCREWS):
         hole(s, ox + y, oy + z, 4.4, f"E{i+1}  X {y:.0f} / Z {z:.0f}")
@@ -220,7 +220,7 @@ def board_template(path, cols, L, mounts, name):
     ox, oy = m, m + 20
     title(s, m, 9, f"{name} - DRILLING TEMPLATE  1:1",
           [f"{L:.1f} x {G.BOARD_W:.1f} mm ({L/G.IN:.2f} x 3.00 in), 3 mm (1/8 in) G-10.  Component side up; top edge faces the tube sockets.",
-           f"o = turret, drill {G.TURRET_DRILL} mm ({imp(G.TURRET_DRILL)}) - test-fit one turret in scrap first      + in square = stand-off, drill {G.MOUNT_DRILL} mm ({imp(G.MOUNT_DRILL)})"])
+           f"o = turret, drill {G.TURRET_DRILL} mm ({imp(G.TURRET_DRILL)}) - test-fit one turret in scrap first      + in square = stand-off, drill {G.MOUNT_DRILL} mm ({imp(G.MOUNT_DRILL)}) for 6-32 x 1/4 in screws"])
 
     def P(u, v):
         return ox + u, oy + (G.BOARD_W - v)
@@ -309,7 +309,7 @@ def wood_parts(path):
     s.dim_v(oy, oy + zc, ox + G.W + 6, f"{zc:.1f}")
     # --- deck
     oy2 = oy + fas_h + 26
-    s.text(ox, oy2 - 3, f"B. TOP FRONT DECK  431.8 x {G.DECK_D:.0f} x 6.4 mm (1/4 in) - UNDERSIDE shown.  9 mm x 3 mm deep (3/8 in Forstner x 1/8 in) relief pockets clear the stand-off screw heads.",
+    s.text(ox, oy2 - 3, f"B. TOP FRONT DECK  431.8 x {G.DECK_D:.0f} x 6.4 mm (1/4 in) - UNDERSIDE shown.  9 mm x 3 mm deep (3/8 in Forstner x 1/8 in) relief pockets clear the 6-32 x 1/4 in stand-off screw heads.",
            2.9, "#111", anchor="start", weight="bold")
     s.rect(ox, oy2, G.W, G.DECK_D, "#f3e6d3", "#000", 0.35)
     s.text(ox + G.W / 2, oy2 + G.DECK_D - 3, "FRONT EDGE (flush with the fascia face)", 2.4, "#8a6030")
@@ -324,7 +324,7 @@ def wood_parts(path):
     # --- cheeks
     oy3 = oy2 + G.DECK_D + 30
     s.text(ox, oy3 - 3, f"C. SIDE CHEEKS (2 off, mirror pair)  {G.CHEEK_L:.0f} x {G.CHEEK_H:.0f} x 19 mm (3/4 in) - INSIDE face shown.  "
-           "Drill 6.4 mm (1/4 in) x 12 mm (1/2 in) deep for E-Z LOK 400-008 #8-32 brass inserts.", 2.9, "#111", anchor="start", weight="bold")
+           "Drill 6.4 mm (1/4 in) x 12 mm (1/2 in) deep for E-Z LOK 400-008 #8-32 brass inserts (8-32 x 1 in screws).", 2.9, "#111", anchor="start", weight="bold")
     s.rect(ox, oy3, G.CHEEK_L, G.CHEEK_H, "#f3e6d3", "#000", 0.35, rx=6)
     fx, tz = 8.0, G.DECK_T + 8.0     # chassis front face / top plate relative to the cheek's front / top edges
     s.rect(ox + fx, oy3 + tz, G.D, G.H + 1.3, "none", "#888", 0.15, dash="2 1")

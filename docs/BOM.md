@@ -2,7 +2,7 @@
 
 Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; their prices are estimates and are included in the total.
 
-**Estimated total: $664** (of which $142 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
+**Estimated total: $655** (of which $142 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
 
 
 ## Tubes
@@ -132,10 +132,9 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
 |---|---|---|---|---|---|---|---|
 | - | 4 | 6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends) | AP | [S-HS632-14](https://www.amplifiedparts.com/products/screw-6-32-phillips-pan-head-machine-zinc) | 0.85 | pack of 5 | yes |
-| - | 3 | 4-40 x 3/8 in screws, pack of 5 (sockets, can clamp, SW3) | AP | [S-HS440-38](https://www.amplifiedparts.com/products/screw-4-40-phillips-pan-head-machine-zinc) | 0.85 | pack of 5 | yes |
-| - | 2 | 8-32 x 3/8 in screws, pack of 5 (T2, L1, earth) | AP | [S-HS832-38](https://www.amplifiedparts.com/products/screw-8-32-phillips-pan-head-machine-zinc) | 1.39 | pack of 5 | yes |
+| - | 1 | 4-40 x 3/8 in screws, pack of 5 (SW3, 2 used) | AP | [S-HS440-38](https://www.amplifiedparts.com/products/screw-4-40-phillips-pan-head-machine-zinc) | 0.85 | pack of 5 | yes |
 | - | 2 | 8-32 x 1 in screws, pack of 5 (cheeks, 6 used) | AP | [S-HS832-1](https://www.amplifiedparts.com/products/screw-8-32-phillips-pan-head-machine-zinc) | 1.45 | pack of 5 | yes |
-| - | 3 | Keps nuts 4-40 / 6-32 / 8-32, pack of 10 each | AP | [S-HKEP-xxx](https://www.amplifiedparts.com/products/nut-kep-hex-nut-external-tooth-coarse-thread-zinc) | 1.45 | pack of 10 | yes |
+| - | 0 | From metric kit: 12x M3 x 10 + nuts (sockets, can clamp); 5x M4 x 10 + nuts (T2, L1, earth); M4 toothed lock washer on the earth bolt | - | - | 0.00 | owned - not in total | yes |
 | - | 1 | M3 x 8 screws + nuts for IEC inlet | AP | [S-HS-M3-8 / S-HHN-M3](https://www.amplifiedparts.com/products/screw-m3-phillips-pan-head-machine) | 1.65 | packs of 5 | yes |
 | - | 1 | #8 locking solder lugs, pack of 10 (earth + grounds) | AP | [S-H113](https://www.amplifiedparts.com/products/solder-lug-6-or-8-hole-locking) | 1.95 | pack of 10 | yes |
 | - | 1 | Rubber grommets 3/8 in ID for 1/2 in hole, pack of 5 | AP | [P-GROM-38](https://www.amplifiedparts.com/products/grommet-rubber-chassis-holes) | 2.85 | pack of 5 | yes |

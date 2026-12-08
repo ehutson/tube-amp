@@ -203,191 +203,191 @@
 <text x="515.000" y="66.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >30.2 (1-3/16")</text>
 <text x="549.000" y="66.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >6V6GT socket</text>
 <rect x="461.800" y="68.000" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CAN</text>
-<text x="483.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >386.8</text>
-<text x="499.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >212.0</text>
-<text x="515.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >41.3 (1-5/8")</text>
-<text x="549.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >can capacitor (check against the can)</text>
+<text x="463.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T2b</text>
+<text x="483.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >235.6</text>
+<text x="499.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >220.0</text>
+<text x="515.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
+<text x="549.000" y="71.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T2 bolt M4 x 10</text>
 <rect x="461.800" y="72.200" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CANb</text>
-<text x="483.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >361.4</text>
-<text x="499.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >212.0</text>
-<text x="515.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4 (5/32")</text>
-<text x="549.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >can clamp screw (mark from the clamp)</text>
+<text x="463.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T2a</text>
+<text x="483.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >326.0</text>
+<text x="499.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >220.0</text>
+<text x="515.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
+<text x="549.000" y="75.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T2 bolt M4 x 10</text>
 <rect x="461.800" y="76.400" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CANa</text>
-<text x="483.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >412.2</text>
+<text x="463.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CAN</text>
+<text x="483.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >386.8</text>
 <text x="499.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >212.0</text>
-<text x="515.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4 (5/32")</text>
-<text x="549.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >can clamp screw (mark from the clamp)</text>
+<text x="515.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >41.3 (1-5/8")</text>
+<text x="549.000" y="79.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >can capacitor (check against the can)</text>
 <rect x="461.800" y="80.600" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >L1b</text>
-<text x="483.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >134.1</text>
-<text x="499.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >215.0</text>
-<text x="515.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
-<text x="549.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >choke bolt</text>
+<text x="463.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CANb</text>
+<text x="483.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >361.4</text>
+<text x="499.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >212.0</text>
+<text x="515.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4 (5/32")</text>
+<text x="549.000" y="83.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >can clamp screw M3 x 10 (mark from clamp)</text>
 <rect x="461.800" y="84.800" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >L1a</text>
-<text x="483.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >205.5</text>
-<text x="499.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >215.0</text>
-<text x="515.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
-<text x="549.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >choke bolt</text>
+<text x="463.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >CANa</text>
+<text x="483.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >412.2</text>
+<text x="499.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >212.0</text>
+<text x="515.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4 (5/32")</text>
+<text x="549.000" y="87.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >can clamp screw M3 x 10 (mark from clamp)</text>
 <rect x="461.800" y="89.000" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >G3</text>
-<text x="483.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >169.8</text>
-<text x="499.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >181.0</text>
-<text x="515.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12.7 (1/2")</text>
-<text x="549.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >grommet: L1 leads</text>
+<text x="463.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >L1b</text>
+<text x="483.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >134.1</text>
+<text x="499.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >215.0</text>
+<text x="515.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
+<text x="549.000" y="92.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >choke bolt M4 x 10</text>
 <rect x="461.800" y="93.200" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >G1</text>
-<text x="483.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >225.8</text>
-<text x="499.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >201.0</text>
-<text x="515.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12.7 (1/2")</text>
-<text x="549.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >grommet: T2 primary leads</text>
+<text x="463.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >L1a</text>
+<text x="483.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >205.5</text>
+<text x="499.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >215.0</text>
+<text x="515.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
+<text x="549.000" y="96.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >choke bolt M4 x 10</text>
 <rect x="461.800" y="97.400" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >G2</text>
-<text x="483.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >231.8</text>
-<text x="499.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >241.0</text>
+<text x="463.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >G3</text>
+<text x="483.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >169.8</text>
+<text x="499.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >181.0</text>
 <text x="515.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12.7 (1/2")</text>
-<text x="549.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >grommet: T2 secondary leads</text>
+<text x="549.000" y="100.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >grommet: L1 leads</text>
 <rect x="461.800" y="101.600" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M3</text>
-<text x="483.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >149.3</text>
-<text x="499.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >44.0</text>
-<text x="515.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off</text>
+<text x="463.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >G1</text>
+<text x="483.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >225.8</text>
+<text x="499.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >201.0</text>
+<text x="515.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12.7 (1/2")</text>
+<text x="549.000" y="104.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >grommet: T2 primary leads</text>
 <rect x="461.800" y="105.800" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M4</text>
-<text x="483.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >149.3</text>
-<text x="499.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >104.2</text>
-<text x="515.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off</text>
+<text x="463.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >G2</text>
+<text x="483.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >231.8</text>
+<text x="499.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >241.0</text>
+<text x="515.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12.7 (1/2")</text>
+<text x="549.000" y="108.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >grommet: T2 secondary leads</text>
 <rect x="461.800" y="110.000" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M6</text>
-<text x="483.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >213.3</text>
-<text x="499.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >73.1</text>
+<text x="463.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M3</text>
+<text x="483.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >149.3</text>
+<text x="499.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >44.0</text>
 <text x="515.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off</text>
+<text x="549.000" y="113.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="114.200" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M5</text>
-<text x="483.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >335.3</text>
-<text x="499.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >73.1</text>
+<text x="463.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M4</text>
+<text x="483.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >149.3</text>
+<text x="499.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >104.2</text>
 <text x="515.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off</text>
+<text x="549.000" y="117.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="118.400" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M1</text>
-<text x="483.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >416.3</text>
-<text x="499.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >44.0</text>
+<text x="463.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M6</text>
+<text x="483.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >213.3</text>
+<text x="499.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >73.1</text>
 <text x="515.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off</text>
+<text x="549.000" y="121.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="122.600" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M2</text>
-<text x="483.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >416.3</text>
-<text x="499.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >104.2</text>
+<text x="463.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M5</text>
+<text x="483.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >335.3</text>
+<text x="499.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >73.1</text>
 <text x="515.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off</text>
+<text x="549.000" y="125.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="126.800" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T2b</text>
-<text x="483.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >235.6</text>
-<text x="499.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >220.0</text>
-<text x="515.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
-<text x="549.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >output transformer bolt</text>
+<text x="463.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M1</text>
+<text x="483.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >416.3</text>
+<text x="499.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >44.0</text>
+<text x="515.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
+<text x="549.000" y="129.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="131.000" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
-<text x="463.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T2a</text>
-<text x="483.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >326.0</text>
-<text x="499.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >220.0</text>
-<text x="515.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.8 (3/16")</text>
-<text x="549.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >output transformer bolt</text>
+<text x="463.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M2</text>
+<text x="483.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >416.3</text>
+<text x="499.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >104.2</text>
+<text x="515.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
+<text x="549.000" y="134.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >main board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="135.200" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="138.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >W3</text>
 <text x="483.000" y="138.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >36.3</text>
 <text x="499.000" y="138.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >44.0</text>
 <text x="515.000" y="138.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="138.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off</text>
+<text x="549.000" y="138.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="139.400" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="142.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >W4</text>
 <text x="483.000" y="142.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >36.3</text>
 <text x="499.000" y="142.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >104.2</text>
 <text x="515.000" y="142.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="142.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off</text>
+<text x="549.000" y="142.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="143.600" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="146.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >W1</text>
 <text x="483.000" y="146.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >135.3</text>
 <text x="499.000" y="146.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >44.0</text>
 <text x="515.000" y="146.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="146.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off</text>
+<text x="549.000" y="146.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="147.800" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="150.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >W2</text>
 <text x="483.000" y="150.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >135.3</text>
 <text x="499.000" y="150.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >104.2</text>
 <text x="515.000" y="150.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.7 (#27 or 5/32")</text>
-<text x="549.000" y="150.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off</text>
+<text x="549.000" y="150.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >power board stand-off 6-32 x 1/4</text>
 <rect x="461.800" y="152.000" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="155.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V5b</text>
 <text x="483.000" y="155.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >93.8</text>
 <text x="499.000" y="155.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="155.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="155.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="155.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="156.200" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="159.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V5a</text>
 <text x="483.000" y="159.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >133.8</text>
 <text x="499.000" y="159.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="159.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="159.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="159.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="160.400" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="163.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V4b</text>
 <text x="483.000" y="163.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >163.8</text>
 <text x="499.000" y="163.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="163.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="163.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="163.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="164.600" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="167.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V4a</text>
 <text x="483.000" y="167.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >203.8</text>
 <text x="499.000" y="167.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="167.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="167.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="167.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="168.800" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="171.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V3b</text>
 <text x="483.000" y="171.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >245.8</text>
 <text x="499.000" y="171.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="171.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="171.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="171.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="173.000" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="176.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V3a</text>
 <text x="483.000" y="176.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >273.8</text>
 <text x="499.000" y="176.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="176.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="176.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="176.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="177.200" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="180.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V2b</text>
 <text x="483.000" y="180.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >307.8</text>
 <text x="499.000" y="180.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="180.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="180.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="180.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="181.400" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="184.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V2a</text>
 <text x="483.000" y="184.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >335.8</text>
 <text x="499.000" y="184.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="184.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="184.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="184.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="185.600" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="188.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V1b</text>
 <text x="483.000" y="188.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >369.8</text>
 <text x="499.000" y="188.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="188.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="188.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="188.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="189.800" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="192.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >V1a</text>
 <text x="483.000" y="192.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >397.8</text>
 <text x="499.000" y="192.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >152.0</text>
 <text x="515.000" y="192.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.5 (9/64")</text>
-<text x="549.000" y="192.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw (mark from the socket)</text>
+<text x="549.000" y="192.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >socket screw M3 x 10 (mark from socket)</text>
 <rect x="461.800" y="194.000" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="463.000" y="197.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >T1</text>
 <text x="483.000" y="197.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >57.8</text>
 <text x="499.000" y="197.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >190.0</text>
 <text x="515.000" y="197.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >6.5 (17/64")</text>
-<text x="549.000" y="197.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >toroid centre bolt (match the bolt)</text>
+<text x="549.000" y="197.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >toroid bolt, supplied kit (match it)</text>
 <line x1="20.000" y1="304.000" x2="120.000" y2="304.000" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
 <line x1="20.000" y1="301.500" x2="20.000" y2="304.000" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
 <line x1="30.000" y1="302.500" x2="30.000" y2="304.000" stroke="#000" stroke-width="0.2" stroke-linecap="round" />

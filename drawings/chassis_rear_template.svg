@@ -101,7 +101,7 @@
 <text x="41.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >182.0</text>
 <text x="57.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >20.2 / 56.0</text>
 <text x="73.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.2 (1/8")</text>
-<text x="107.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >#4-40 x 1/4 in screws into the switch flange</text>
+<text x="107.200" y="163.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4-40 x 3/8 screws into the switch flange</text>
 <rect x="20.000" y="164.400" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="21.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >F2</text>
 <text x="41.200" y="167.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >280.0</text>
@@ -112,8 +112,8 @@
 <text x="21.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >IEC a/b</text>
 <text x="41.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >300.0 / 336.0</text>
 <text x="57.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
-<text x="73.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.2 (1/8")  M3</text>
-<text x="107.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >inlet screws (36 mm centres)</text>
+<text x="73.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >3.2 (1/8")</text>
+<text x="107.200" y="171.700" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >M3 x 8 screws + nuts (36 mm centres)</text>
 <rect x="20.000" y="172.800" width="148.000" height="4.200" rx="0" fill="#f7f8f9" stroke="#999" stroke-width="0.1" />
 <text x="21.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >IEC</text>
 <text x="41.200" y="175.900" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >318.0</text>
@@ -125,7 +125,7 @@
 <text x="41.200" y="180.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >352.0</text>
 <text x="57.200" y="180.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
 <text x="73.200" y="180.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >4.4 (11/64")</text>
-<text x="107.200" y="180.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >safety-earth bolt #8-32</text>
+<text x="107.200" y="180.100" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >safety-earth bolt M4 x 10 + toothed washer</text>
 <line x1="200.000" y1="140.200" x2="300.000" y2="140.200" stroke="#000" stroke-width="0.3" stroke-linecap="round" />
 <line x1="200.000" y1="137.700" x2="200.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
 <line x1="210.000" y1="138.700" x2="210.000" y2="140.200" stroke="#000" stroke-width="0.2" stroke-linecap="round" />
