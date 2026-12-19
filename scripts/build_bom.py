@@ -69,6 +69,9 @@ CODE = {"100R": "100", "820R": "820", "1k": "1K", "1.5k": "1D5K", "1.8k": "1D8K"
         "33k": "33K", "47k": "47K", "100k": "100K", "220k": "220K", "470k": "470K", "1M": "1M", "2.2k": "2D2K", "470R": "470"}
 
 
+OWNED = {"91k", "120k", "3M"}   # values taken from the builder's stock in place of 100k / 10M
+
+
 def resistor_rows():
     groups = {}
     for ref, (v, ohms, w, rating, fn, loc) in P.R.items():
@@ -76,8 +79,8 @@ def resistor_rows():
     rows = []
     for (v, w), refs in sorted(groups.items(), key=lambda kv: P.R[kv[1][0]][1]):
         n = len(refs)
-        if v == "10M":
-            rows.append(("Resistors", " ".join(refs), 1, "10M 1/2 W carbon film (pack of 5)", "AP", "R-A10M", 1.32, "pack of 5", "v", AP + "resistors-05-watt-carbon-film-5-tolerance"))
+        if v in OWNED:
+            rows.append(("Resistors", " ".join(refs), 0, f"{v} 1 W metal film - {n} used (already owned)", "-", "-", 0.0, "owned - not in total", "v", ""))
         elif w == 3:
             rows.append(("Resistors", " ".join(refs), n, f"{v} 3 W Vishay PR03", "AP", "R-PR03-270", 3.15, "", "v", AP + "resistor-pr03-vishay-bc-3-watt-power-metal-film"))
         elif w == 2:
@@ -143,11 +146,14 @@ def main():
         md.append(f"| {ref} | {v} | | {fn} | {loc} |")
     md += ["", "## Substitutions and sourcing notes", "",
            "- **C20 / C21** were designed as 12 nF / 27 nF; neither exists as a 630 V axial part at the vendor, so the stocked values 15 nF / 33 nF are used "
-           "(simulated scoop positions 355 / 550 / 870 Hz).",
+           "(simulated scoop positions 375 / 565 / 895 Hz).",
            "- **SW3** is the Switchcraft 11D1049X DP3T slide switch (Mustang type; data sheet in docs/w-sc-w11.pdf: 3 A 125 VAC, 0.234 x 0.768 in slot, "
            "#4-40 threaded flange holes 1.406 in apart, two rows of four lugs). Each row's slider bridges lugs 1-2, 2-3 or 3-4; wired as 4 ohm A1-A2, "
            "8 ohm B2-B3, 16 ohm B3-B4 with A2 linked to B3 (lug 1 = top of the panel). The AP page could not be read automatically, so the price is an estimate - "
            "confirm the bridging with a continuity meter before soldering.",
+           "- **R5 120k, R13 120k, R20 91k, R35 / R36 3M** replace the original 100k / 100k / 100k / 10M so the build uses resistors already in stock "
+           "(all 1 W metal film). R5 can be 91k-120k; R35 / R36 anything from 1M to 10M (2x 3M in series for 6M). See DESIGN.md for the simulated effect. "
+           "Keep 100k on the five plate loads (R3, R6, R11, R18, R22).",
            "- **R27** 270 ohm is not offered in 5 W cement; the 3 W PR03 part dissipates 0.5 W here.",
            "- **F2** 250 mA slow and its panel holder are not stocked at AP - order the Littelfuse / Schurter parts from DigiKey or Mouser together with the chassis and IEC inlet.",
            "- **Film caps**: the AP C-TD '630 V metal film tubular' series is listed as tubular; if you prefer a known axial series, Mallory 150 (C-MD...-630) has every value except 15 nF "

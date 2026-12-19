@@ -184,7 +184,7 @@ def build():
     r36a, r36b = r36["1"], r36["2"]
     s.wire(T(129.54, 203.2), T(129.54, 212.09), r36a)
     s.wire(r36b, T(TSMX, 212.09), T(TSMX, 209.55))
-    s.text("SHIFT (Carling 2M1-DP6): HI = 2-3 / 5-6 (C9 only, dip ~870 Hz)\nMID = 2-3 / 5-4 (+C20, ~550 Hz)   LO = 2-1 / 5-4 (+C20+C21, ~355 Hz)", 284, 102.5, 1.2)
+    s.text("SHIFT (Carling 2M1-DP6): HI = 2-3 / 5-6 (C9 only, dip ~895 Hz)\nMID = 2-3 / 5-4 (+C20, ~565 Hz)   LO = 2-1 / 5-4 (+C20+C21, ~375 Hz)", 284, 102.5, 1.2)
     s.text("TONE STACK (driven by V2a, ahead of the loop)", 206, 50.5, 1.4, bold=True)
     # ---- AC-coupled cathode follower V2b: FX send buffer ----
     c22a, c22b = C("C22", 289.56, 63.5, 90)
@@ -404,7 +404,7 @@ def build():
     s.place("PWR_FLAG", "#FLG02", "PWR_FLAG", 116.84, 267.97, rot=0, hide_val=True)
     # DC voltage annotations (simulated)
     for txt, x, y in (("153 V", 67.5, 62.5), ("1.1 V", 58, 91), ("159 V", 128.5, 62.5), ("1.2 V", 119, 91),
-                      ("136 V", 189.5, 62.5), ("0.8 V", 180, 91), ("88 V", 313, 70.2),
+                      ("136 V", 189.5, 62.5), ("0.8 V", 180, 91), ("97 V", 313, 70.2),
                       ("182 V", 67.5, 151.4), ("1.5 V", 58, 180), ("159 V", 202, 151.4), ("1.1 V", 199.5, 181.5),
                       ("249 V", 250.5, 133.6), ("12 V  43 mA", 233.5, 161.5), ("245 V", 258, 147.5)):
         s.text(txt, x, y, 1.1, color=(160, 0, 30))

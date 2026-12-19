@@ -296,7 +296,7 @@ def wiring_view(path):
     dot(r2)
     lab(2.2, 60, "shielded input cable", 1.6, "#444", rot=-90, wt="normal")
     r5 = pl(68.5, 160.5)
-    LP.small_res(s, R["V1.7"], r5, "R5", 100e3, lab_off=(3, -3.4))
+    LP.small_res(s, R["V1.7"], r5, "R5", 120e3, watts=1, lab_off=(3, -3.4))
     W("shield", R["P1.2"], fw(86, 64), fw(103, 64), pl(103, 6), pl(80, 6), pl(79.6, 6), pl(79.6, 34), "U", pl(79.6, 112), "U", pl(79.6, 166), pl(72, 166), r5, sw=2.0)
     pigtail(R["P1.2"], fw(86, 64), R["P1.1"])
     dot(r5)
@@ -388,8 +388,8 @@ def wiring_view(path):
         a_, b_ = R[la], R[lb]
         xo = a_[0] + sx * 9.5
         s.path(f"M{a_[0]},{a_[1]} L{xo},{a_[1] - 4} M{b_[0]},{b_[1]} L{xo},{b_[1] + 5}", stroke="#aab1b7", sw=0.6)
-        S.resistor(s, (xo, a_[1] - 4.5), (xo, b_[1] + 5.5), 10e6, ref, "10M", 0.5)
-        s.text(xo + sx * 2.6, a_[1] + 8.5, f"{ref} 10M", 1.6, "#111", weight="bold", anchor="start" if sx > 0 else "end", halo="#fff")
+        S.resistor(s, (xo, a_[1] - 4.5), (xo, b_[1] + 5.5), 3e6, ref, "3M", 1)
+        s.text(xo + sx * 2.6, a_[1] + 8.5, f"{ref} 3M", 1.6, "#111", weight="bold", anchor="start" if sx > 0 else "end", halo="#fff")
     # tone-stack output: TREBLE wiper -> C22 on the board (shielded)
     tso = tb("M", "TSO", "B")
     W("shield", R["P2.2"], fw(270, 66), fw(241, 66), pl(241, 31), pl(tso[0], 31), pl(*tso), sw=2.0)

@@ -62,11 +62,13 @@ Resistors,R17 R21,1,10k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR0
 Resistors,R9 R24,1,22k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-22K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R2,1,33k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-33K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R10 R14 R34,1,47k 1 W Vishay PR01 metal film - 3 used (pack of 5),AP,R-PR01-47K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R3 R5 R6 R11 R13 R18 R20 R22,2,100k 1 W Vishay PR01 metal film - 8 used (pack of 5),AP,R-PR01-100K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R20,0,91k 1 W metal film - 1 used (already owned),-,-,0.00,owned - not in total,yes,
+Resistors,R3 R6 R11 R18 R22,1,100k 1 W Vishay PR01 metal film - 5 used (pack of 5),AP,R-PR01-100K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
+Resistors,R5 R13,0,120k 1 W metal film - 2 used (already owned),-,-,0.00,owned - not in total,yes,
 Resistors,R25 R33,1,220k 1 W Vishay PR01 metal film - 2 used (pack of 5),AP,R-PR01-220K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R8,1,470k 1 W Vishay PR01 metal film - 1 used (pack of 5),AP,R-PR01-470K,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
 Resistors,R1 R16 R39,1,1M 1 W Vishay PR01 metal film - 3 used (pack of 5),AP,R-PR01-1M,2.05,pack of 5,yes,https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film
-Resistors,R35 R36,1,10M 1/2 W carbon film (pack of 5),AP,R-A10M,1.32,pack of 5,yes,https://www.amplifiedparts.com/products/resistors-05-watt-carbon-film-5-tolerance
+Resistors,R35 R36,0,3M 1 W metal film - 2 used (already owned),-,-,0.00,owned - not in total,yes,
 Boards,-,1,"3 mm (1/8 in) G-10 / FR-4 sheet, at least 300 x 160 mm (AP blank black G-10 11-7/8 x 7-1/16 in)",AP,blank G-10 3 mm,12.00,SKU / price not captured,no,https://www.amplifiedparts.com/products/turrets-0172-long-brass-premium-package-10
 Boards,-,8,"Swage turrets for 3 mm board, pack of 10 (76 used)",AP,S-HTUR-SG-3S,2.29,pack of 10,yes,https://www.amplifiedparts.com/products/turrets-double-plated-brass-swage-mount-fits-3mm-boards
 Boards,-,1,Turret staking punch + anvil set,AP,S-T-STAKE-SET,13.95,,yes,https://www.amplifiedparts.com/products/staking-tool-eyelets-and-turrets

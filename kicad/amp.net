@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "amp.kicad_sch")
-		(date "2026-11-22T21:41:42")
+		(date "2026-12-19T12:28:00")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -2290,7 +2290,7 @@
 		)
 		(comp
 			(ref "R5")
-			(value "100k")
+			(value "120k")
 			(fields
 				(field
 					(name "Footprint")
@@ -2722,7 +2722,7 @@
 		)
 		(comp
 			(ref "R13")
-			(value "100k")
+			(value "120k")
 			(fields
 				(field
 					(name "Footprint")
@@ -3100,7 +3100,7 @@
 		)
 		(comp
 			(ref "R20")
-			(value "100k")
+			(value "91k")
 			(fields
 				(field
 					(name "Footprint")
@@ -3910,7 +3910,7 @@
 		)
 		(comp
 			(ref "R35")
-			(value "10M")
+			(value "3M")
 			(fields
 				(field
 					(name "Footprint")
@@ -3964,7 +3964,7 @@
 		)
 		(comp
 			(ref "R36")
-			(value "10M")
+			(value "3M")
 			(fields
 				(field
 					(name "Footprint")

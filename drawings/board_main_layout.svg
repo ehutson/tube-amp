@@ -545,9 +545,9 @@
 <line x1="10.750" y1="0.000" x2="13.500" y2="0.000" stroke="#8d9499" stroke-width="0.9" stroke-linecap="round" />
 <line x1="10.750" y1="0.000" x2="13.500" y2="0.000" stroke="#dfe4e8" stroke-width="0.45" stroke-linecap="round" />
 <rect x="2.750" y="-1.350" width="8.000" height="2.700" rx="0.945" fill="url(#lg138)" stroke="#6d5a33" stroke-width="0.15" />
-<rect x="4.030" y="-1.270" width="0.680" height="2.540" rx="0" fill="#7a4a21" stroke="none" stroke-width="0" />
-<rect x="5.390" y="-1.270" width="0.680" height="2.540" rx="0" fill="#111" stroke="none" stroke-width="0" />
-<rect x="6.750" y="-1.270" width="0.680" height="2.540" rx="0" fill="#f2d21b" stroke="none" stroke-width="0" />
+<rect x="4.030" y="-1.270" width="0.680" height="2.540" rx="0" fill="#f4f4f4" stroke="none" stroke-width="0" />
+<rect x="5.390" y="-1.270" width="0.680" height="2.540" rx="0" fill="#7a4a21" stroke="none" stroke-width="0" />
+<rect x="6.750" y="-1.270" width="0.680" height="2.540" rx="0" fill="#f08a1c" stroke="none" stroke-width="0" />
 <rect x="9.150" y="-1.270" width="0.680" height="2.540" rx="0" fill="#c9a227" stroke="none" stroke-width="0" />
 </g>
 <circle cx="129.500" cy="42.200" r="1.600" fill="url(#rg139)" stroke="#5e4810" stroke-width="0.15" />
@@ -613,7 +613,7 @@
 <line x1="16.500" y1="0.000" x2="25.000" y2="0.000" stroke="#dfe4e8" stroke-width="0.45" stroke-linecap="round" />
 <rect x="8.500" y="-1.350" width="8.000" height="2.700" rx="0.945" fill="url(#lg158)" stroke="#6d5a33" stroke-width="0.15" />
 <rect x="9.780" y="-1.270" width="0.680" height="2.540" rx="0" fill="#7a4a21" stroke="none" stroke-width="0" />
-<rect x="11.140" y="-1.270" width="0.680" height="2.540" rx="0" fill="#111" stroke="none" stroke-width="0" />
+<rect x="11.140" y="-1.270" width="0.680" height="2.540" rx="0" fill="#d21f1f" stroke="none" stroke-width="0" />
 <rect x="12.500" y="-1.270" width="0.680" height="2.540" rx="0" fill="#f2d21b" stroke="none" stroke-width="0" />
 <rect x="14.900" y="-1.270" width="0.680" height="2.540" rx="0" fill="#c9a227" stroke="none" stroke-width="0" />
 </g>
@@ -623,10 +623,10 @@
 <circle cx="209.000" cy="92.200" r="1.600" fill="url(#rg161)" stroke="#5e4810" stroke-width="0.15" />
 <circle cx="209.000" cy="92.200" r="0.672" fill="#3a2f12" stroke="#2a2209" stroke-width="0.1" />
 <circle cx="209.000" cy="92.200" r="1.250" fill="url(#rg162)" stroke="#5b6369" stroke-width="0.12" />
-<text x="136.250" y="46.200" font-size="1.75" fill="#222" text-anchor="middle" font-weight="normal" stroke="#d9cf97" stroke-width="0.49" paint-order="stroke" stroke-linejoin="round" >R20 100k</text>
+<text x="136.250" y="46.200" font-size="1.75" fill="#222" text-anchor="middle" font-weight="normal" stroke="#d9cf97" stroke-width="0.49" paint-order="stroke" stroke-linejoin="round" >R20 91k</text>
 <text x="204.500" y="47.800" font-size="1.75" fill="#222" text-anchor="middle" font-weight="normal" stroke="#d9cf97" stroke-width="0.49" paint-order="stroke" stroke-linejoin="round" >R40 1k</text>
 <text x="213.500" y="47.800" font-size="1.75" fill="#222" text-anchor="middle" font-weight="normal" stroke="#d9cf97" stroke-width="0.49" paint-order="stroke" stroke-linejoin="round" >R39 1M</text>
-<text x="212.400" y="80.300" font-size="1.75" fill="#222" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 212.400 80.300)" stroke="#d9cf97" stroke-width="0.49" paint-order="stroke" stroke-linejoin="round" >R13 100k</text>
+<text x="212.400" y="80.300" font-size="1.75" fill="#222" text-anchor="middle" font-weight="normal" transform="rotate(-90.00 212.400 80.300)" stroke="#d9cf97" stroke-width="0.49" paint-order="stroke" stroke-linejoin="round" >R13 120k</text>
 <text x="34.000" y="39.200" font-size="1.55" fill="#7a1020" text-anchor="middle" font-weight="bold" stroke="#d9cf97" stroke-width="0.43" paint-order="stroke" stroke-linejoin="round" >K1A</text>
 <text x="45.000" y="39.200" font-size="1.55" fill="#7a1020" text-anchor="middle" font-weight="bold" stroke="#d9cf97" stroke-width="0.43" paint-order="stroke" stroke-linejoin="round" >A1A</text>
 <text x="45.000" y="96.600" font-size="1.55" fill="#7a1020" text-anchor="middle" font-weight="bold" stroke="#d9cf97" stroke-width="0.43" paint-order="stroke" stroke-linejoin="round" >P1T</text>

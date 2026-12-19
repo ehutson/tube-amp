@@ -139,7 +139,7 @@ Parts that are **not** on the boards:
 | Part | Where |
 |---|---|
 | R1 1 M | across J1 tip and sleeve lugs |
-| R2 33 k, R5 100 k | on V1 pins 2 and 7 (the other end is the free joint to the shielded cable) |
+| R2 33 k, R5 120 k | on V1 pins 2 and 7 (the other end is the free joint to the shielded cable) |
 | R10 47 k | on V2 pin 2 |
 | R15 1.5 k | across J2 tip and sleeve |
 | R16 1 M | across J3 tip and sleeve |
@@ -149,7 +149,7 @@ Parts that are **not** on the boards:
 | R28 470 Ω 2 W | on V4, from pin 4 to pin 6. Pin 6 has no connection inside a 6V6 and is the B+2 tie point: wires 13 and 14 land there. Do not leave this joint hanging in the air. |
 | R41 470 Ω 2 W | SW3 lug B4 (16 Ω, with the white lead) to the bare link joining the J4 / J5 sleeves |
 | R30, R31, R32 | across the can capacitor lugs |
-| R35, R36 10 M | on SW2, each from an outer terminal to its common |
+| R35, R36 3 M | on SW2, each from an outer terminal to its common |
 | R37, R38 100 Ω | pilot lamp lugs to the HEL wire |
 | C19 47 pF | P1 lug 3 to lug 2 |
 
@@ -289,8 +289,8 @@ Use the dim-bulb tester (or a variac) for steps 2–5. Meter black lead on the c
 | V1 pin 6 / pin 8 | 159 V / 1.17 V | ±15 % |
 | V2 pin 1 / pin 3 | 136 V / 0.77 V | ±15 % |
 | V2 pin 6 (follower plate) | 230 V (= B+4) | ±10 % |
-| V2 pin 8 (follower cathode) | 88 V | ±20 % |
-| V2 pin 7 (follower grid; the meter loads it, expect a low reading) | 87 V | – |
+| V2 pin 8 (follower cathode) | 97 V | ±20 % |
+| V2 pin 7 (follower grid; the meter loads it, expect a low reading) | 97 V | – |
 | V3 pin 1 / pin 3 | 182 V / 1.48 V | ±15 % |
 | V3 pin 6 / pin 8 | 159 V / 1.09 V | ±15 % |
 | HEL | 43 V | 38–50 V |

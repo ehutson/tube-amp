@@ -18,7 +18,7 @@ it is flagged **unverified**.
 | Pedal friendly input and loop | 1 MΩ input, Fender-standard first stage; loop at instrument level (about 1 V peak maximum, 1.5 kΩ source, 1 MΩ return that stays clean to 2 V peak) | Pedals see roughly what they see in front of an amp, at both places. |
 | Sensitive to guitar volume | Three cascaded triodes that each clip gently, not one that clips hard; 47 pF bright cap on GAIN | Clipping starts gradually (see §8) and the top end does not disappear when the guitar is turned down. |
 | Smooth, Fender-like drive; little clean headroom needed | Warm-biased 100 k / 1.5–1.8 k stages, large grid stoppers, bass trimmed before clipping | No cold clippers, no blocking distortion. |
-| Bass / Middle / Treble + adjustable mid scoop | Blackface-value FMV stack, 25 k mid pot, 3-position SHIFT switch on the mid capacitor | Scoop centre 355 / 550 / 870 Hz. |
+| Bass / Middle / Treble + adjustable mid scoop | Blackface-value FMV stack, 25 k mid pot, 3-position SHIFT switch on the mid capacitor | Scoop centre 375 / 565 / 895 Hz. |
 | Gain + master | GAIN between stages 1 and 2, MASTER after the loop return | |
 | Tubes centre stage, wood wrap | Five tubes in a row on a bare aluminium "hot deck", toroid hidden inside, wood deck / fascia / cheeks everywhere else | |
 
@@ -122,7 +122,7 @@ B+ capacitors are 500 V parts.
 **Bleeder and heater elevation.** R33 (220 k) and R34 (47 k) from B+2 discharge the filters when the amp is switched off
 (time constant about 45 s, so wait several minutes and measure before touching) and provide
 246 × 47/267 = **+43 V** for the heater centre tap. Elevation reduces heater-to-cathode hum and takes stress off the cathode
-follower, whose cathode sits at 88 V: heater-to-cathode 88 − 43 = 45 V against a 180 V limit for a 12AX7.
+follower, whose cathode sits at 97 V: heater-to-cathode 97 − 43 = 54 V against a 180 V limit for a 12AX7.
 R37/R38 (100 Ω each, on the pilot lamp lugs) form the artificial centre tap of the 6.3 V winding, which has no tap of its own.
 
 **Fuses.** F1 (mains, in the IEC inlet): 50 VA / 120 V = 0.42 A; T 1 A slow-blow rides through the toroid's inrush.
@@ -168,8 +168,8 @@ with about 3 % second harmonic from the load line alone. Driving further, the fu
 | Condition (8 Ω load, 440 Hz) | Output |
 |---|---|
 | 5 % THD | 2.9 W |
-| 10 % THD | 3.7 W |
-| Everything on 10 (square wave) | 4.9 W |
+| 10 % THD | 3.9 W |
+| Everything on 10 (square wave) | 5.1 W |
 
 So this is honestly a "3 W clean, 4 W clean-ish, 5 W flat-out" amplifier at 120 V mains. That is what a 250 V winding and a 5Y3 give.
 If you want the full 5 W, see §12.
@@ -217,7 +217,7 @@ the plate resistor in parallel with whatever follows.
 | V1a input | 223 V | 153 V | 1.07 V | 0.71 mA | 1.5 k / 22 µF | 58 | Fender first stage |
 | V1b drive 1 | 223 V | 159 V | 1.17 V | 0.65 mA | 1.8 k / 1 µF | 52 above 190 Hz, 29 below | partial bypass |
 | V2a drive 2 / tone driver | 230 V | 136 V | 0.77 V | 0.94 mA | 820 Ω / none | 28 (into the stack) | soft-clipping stage |
-| V2b send follower | 230 V | – | 88 V | 0.87 mA | 1 k bias + 100 k load | 0.97 | AC coupled, bootstrapped grid leak |
+| V2b send follower | 230 V | – | 97 V | 0.81 mA | 1 k bias + 120 k load | 0.97 | AC coupled, bootstrapped grid leak |
 | V3a return | 237 V | 182 V | 1.48 V | 0.55 mA | 2.7 k / none | 20 | clean to 2 V peak in |
 | V3b driver | 237 V | 159 V | 1.09 V | 0.78 mA | 1.5 k / none | 24 open loop, 11 with NFB | feedback summing point |
 
@@ -233,7 +233,7 @@ wiper, and with V1b's ~100 pF input capacitance that would dull the highs. C19 l
 full level while the lows and mids are attenuated. With a few hundred kΩ above the wiper it acts from about 4–7 kHz up.
 The lower GAIN is set, the stronger the lift, and at GAIN 10 the cap is shorted and does nothing.
 
-**V1b.** R5 (100 k) right at the grid softens grid-current clipping and prevents blocking distortion. C3 is only 1 µF: with
+**V1b.** R5 (120 k) right at the grid softens grid-current clipping and prevents blocking distortion. C3 is only 1 µF: with
 R_k ∥ (r_a + R_L)/(µ + 1) = 1.8 k ∥ 1.63 k = 860 Ω that puts the bypass corner at 190 Hz, so bass below that gets 5 dB less gain.
 Together with C2 and C4 this trims the low end *before* it is clipped, which is the difference between a smooth overdrive and a
 flabby one. The tone stack that follows the clipping stages puts the bass back.
@@ -251,14 +251,14 @@ at some settings, and cannot drive a cable. V2b buffers it. Because the wiper si
 AC-coupled and biased on its own:
 
 - C22 (10 nF) couples the wiper to the grid.
-- R40 (1 k) between cathode and the tap sets the bias: I = V_gk / R40 ≈ 0.87 V / 1 k = 0.87 mA.
-- R13 (100 k) from the tap to ground is the load: the cathode sits at 0.87 mA × 101 k = 88 V, leaving 142 V across the tube.
+- R40 (1 k) between cathode and the tap sets the bias: I = V_gk / R40 ≈ 0.81 V / 1 k = 0.81 mA.
+- R13 (120 k) from the tap to ground is the load: the cathode sits at 0.81 mA × 121 k = 97 V, leaving 132 V across the tube.
 - R39 (1 M) returns the grid to the tap, not to ground. The tap follows the signal (gain 0.97), so only 3 % of the signal
   appears across R39 and the stack sees more than 20 MΩ. The tone stack is therefore loaded less than in a Fender, where
   it works into a 1 M volume pot.
 
-The follower passes about ±30 V cleanly. On the negative half-cycle it can only pull down as far as its 0.87 mA standing
-current allows into 100 k ∥ 48.5 k, about −28 V; beyond that it rounds off. That only happens with GAIN near maximum
+The follower passes about ±30 V cleanly. On the negative half-cycle it can only pull down as far as its 0.81 mA standing
+current allows into 120 k ∥ 48.5 k, about −28 V; beyond that it rounds off. That only happens with GAIN near maximum
 and the tone controls well above 5, where the signal is already a clipped waveform.
 
 D1, the protection diode of the first version's DC-coupled follower, is gone: the grid is now tied to its own cathode
@@ -344,7 +344,7 @@ With MASTER at 10 and a clean preamp, about 40 mV peak at the return drives the 
 
 ![tone](img/tonestack.png)
 
-Fender AB763 values: slope resistor R20 100 k, treble C7 250 pF, bass C8 100 nF, 250 k treble and bass pots, driven directly from
+Fender AB763 values: slope resistor R20 91 k (100 k in the original), treble C7 250 pF, bass C8 100 nF, 250 k treble and bass pots, driven directly from
 V2a's plate (source impedance ≈ 60 k; 38 k in the original, which shifts the curves only slightly). Two changes:
 
 - **MIDDLE is 25 k** instead of 10 k (6.8 k fixed in many Fenders). At 10 the scoop is only 6–7 dB deep; at 0 it is a deep notch.
@@ -352,18 +352,31 @@ V2a's plate (source impedance ≈ 60 k; 38 k in the original, which shifts the c
 
 | SHIFT | Mid capacitance | Scoop centre (simulated, Mid 3) |
 |---|---|---|
-| HI | 10 nF | 870 Hz |
-| MID | 25 nF | 550 Hz |
-| LO | 58 nF | 355 Hz |
+| HI | 10 nF | 895 Hz |
+| MID | 25 nF | 565 Hz |
+| LO | 58 nF | 375 Hz |
 
 LO is the classic blackface scoop. HI moves the dip up towards 800–900 Hz, which fattens the low mids and sounds closer to a
-tweed or British voicing. R35 and R36 (10 M) keep the switched capacitors charged so the switch does not pop; in steady state
+tweed or British voicing. R35 and R36 (3 M) keep the switched capacitors charged so the switch does not pop; in steady state
 there is no voltage across the open contacts.
+
+**Values from stock.** R5, R13 and R20 were 100 k and R35/R36 10 M in the first version of the design. They were changed to
+120 k, 120 k, 91 k and 3 M to use resistors the builder already had, and the whole amp was re-simulated:
+
+| Part | Change | Simulated effect |
+|---|---|---|
+| R5 (V1b grid stopper) | 100 k → 120 k | None measurable. Anything from about 68 k to 150 k works. |
+| R13 (V2b load) | 100 k → 120 k | Follower runs at 0.81 mA instead of 0.87 mA, cathode at 97 V instead of 88 V. Gain (0.97) and clean swing (about −28 V) unchanged. |
+| R20 (slope resistor) | 100 k → 91 k | Scoop centres 2–6 % higher (355 / 548 / 868 → 377 / 564 / 894 Hz), stack loss at 1 kHz 0.2 dB lower, tone curves within 0.5 dB. A 120 k part would move the scoop about 8 % lower. |
+| R35/R36 (bleeders) | 10 M → 3 M | Under 0.1 dB on the tone curves; the switched capacitors still sit at 0 V when open. 1 M still works (0.8 dB). |
+
+All other supply and plate voltages moved by less than 0.4 V, and the gain to FX SEND by less than 0.1 dB. The five plate loads
+(R3, R6, R11, R18, R22) stay at 100 k, because they set the stages' gain and operating points.
 
 A three-position switch was chosen over a pot because the stack has no single component that moves the scoop frequency
 without also changing its depth and the overall level; switching the capacitor does it cleanly.
 
-From V2a's plate to the TREBLE wiper the stack loses 13.5 dB at 1 kHz with the controls at 5. The plots show the response from
+From V2a's plate to the TREBLE wiper the stack loses 13.3 dB at 1 kHz with the controls at 5. The plots show the response from
 V2a's grid to the wiper, i.e. including V2a's gain.
 
 **What C7 does.** C7 is the only path from V2a's plate to the top of the TREBLE pot. The bass and middle sections sit on the

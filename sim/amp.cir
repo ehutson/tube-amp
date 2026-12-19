@@ -22,7 +22,7 @@ C2   a1a   p1t   4.7n
 RP1A p1t   p1w   {1Meg*(1-0.5)+1}
 RP1B p1w   0     {1Meg*0.5+1}
 C19  p1t   p1w   47p
-R5   p1w   g1b   100k
+R5   p1w   g1b   120k
 XV1B a1b g1b k1b 12AX7
 R6   b4    a1b   100k
 R7   k1b   0     1.8k
@@ -36,13 +36,13 @@ R11  b3b   a2a   100k
 R12  k2a   0     820
 * tone stack (driven from the V2a plate)
 C7   a2a   tst   250p
-R20  a2a   tss   100k
+R20  a2a   tss   91k
 C8   tss   tsb   100n
 C9   tss   tsm   10n
 * SHIFT switch SW2: position 1
 C20  tss   tsm   15n
 C21  tss   sw2b  33n
-R36  sw2b  tsm   10Meg
+R36  sw2b  tsm   3Meg
 RP2A tst   tso   {250k*(1-0.5)+1}
 RP2B tso   tsb   {250k*0.5+1}
 RP3  tsb   tsm   {250k*0.5+1}
@@ -52,7 +52,7 @@ C22  tso   g2b   10n
 XV2B b3b g2b k2b 12AX7
 R39  g2b   tap   1Meg
 R40  k2b   tap   1k
-R13  tap   0     100k
+R13  tap   0     120k
 C5   k2b   n14   100n
 R14  n14   send  47k
 R15  send  0     1.5k

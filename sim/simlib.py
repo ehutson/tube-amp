@@ -15,19 +15,20 @@ VALUES = dict(
     R1="1Meg", R2="33k", R3="100k", R4="1.5k", C1="22u",
     C2="4.7n",
     P1="1Meg",            # GAIN
-    R5="100k",
+    R5="120k",
     # V1b
     R6="100k", R7="1.8k", C3="1u",
     C4="10n", R8="470k", R9="22k", R10="47k",
     # V2a (drives the tone stack)
     R11="100k", R12="820",
     # AC-coupled cathode follower V2b (after the tone stack) + send divider
-    C22="10n", R39="1Meg", R40="1k", R13="100k",
+    C22="10n", R39="1Meg", R40="1k", R13="120k",
     C5="100n", R14="47k", R15="1.5k",
     # return / V3a (unbypassed) -> MASTER
     R16="1Meg", R17="10k", R18="100k", R19="2.7k", C6="22n",
     # tone stack
-    C7="250p", R20="100k", C8="100n", C9="10n", C20="15n", C21="33n",
+    C7="250p", R20="91k", C8="100n", C9="10n", C20="15n", C21="33n",
+    R35="3Meg", R36="3Meg",   # SHIFT anti-pop bleeders
     C19="47p",
     P2="250k", P3="250k", P4="25k",
     P5="1Meg",            # MASTER
@@ -174,8 +175,8 @@ def netlist(knobs=None, values=None, psu="dc", b0=263.0, voc=259.0, rht=188.0,
     fb = "R24 spk k3b {R24}".format(**v) if nfb else "* no NFB"
     sh = int(k.pop("shift"))
     sc = "* SHIFT switch SW2: position %d\n" % sh
-    sc += ("C20  tss   tsm   %s\n" % v["C20"]) if sh >= 1 else ("C20  tss   sw2a  %s\nR35  sw2a  tsm   10Meg\n" % v["C20"])
-    sc += ("C21  tss   tsm   %s" % v["C21"]) if sh >= 2 else ("C21  tss   sw2b  %s\nR36  sw2b  tsm   10Meg" % v["C21"])
+    sc += ("C20  tss   tsm   %s\n" % v["C20"]) if sh >= 1 else ("C20  tss   sw2a  %s\nR35  sw2a  tsm   %s\n" % (v["C20"], v["R35"]))
+    sc += ("C21  tss   tsm   %s" % v["C21"]) if sh >= 2 else ("C21  tss   sw2b  %s\nR36  sw2b  tsm   %s" % (v["C21"], v["R36"]))
     body = CIRCUIT.format(shiftcaps=sc, lib=os.path.join(HERE, "tubes.lib"), psu=p, loop=lp,
                           nfb=fb, **v, **k)
     return "* amp\n" + body + "\n" + vin + "\n" + extra + "\n.end\n"

@@ -2,7 +2,7 @@
 
 Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; their prices are estimates and are included in the total.
 
-**Estimated total: $655** (of which $142 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
+**Estimated total: $652** (of which $142 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
 
 
 ## Tubes
@@ -112,11 +112,13 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R9 R24 | 1 | 22k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-22K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R2 | 1 | 33k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-33K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R10 R14 R34 | 1 | 47k 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-47K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R3 R5 R6 R11 R13 R18 R20 R22 | 2 | 100k 1 W Vishay PR01 metal film - 8 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R20 | 0 | 91k 1 W metal film - 1 used (already owned) | - | - | 0.00 | owned - not in total | yes |
+| R3 R6 R11 R18 R22 | 1 | 100k 1 W Vishay PR01 metal film - 5 used (pack of 5) | AP | [R-PR01-100K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
+| R5 R13 | 0 | 120k 1 W metal film - 2 used (already owned) | - | - | 0.00 | owned - not in total | yes |
 | R25 R33 | 1 | 220k 1 W Vishay PR01 metal film - 2 used (pack of 5) | AP | [R-PR01-220K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R8 | 1 | 470k 1 W Vishay PR01 metal film - 1 used (pack of 5) | AP | [R-PR01-470K](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
 | R1 R16 R39 | 1 | 1M 1 W Vishay PR01 metal film - 3 used (pack of 5) | AP | [R-PR01-1M](https://www.amplifiedparts.com/products/resistor-pr01-vishay-bc-1-watt-power-metal-film) | 2.05 | pack of 5 | yes |
-| R35 R36 | 1 | 10M 1/2 W carbon film (pack of 5) | AP | [R-A10M](https://www.amplifiedparts.com/products/resistors-05-watt-carbon-film-5-tolerance) | 1.32 | pack of 5 | yes |
+| R35 R36 | 0 | 3M 1 W metal film - 2 used (already owned) | - | - | 0.00 | owned - not in total | yes |
 
 ## Boards
 
@@ -165,7 +167,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R2 | 33k | 0.5 W | V1a grid stopper | on V1 socket pin 2 |
 | R3 | 100k | 1 W | V1a plate load | main board |
 | R4 | 1.5k | 1 W | V1a cathode bias | main board |
-| R5 | 100k | 0.5 W | V1b grid stopper | on V1 socket pin 7 |
+| R5 | 120k | 1 W | V1b grid stopper | on V1 socket pin 7 |
 | R6 | 100k | 1 W | V1b plate load | main board |
 | R7 | 1.8k | 1 W | V1b cathode bias | main board |
 | R8 | 470k | 1 W | Inter-stage divider (top) | main board |
@@ -173,14 +175,14 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R10 | 47k | 0.5 W | V2a grid stopper | on V2 socket pin 2 |
 | R11 | 100k | 1 W | V2a plate load | main board |
 | R12 | 820R | 1 W | V2a cathode bias | main board |
-| R13 | 100k | 1 W | V2b cathode-follower load | main board |
+| R13 | 120k | 1 W | V2b cathode-follower load | main board |
 | R14 | 47k | 1 W | FX send divider (top) | main board |
 | R15 | 1.5k | 1 W | FX send divider (bottom) - sets 1.5 k send impedance | on J2 lugs |
 | R16 | 1M | 0.5 W | FX return grid reference | on J3 lugs |
 | R17 | 10k | 0.5 W | V3a grid stopper | on V3 socket pin 2 |
 | R18 | 100k | 1 W | V3a plate load | main board |
 | R19 | 2.7k | 1 W | V3a cathode bias (unbypassed - sets the return gain) | main board |
-| R20 | 100k | 1 W | Tone-stack slope resistor (from V2a plate) | main board |
+| R20 | 91k | 1 W | Tone-stack slope resistor (from V2a plate) | main board |
 | R21 | 10k | 0.5 W | V3b grid stopper | on V3 socket pin 7 |
 | R22 | 100k | 1 W | V3b plate load | main board |
 | R23 | 1.5k | 1 W | V3b cathode bias (unbypassed, NFB summing point) | main board |
@@ -195,8 +197,8 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | R32 | 4.7k | 1 W | B+4 to B+5 dropper | on can capacitor lugs |
 | R33 | 220k | 1 W | Heater elevation divider (top) / bleeder | power board |
 | R34 | 47k | 1 W | Heater elevation divider (bottom) | power board |
-| R35 | 10M | 0.5 W | Anti-pop bleeder for C20 | on SW2 lugs 4-5 |
-| R36 | 10M | 0.5 W | Anti-pop bleeder for C21 | on SW2 lugs 1-2 |
+| R35 | 3M | 1 W | Anti-pop bleeder for C20 | on SW2 lugs 4-5 |
+| R36 | 3M | 1 W | Anti-pop bleeder for C21 | on SW2 lugs 1-2 |
 | R37 | 100R | 0.5 W | Heater artificial centre tap | on pilot lamp lugs |
 | R38 | 100R | 0.5 W | Heater artificial centre tap | on pilot lamp lugs |
 | R39 | 1M | 0.5 W | V2b grid leak (bootstrapped to the cathode tap) | main board |
@@ -251,8 +253,9 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 
 ## Substitutions and sourcing notes
 
-- **C20 / C21** were designed as 12 nF / 27 nF; neither exists as a 630 V axial part at the vendor, so the stocked values 15 nF / 33 nF are used (simulated scoop positions 355 / 550 / 870 Hz).
+- **C20 / C21** were designed as 12 nF / 27 nF; neither exists as a 630 V axial part at the vendor, so the stocked values 15 nF / 33 nF are used (simulated scoop positions 375 / 565 / 895 Hz).
 - **SW3** is the Switchcraft 11D1049X DP3T slide switch (Mustang type; data sheet in docs/w-sc-w11.pdf: 3 A 125 VAC, 0.234 x 0.768 in slot, #4-40 threaded flange holes 1.406 in apart, two rows of four lugs). Each row's slider bridges lugs 1-2, 2-3 or 3-4; wired as 4 ohm A1-A2, 8 ohm B2-B3, 16 ohm B3-B4 with A2 linked to B3 (lug 1 = top of the panel). The AP page could not be read automatically, so the price is an estimate - confirm the bridging with a continuity meter before soldering.
+- **R5 120k, R13 120k, R20 91k, R35 / R36 3M** replace the original 100k / 100k / 100k / 10M so the build uses resistors already in stock (all 1 W metal film). R5 can be 91k-120k; R35 / R36 anything from 1M to 10M (2x 3M in series for 6M). See DESIGN.md for the simulated effect. Keep 100k on the five plate loads (R3, R6, R11, R18, R22).
 - **R27** 270 ohm is not offered in 5 W cement; the 3 W PR03 part dissipates 0.5 W here.
 - **F2** 250 mA slow and its panel holder are not stocked at AP - order the Littelfuse / Schurter parts from DigiKey or Mouser together with the chassis and IEC inlet.
 - **Film caps**: the AP C-TD '630 V metal film tubular' series is listed as tubular; if you prefer a known axial series, Mallory 150 (C-MD...-630) has every value except 15 nF (use Orange Drop 715P 0.015).

@@ -7,9 +7,9 @@ effects loop, and a wood-wrapped chassis with the tubes on show. Designed around
 
 | | |
 |---|---|
-| Output (simulated, 120 V mains, 8 Ω) | 2.9 W at 5 % THD, 3.7 W at 10 %, 4.9 W flat-out |
+| Output (simulated, 120 V mains, 8 Ω) | 2.9 W at 5 % THD, 3.9 W at 10 %, 5.1 W flat-out |
 | Tubes | 3 × 12AX7, 6V6GT (cathode bias, 9.75 W plate), 5Y3GT |
-| Controls | Gain, Bass, Middle, mid-scoop Shift (355 / 550 / 870 Hz), Treble, Master |
+| Controls | Gain, Bass, Middle, mid-scoop Shift (375 / 565 / 895 Hz), Treble, Master |
 | Effects loop | After the tone stack, ahead of the master. Send about 1 V peak maximum from a 1.5 kΩ cathode-follower source; 1 MΩ return, clean to 2 V peak |
 | Speaker outputs | 4 / 8 / 16 Ω slide switch feeding two paralleled jacks (for one or two cabinets) |
 | B+ | 263 V at the reservoir, 254 V after the 10 H choke |

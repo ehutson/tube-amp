@@ -20,7 +20,7 @@ TUBE_PINS = {"XV1A": ("V1", "1 2 3"), "XV1B": ("V1", "6 7 8"), "XV2A": ("V2", "1
 
 def sim_nets():
     nets = {}
-    # shift=0 leaves both SHIFT capacitors behind their 10M resistors, which is how the schematic draws them
+    # shift=0 leaves both SHIFT capacitors behind their 3M bleeders, which is how the schematic draws them
     for line in simlib.netlist(knobs=dict(shift=0), psu="ac").splitlines():
         f = line.split()
         if not f or f[0][0] in "*.":
