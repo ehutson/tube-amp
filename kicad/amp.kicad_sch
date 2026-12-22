@@ -419,26 +419,26 @@
 				)
 			)
 		)
-		(symbol "Switch:SW_SPST"
+		(symbol "Switch:SW_DPST_x2"
 			(pin_names (offset 0) (hide yes))
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "SW" (at 0 3.175 0) (effects (font (size 1.27 1.27))))
-			(property "Value" "SW_SPST" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "SW_DPST_x2" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
 			(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 			(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(property "Description" "Single Pole Single Throw (SPST) switch"
+			(property "Description" "Single Pole Single Throw (SPST) switch, separate symbol"
 				(at 0 0 0)
 				(effects (font (size 1.27 1.27)) (hide yes))
 			)
 			(property "ki_keywords" "switch lever" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(symbol "SW_SPST_0_0"
+			(symbol "SW_DPST_x2_0_0"
 				(circle (center -2.032 0) (radius 0.508) (stroke (width 0) (type default)) (fill (type none)))
 				(polyline (pts (xy -1.524 0.254) (xy 1.524 1.778)) (stroke (width 0) (type default)) (fill (type none)))
 				(circle (center 2.032 0) (radius 0.508) (stroke (width 0) (type default)) (fill (type none)))
 			)
-			(symbol "SW_SPST_1_1"
+			(symbol "SW_DPST_x2_1_1"
 				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -450,6 +450,20 @@
 					(length 2.54)
 					(name "B" (effects (font (size 1.27 1.27))))
 					(number "2" (effects (font (size 1.27 1.27))))
+				)
+			)
+			(symbol "SW_DPST_x2_2_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A" (effects (font (size 1.27 1.27))))
+					(number "3" (effects (font (size 1.27 1.27))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B" (effects (font (size 1.27 1.27))))
+					(number "4" (effects (font (size 1.27 1.27))))
 				)
 			)
 		)
@@ -1194,23 +1208,30 @@
 				)
 			)
 		)
-		(symbol "amp:OT_125DSE"
+		(symbol "amp:OT_OT10SE"
 			(pin_names (offset 0))
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "T" (at 0 11.66 0) (effects (font (size 1.27 1.27))))
-			(property "Value" "Hammond 125DSE 5k" (at 0 -16.74 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "MPS OT10SE 5k" (at 0 -11.66 0) (effects (font (size 1.27 1.27))))
 			(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 			(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(property "Description" "Hammond 125DSE 5k" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(symbol "OT_125DSE_0_1"
+			(property "Description" "MPS OT10SE 5k" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "OT_OT10SE_0_1"
 				(polyline
-					(pts (xy -0.508 10.16) (xy -0.508 -15.24))
+					(pts (xy -0.508 10.16) (xy -0.508 -10.16))
 					(stroke (width 0.254) (type default))
 					(fill (type none))
 				)
-				(polyline (pts (xy 0.508 10.16) (xy 0.508 -15.24)) (stroke (width 0.254) (type default)) (fill (type none)))
+				(polyline (pts (xy 0.508 10.16) (xy 0.508 -10.16)) (stroke (width 0.254) (type default)) (fill (type none)))
+				(arc
+					(start -2.54 7.62)
+					(mid -1.27 6.35)
+					(end -2.54 5.08)
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
 				(arc
 					(start -2.54 5.08)
 					(mid -1.27 3.81)
@@ -1251,24 +1272,32 @@
 					(stroke (width 0) (type default))
 					(fill (type none))
 				)
+				(circle (center -1.27 -6.35) (radius 0.4) (stroke (width 0.254) (type default)) (fill (type outline)))
+				(circle (center 1.27 -8.89) (radius 0.4) (stroke (width 0.254) (type default)) (fill (type outline)))
 			)
-			(symbol "OT_125DSE_1_1"
+			(symbol "OT_OT10SE_1_1"
+				(pin passive line
+					(at -13.97 7.62 0)
+					(length 11.43)
+					(name "BLU 7k n/c" (effects (font (size 1.0 1.0))))
+					(number "7" (effects (font (size 1.0 1.0))))
+				)
 				(pin passive line
 					(at -13.97 5.08 0)
 					(length 11.43)
-					(name "BLU" (effects (font (size 1.0 1.0))))
+					(name "BRN 5k" (effects (font (size 1.0 1.0))))
 					(number "1" (effects (font (size 1.0 1.0))))
 				)
 				(pin passive line
 					(at -13.97 -5.08 0)
 					(length 11.43)
-					(name "BRN" (effects (font (size 1.0 1.0))))
+					(name "RED" (effects (font (size 1.0 1.0))))
 					(number "2" (effects (font (size 1.0 1.0))))
 				)
 				(pin passive line
 					(at 13.97 7.62 180)
 					(length 11.43)
-					(name "WHT 16R" (effects (font (size 1.0 1.0))))
+					(name "ORG 16R" (effects (font (size 1.0 1.0))))
 					(number "3" (effects (font (size 1.0 1.0))))
 				)
 				(pin passive line
@@ -1288,12 +1317,6 @@
 					(length 11.43)
 					(name "BLK COM" (effects (font (size 1.0 1.0))))
 					(number "6" (effects (font (size 1.0 1.0))))
-				)
-				(pin passive line
-					(at 13.97 -12.7 180)
-					(length 11.43)
-					(name "ORG n/c" (effects (font (size 1.0 1.0))))
-					(number "7" (effects (font (size 1.0 1.0))))
 				)
 			)
 		)
@@ -2317,9 +2340,14 @@
 		(uuid "9391b025-ae26-5c1f-ad14-81e8d003b606")
 	)
 	(wire
-		(pts (xy 39.37 259.08) (xy 71.12 259.08))
+		(pts (xy 39.37 259.08) (xy 52.07 259.08))
 		(stroke (width 0) (type default))
-		(uuid "a9c5bb25-5533-58a2-b822-deca249694f9")
+		(uuid "11d91e27-f8f5-5408-8b3f-fa9667e6a534")
+	)
+	(wire
+		(pts (xy 62.23 259.08) (xy 71.12 259.08))
+		(stroke (width 0) (type default))
+		(uuid "774b2db9-86fd-5835-a243-9c23f7afcc62")
 	)
 	(wire
 		(pts (xy 34.29 254) (xy 36.83 254))
@@ -4321,7 +4349,7 @@
 		(uuid "117b0ae6-0ca5-51b3-b0ac-335c6163ddfd")
 	)
 	(symbol
-		(lib_id "amp:OT_125DSE")
+		(lib_id "amp:OT_OT10SE")
 		(at 292.1 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4330,17 +4358,17 @@
 		(dnp no)
 		(uuid "7968d43c-0a38-5215-831d-7231f957bd91")
 		(property "Reference" "T2" (at 292.1 127.2 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "Hammond 125DSE 5k:4/8/16" (at 292.1 158.2 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "MPS OT10SE 5k:4/8/16" (at 292.1 158.2 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 292.1 139.7 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "" (at 292.1 139.7 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 292.1 139.7 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "7" (uuid "78ce77e3-ba57-55fa-901f-42c41aba558f"))
 		(pin "1" (uuid "7c871135-db5a-53d5-b2b1-880cd6d4ad13"))
 		(pin "2" (uuid "05f467ad-57cd-579f-be29-3dd7b4f133c7"))
 		(pin "3" (uuid "150d2b7d-2b6d-5e5a-8844-3812a75f0aa2"))
 		(pin "4" (uuid "ad395469-b604-5fa4-8cf9-1380e6f8cac8"))
 		(pin "5" (uuid "d72c1823-fe76-5c8b-9550-cf16e116b227"))
 		(pin "6" (uuid "75be24ee-b55d-53c7-8a22-ab703aecb261"))
-		(pin "7" (uuid "78ce77e3-ba57-55fa-901f-42c41aba558f"))
 		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "T2") (unit 1))))
 	)
 	(label "B+1"
@@ -4431,7 +4459,7 @@
 		(pin "1" (uuid "7fdbfb02-dbb4-5f13-8359-72f6730683be"))
 		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "#PWR020") (unit 1))))
 	)
-	(no_connect (at 306.07 152.4) (uuid "6270cb12-650d-52a6-b59c-ba76524fd1f2"))
+	(no_connect (at 278.13 132.08) (uuid "7e49bd56-0102-50a3-80e4-a159367abd35"))
 	(symbol
 		(lib_id "Device:R_US")
 		(at 309.88 121.92 0)
@@ -4519,7 +4547,7 @@
 		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "F1") (unit 1))))
 	)
 	(symbol
-		(lib_id "Switch:SW_SPST")
+		(lib_id "Switch:SW_DPST_x2")
 		(at 57.15 248.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4535,6 +4563,24 @@
 		(pin "1" (uuid "552c4bb9-453b-5364-a4e9-6aaece2f93df"))
 		(pin "2" (uuid "d8036cb5-3090-5ac8-baa8-5d5708a772ad"))
 		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "SW1") (unit 1))))
+	)
+	(symbol
+		(lib_id "Switch:SW_DPST_x2")
+		(at 57.15 259.08 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cdf47069-e4d7-51e3-acdf-2b58272bb42b")
+		(property "Reference" "SW1" (at 57.15 254.88 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "POWER" (at 57.15 262.08 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 57.15 259.08 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "" (at 57.15 259.08 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 57.15 259.08 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "3" (uuid "51b99f52-97e7-59e5-98d0-15d1b058d1e0"))
+		(pin "4" (uuid "c0b2b36c-80c9-5b8b-9882-f4068b11dd48"))
+		(instances (project "amp" (path "/19ec8ed1-32c2-5629-a0bc-3b275d429a2d" (reference "SW1") (unit 2))))
 	)
 	(symbol
 		(lib_id "amp:PT_AS-05TC250")

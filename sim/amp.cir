@@ -82,8 +82,8 @@ C11  k6    0     47u
 R28  b2    s6    470
 * output transformer
 RPRI b1    op1   127
-LP   op1   a6    14
-LS   0     spk0  {14*8/5000}
+LP   op1   a6    9
+LS   0     spk0  {9*8/5000}
 KOT  LP LS 0.9995
 RSEC spk0  spk   0.44
 RSPK spk   0     8

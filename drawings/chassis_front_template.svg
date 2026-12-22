@@ -61,7 +61,7 @@
 <text x="41.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >25.8</text>
 <text x="57.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >38.1</text>
 <text x="73.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >12 (15/32")</text>
-<text x="107.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >Carling 110 toggle</text>
+<text x="107.200" y="142.300" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >DPST power toggle (match its bushing)</text>
 <rect x="20.000" y="143.400" width="148.000" height="4.200" rx="0" fill="#fff" stroke="#999" stroke-width="0.1" />
 <text x="21.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >PL1</text>
 <text x="41.200" y="146.500" font-size="2.2" fill="#111" text-anchor="start" font-weight="normal" >59.8</text>

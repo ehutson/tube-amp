@@ -105,7 +105,7 @@ def draw_board(s, mp, cols, L, mounts, tag, reg, title=None, annotate=True, nets
                 S.elko(s, pt, pb, ref, val.replace("uF", "µ"), bl, bd, plus_at_start=True, color=col, off=off)
             if annotate:
                 # reference + value beside the body, reading bottom-to-top
-                lx = pt[0] + off
+                lx = pt[0] - off            # the part runs down the page, so its local +y is page left
                 small = kind in ("r", "m") or (kind == "e" and G.BODY[ref][1] < 9) or (kind == "f" and G.BODY[ref][1] <= 6.5)
                 if kind == "r":
                     ly = (pt[1] + pb[1]) / 2 + (13.5 if n == 1 else 15.5)
@@ -265,11 +265,15 @@ def slide(s, cx, cy, ref, reg, d):
 
 
 def toggle(s, cx, cy, ref, reg):
-    s.rect(cx - 6.6, cy - 11.3, 13.2, 22.6, s.lingrad([(0, "#4a4f55"), (1, "#23272b")]), "#111", 0.25, rx=1)
-    for name, dy in (("A", -6.0), ("B", 6.0)):
-        s.rect(cx - 2.0, cy + dy - 1.3, 4.0, 2.6, "#d9b56a", "#7a6020", 0.2)
-        reg[f"{ref}.{name}"] = (cx, cy + dy)
-    dtext(s, cx, cy - 13.0, f"{ref} POWER", 2.1, "#111", weight="bold", halo="#fff")
+    """DPST power switch: left pole = live, right pole = neutral; upper lugs to T1, lower lugs from the inlet"""
+    s.rect(cx - 10, cy - 13, 20, 26, s.lingrad([(0, "#4a4f55"), (1, "#23272b")]), "#111", 0.25, rx=1)
+    s.rect(cx - 0.15, cy - 12, 0.3, 24, "#aeb4b9")      # divider between the poles
+    for pole, dx in (("L", -5.0), ("N", 5.0)):
+        for end, dy in (("OUT", -6.0), ("IN", 6.0)):
+            s.rect(cx + dx - 2.0, cy + dy - 1.3, 4.0, 2.6, "#d9b56a", "#7a6020", 0.2)
+            reg[f"{ref}.{pole}_{end}"] = (cx + dx, cy + dy)
+        s.text(cx + dx, cy + 0.7, "LIVE" if pole == "L" else "NEUT", 1.7, "#fff", weight="bold")
+    dtext(s, cx, cy + 23.5, f"{ref} POWER (DPST)", 2.1, "#111", weight="bold", halo="#fff")
 
 
 def pilot(s, cx, cy, ref, reg):
@@ -310,20 +314,22 @@ def earth_stud(s, cx, cy, reg):
     reg["EARTH"] = (cx, cy)
 
 
-def toroid(s, cx, cy, reg, r=47.0):
-    g = s.radgrad([(0.38, "#1d1d1d"), (0.45, "#b98a2e"), (0.7, "#e3c15f"), (0.93, "#b98a2e"), (1, "#6e5216")], 0.5, 0.5, 0.5)
-    s.circle(cx + 0.8, cy + 0.8, r, "#000", "none", 0, extra='opacity="0.2"')
-    s.circle(cx, cy, r, g, "#4a3708", 0.3)
-    for a in range(0, 360, 6):
-        x0, y0 = S.polar(cx, cy, r * 0.42, a)
-        x1, y1 = S.polar(cx, cy, r * 0.99, a + 4)
-        s.line(x0, y0, x1, y1, "#7d5c12", 0.18, extra='opacity="0.5"')
-    s.circle(cx, cy, r * 0.42, s.radgrad([(0, "#3b3b3b"), (1, "#151515")]), "#000", 0.25)
-    s.circle(cx, cy, 6.0, s.radgrad([(0, "#f7f8f9"), (1, "#8d959b")]), "#3d4449", 0.25)
-    s.poly([S.polar(cx, cy, 4.2, a) for a in range(0, 360, 60)], "#c5ccd1", "#3d4449", 0.2)
-    s.text(cx, cy - 26, "T1  POWER TRANSFORMER", 2.4, "#1b1400", weight="bold")
-    s.text(cx, cy + 29, "Antek AS-05TC250", 2.2, "#1b1400")
-    reg["PT"] = (cx, cy, r)
+def power_tx(s, pl, reg):
+    """underside of the covered toroid: plate outline, centre bolt, four plate bolts and the two lead holes"""
+    d = G.PT
+    cx, cy = pl(d["x"], d["y"])
+    s.rect(cx - d["plate"] / 2, cy - d["plate"] / 2, d["plate"], d["plate"], "none", "#8b949b", 0.3, dash="2 1.5", rx=4)
+    s.circle(cx, cy, d["cover"] / 2, "none", "#8b949b", 0.3, dash="2 1.5")
+    s.text(cx, cy - 14, "T1 power transformer (on top side)", 2.4, "#6a737a")
+    s.text(cx, cy - 10.5, "Antek AS-05TC250 in CA-003 cover", 2.0, "#6a737a")
+    nut(s, cx, cy, 5.5)
+    for xy in G.iron_mounts(d):
+        nut(s, *pl(*xy))
+    for k, xy in G.PT_LEADS.items():
+        x, y = pl(*xy)
+        s.circle(x, y, d["lead_hole"] / 2, "#2a2a2a", "#000", 0.2)
+        s.circle(x, y, d["lead_hole"] / 2 - 1.8, "#5b5b5b", "#000", 0.15)
+        reg[f"PT.{k}"] = (x, y)
 
 
 def can_cap(s, cx, cy, reg):

@@ -19,7 +19,8 @@ ROWS = [
     ("Tubes", "V4", 1, "6V6GT (JJ 6V6S, 14 W plate)", "AP", "JJ 6V6S", 23.79, "", "v", AP + "6v6-jj-electronic-matched-vacuum-tube"),
     ("Tubes", "V5", 1, "5Y3GT rectifier (JJ 5Y3S, directly heated)", "AP", "JJ 5Y3S", 22.79, "", "v", AP + "5y3-s-jj-electronics-rectifier-vacuum-tube"),
     ("Magnetics", "T1", 0, "Antek AS-05TC250 toroid (already owned)", "Antek", "AS-05TC250", 32.00, "owned - not in total", "v", "https://www.antekinc.com/as-05tc250-50va-250vx2-transformer/"),
-    ("Magnetics", "T2", 1, "Hammond 125DSE SE output transformer, 10 W, 70 mA", "AP", "P-T125DSE", 75.95, "", "v", AP + "transformer-hammond-universal-single-ended"),
+    ("Magnetics", "T1", 0, "Antek CA-003 cover for T1, 4.25 in dia x 2.1 in, with base plate, centre screw and nylon insulator (supplied by the builder)", "Antek", "CA-003", 0.0, "owned - not in total", "v", "https://www.antekinc.com/content/cae-xxx.pdf"),
+    ("Magnetics", "T2", 0, "MPS OT10SE HC87 SE output transformer, 5k / 7k : 4/8/16, 12 VA, 60 mA (supplied by the builder)", "MPS", "OT10SE HC87", 0.0, "owned - not in total", "v", "https://www.ebay.com/itm/158155178124"),
     ("Magnetics", "L1", 1, "Hammond 158M choke 10 H 100 mA", "AP", "Hammond 158M", 29.79, "", "v", AP + "filter-choke-hammond-open-bracket"),
     ("Chassis", "-", 1, "Hammond 1444-32 aluminium chassis 17 x 10 x 3 in", "DigiKey", "HM273-ND (1444-32)", 53.80, "", "u", "https://www.digikey.com/en/products/detail/hammond-manufacturing/1444-32/248002"),
     ("Chassis", "-", 1, "Hammond 1434-30 bottom plate 17 x 10 in", "DigiKey / Mouser", "1434-30", 15.00, "price estimated", "u", "https://www.hammfg.com/electronics/small-case/chassis/1444"),
@@ -29,7 +30,7 @@ ROWS = [
     ("Controls", "P1 P5", 2, "CTS 450 pot 1M audio, 3/8 in bushing, solid shaft", "AP", "R-VC1MA-M", 5.25, "", "v", AP + "potentiometer-cts-audio-solid-shaft"),
     ("Controls", "P2 P3", 2, "CTS 450 pot 250k audio", "AP", "R-VC250KA-M", 5.25, "", "v", AP + "potentiometer-cts-audio-solid-shaft"),
     ("Controls", "P4", 1, "CTS 450 pot 25k linear", "AP", "R-VC25KL-M", 5.25, "", "v", AP + "potentiometer-cts-linear-solid-shaft"),
-    ("Controls", "SW1", 1, "Carling 110-63 SPST toggle 3 A 250 VAC", "AP", "P-H495", 6.45, "", "v", AP + "toggle-switch-carling-spst-replacement-fender"),
+    ("Controls", "SW1", 0, "DPST toggle, mains-rated: at least 3 A at 125 VAC (supplied by the builder)", "any", "-", 0.0, "owned - not in total", "u", ""),
     ("Controls", "SW2", 1, "Carling 2M1-DP6 mini toggle DPDT ON-ON-ON", "AP", "P-H542", 5.69, "", "v", AP + "mini-toggle-switch-carling-dpdt-solder-lug-0"),
     ("Controls", "SW3", 1, "Switchcraft 11D1049X slide switch DP3T on-on-on, 3 A 125 VAC (impedance 4/8/16 ohm)", "AP", "Switchcraft 11D1049X", 15.00, "price estimated", "u", AP + "slide-switch-switchcraft-dptt-3-position"),
     ("Controls", "PL1", 1, "Fender-style pilot lamp holder", "AP", "P-L124-P", 7.89, "", "v", AP + "dial-lamp-fender-style-premium-pilot-assembly"),
@@ -98,14 +99,16 @@ HW = [
     ("Boards", "-", 3, "6-32 x 1/2 in aluminium stand-offs F-F, pack of 4 (10 used)", "AP", "S-H172", 2.55, "pack of 4", "v", AP + "standoffs-6-32-female-aluminum"),
     ("Hardware", "-", 4, "6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends)", "AP", "S-HS632-14", 0.85, "pack of 5", "v", AP + "screw-6-32-phillips-pan-head-machine-zinc"),
     ("Hardware", "-", 1, "4-40 x 3/8 in screws, pack of 5 (SW3, 2 used)", "AP", "S-HS440-38", 0.85, "pack of 5", "v", AP + "screw-4-40-phillips-pan-head-machine-zinc"),
-    ("Hardware", "-", 2, "8-32 x 1 in screws, pack of 5 (cheeks, 6 used)", "AP", "S-HS832-1", 1.45, "pack of 5", "v", AP + "screw-8-32-phillips-pan-head-machine-zinc"),
-    ("Hardware", "-", 0, "From metric kit: 12x M3 x 10 + nuts (sockets, can clamp); 5x M4 x 10 + nuts (T2, L1, earth); M4 toothed lock washer on the earth bolt", "-", "-", 0.0, "owned - not in total", "v", ""),
+    ("Hardware", "-", 2, "8-32 x 1/2 in pan-head screws, pack of 5 (cheeks, 6 used; no longer than 1/2 in)", "AP", "-", 1.45, "price approx.", "u", AP + "screw-8-32-phillips-pan-head-machine-zinc"),
+    ("Hardware", "-", 0, "From metric kit: 12x M3 x 10 + nuts (sockets, can clamp); 11x M4 x 10 + nuts and 8 extra M4 washers (4 T1 cover plate, 4 T2, 2 L1, 1 earth); M4 toothed lock washer on the earth bolt", "-", "-", 0.0, "owned - not in total", "v", ""),
     ("Hardware", "-", 1, "M3 x 8 screws + nuts for IEC inlet", "AP", "S-HS-M3-8 / S-HHN-M3", 1.65, "packs of 5", "v", AP + "screw-m3-phillips-pan-head-machine"),
     ("Hardware", "-", 1, "#8 locking solder lugs, pack of 10 (earth + grounds)", "AP", "S-H113", 1.95, "pack of 10", "v", AP + "solder-lug-6-or-8-hole-locking"),
     ("Hardware", "-", 1, "Rubber grommets 3/8 in ID for 1/2 in hole, pack of 5", "AP", "P-GROM-38", 2.85, "pack of 5", "v", AP + "grommet-rubber-chassis-holes"),
     ("Wire", "-", 1, "22 AWG 600 V PVC hook-up wire, 9 colours x 10 ft", "AP", "S-W22V9C", 14.95, "", "v", AP + "wire-22-awg-stranded-core-pvc-600v-variety-pack"),
+    ("Wire", "-", 1, "18 AWG 600 V stranded hook-up wire, about 2 m each of black, white and green (mains, safety earth, can ground, speaker)", "any", "UL1015 18 AWG", 10.00, "price approx.", "u", ""),
     ("Wire", "-", 4, "20 AWG tinned bus wire, per ft (ground bus, links)", "AP", "S-W3817", 0.65, "per ft", "v", AP + "wire-bus-20-awg-solid-tinned-copper"),
     ("Wire", "-", 1, "Single-conductor shielded cable, 2 m (RG-174 or similar) for the 6 shielded runs", "any", "RG-174/U", 6.00, "price approx.", "u", ""),
+    ("Hardware", "-", 1, "Slit nylon grommet edging for 1-1.5 mm panel, about 0.2 m (the two T1 lead holes)", "any", "-", 4.00, "price approx.", "u", ""),
     ("Wire", "-", 1, "Heat-shrink assortment, cable ties", "any", "-", 5.00, "price approx.", "u", ""),
     ("Wood", "fascia", 1, "1/8 x 4 x 24 in thin board (walnut shown; padauk / bubinga also listed)", "Ocooch Hardwoods", "184wal", 5.53, "", "v", "https://ocoochhardwoods.com/detail/?i=184wal"),
     ("Wood", "deck", 1, "1/4 x 6 x 24 in board (6 in width needed for the 114 mm deck)", "Ocooch Hardwoods", "1/4 x 6 x 24", 8.00, "6 in width price approx.", "u", "https://ocoochhardwoods.com/scroll-saw-lumber/"),
@@ -128,7 +131,7 @@ def main():
           "Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). "
           "Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; "
           "their prices are estimates and are included in the total.", "",
-          f"**Estimated total: ${total:,.0f}** (of which ${unv:,.0f} is from unverified prices), excluding the power transformer you already own, "
+          f"**Estimated total: ${total:,.0f}** (of which ${unv:,.0f} is from unverified prices), excluding the power and output transformers you already own, "
           "shipping, tax, solder and finish.", ""]
     sec = None
     for r in rows:

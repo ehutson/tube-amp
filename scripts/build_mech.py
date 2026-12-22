@@ -79,16 +79,18 @@ def top_holes():
         hs.append((name, t["x"], t["y"], geo["hole"], f"{t['type']} socket"))
         for i, sx in enumerate((-1, 1)):
             hs.append((f"{name}{'ab'[i]}", t["x"] + sx * geo["mount"] / 2, t["y"], geo["mount_hole"], "socket screw M3 x 10 (mark from socket)"))
-    for nm, d, what in (("T2", G.OT, "T2 bolt M4 x 10"), ("L1", G.CHOKE, "choke bolt M4 x 10")):
-        for i, sx in enumerate((-1, 1)):
-            hs.append((f"{nm}{'ab'[i]}", d["x"] + sx * d["mount"] / 2, d["y"], d["hole"], what))
-    hs.append(("T1", G.PT["x"], G.PT["y"], G.PT["bolt_hole"], "toroid bolt, supplied kit (match it)"))
+    for nm, d, what in (("T1", G.PT, "CA-003 plate, bolt M4 x 10 (mark from plate)"), ("T2", G.OT, "T2 foot, bolt M4 x 10 (mark from T2)"), ("L1", G.CHOKE, "choke bolt M4 x 10")):
+        for i, (x, y) in enumerate(G.iron_mounts(d)):
+            hs.append((f"{nm}{'abcd'[i]}", x, y, d["hole"], what))
+    hs.append(("T1", G.PT["x"], G.PT["y"], G.PT["bolt_hole"], "T1 centre screw (match the cover kit's)"))
+    for k, what in (("PRI", "G4"), ("SEC", "G5")):
+        hs.append((what, *G.PT_LEADS[k], G.PT["lead_hole"], "T1 " + {"PRI": "mains", "SEC": "secondary"}[k] + " leads, under the plate slot"))
     hs.append(("CAN", G.CAN["x"], G.CAN["y"], G.CAN["hole"], "can capacitor (check against the can)"))
     for i, sx in enumerate((-1, 1)):
         hs.append((f"CAN{'ab'[i]}", G.CAN["x"] + sx * G.CAN["clamp"] / 2, G.CAN["y"], G.CAN["clamp_hole"], "can clamp screw M3 x 10 (mark from clamp)"))
     gh = 12.7
     for k, (x, y) in G.GROMMETS.items():
-        hs.append(({"OT_PRI": "G1", "OT_SEC": "G2", "CHOKE": "G3"}[k], x, y, gh, "grommet: " + {"OT_PRI": "T2 primary leads", "OT_SEC": "T2 secondary leads", "CHOKE": "L1 leads"}[k]))
+        hs.append(({"OT_PRI": "G1", "OT_SEC": "G2", "CHOKE": "G3"}[k], x, y, gh, "grommet: " + {"OT_PRI": "T2 primary, under T2", "OT_SEC": "T2 secondary, under T2", "CHOKE": "L1 leads, under L1"}[k]))
     for i, (u, v) in enumerate(G.MAIN_MOUNTS):
         hs.append((f"M{i+1}", G.MAIN_ORIGIN[0] + u, G.MAIN_ORIGIN[1] + v, G.MOUNT_DRILL, "main board stand-off 6-32 x 1/4"))
     for i, (u, v) in enumerate(G.POWER_MOUNTS):
@@ -116,12 +118,14 @@ def top_template(path):
     # outlines of parts (reference only)
     for d, nm in ((G.OT, "T2 OUTPUT TRANSFORMER"), (G.CHOKE, "L1 CHOKE")):
         cx, cy = P(d["x"], d["y"])
-        s.rect(cx - d["overall"] / 2, cy - 9, d["overall"], 18, "none", "#888", 0.15, dash="2 1")
+        if "overall" in d:
+            s.rect(cx - d["overall"] / 2, cy - 9, d["overall"], 18, "none", "#888", 0.15, dash="2 1")
         s.rect(cx - d["core_w"] / 2, cy - d["depth"] / 2, d["core_w"], d["depth"], "none", "#888", 0.15, dash="2 1")
-        s.text(cx, cy + d["depth"] / 2 - 2, nm, 2.0, "#888")
+        s.text(cx, cy - 4, nm, 2.0, "#888")
     cx, cy = P(G.PT["x"], G.PT["y"])
-    s.circle(cx, cy, G.PT["dia"] / 2, "none", "#888", 0.15, dash="2 1")
-    s.text(cx, cy + 12, "T1 toroid (underneath)", 2.0, "#888")
+    s.rect(cx - G.PT["plate"] / 2, cy - G.PT["plate"] / 2, G.PT["plate"], G.PT["plate"], "none", "#888", 0.15, dash="2 1", rx=5)
+    s.circle(cx, cy, G.PT["cover"] / 2, "none", "#888", 0.15, dash="2 1")
+    s.text(cx, cy + 12, "T1 in CA-003 cover", 2.0, "#888")
     rows = []
     for name, xb, y, d, what in top_holes():
         x, yy = P(xb, y)
@@ -182,7 +186,7 @@ def wall_template(path, which):
         if d.get("label"):
             s.text(x, y + d["hole"] / 2 + 5.5, d["label"], 2.2, "#555")
         note = {"pot": "CTS 450 pot", "jack": "Switchcraft jack" + ("" if front else " in S1029 shoulder washer"),
-                "mini": "Carling 2M1 mini toggle", "pilot": "Fender-style pilot lamp", "toggle": "Carling 110 toggle",
+                "mini": "Carling 2M1 mini toggle", "pilot": "Fender-style pilot lamp", "toggle": "DPST power toggle (match its bushing)",
                 "fuse": "Schurter FEF fuse holder (12.7 with 12.0 flat)", "earth": "safety-earth bolt M4 x 10 + toothed washer"}[d["kind"]]
         rows.append((ref, f"{xv:.1f}", f"{G.ZC:.1f}", drill(d["hole"]), note))
     rows.sort(key=lambda r: float(r[1].split()[0]))
@@ -204,7 +208,7 @@ def end_template(path):
     ox, oy = m, m + 22
     title(s, m, 9, "END WALLS (both) - CHEEK SCREW HOLES  1:1",
           ["254.0 x 76.2 mm, seen from outside.  The pattern is symmetrical front-to-back, so it serves both ends.",
-           "Clearance holes 4.4 mm (11/64 in) for 8-32 x 1 in machine screws that pull the wood cheeks against the chassis (brass inserts in the wood)."])
+           "Clearance holes 4.4 mm (11/64 in) for 8-32 x 1/2 in machine screws that pull the wood cheeks against the chassis (brass inserts in the wood)."])
     s.rect(ox, oy, G.D, G.H, "#f4f5f6", "#000", 0.35)
     for i, (y, z) in enumerate(G.CHEEK_SCREWS):
         hole(s, ox + y, oy + z, 4.4, f"E{i+1}  X {y:.0f} / Z {z:.0f}")
@@ -324,7 +328,7 @@ def wood_parts(path):
     # --- cheeks
     oy3 = oy2 + G.DECK_D + 30
     s.text(ox, oy3 - 3, f"C. SIDE CHEEKS (2 off, mirror pair)  {G.CHEEK_L:.0f} x {G.CHEEK_H:.0f} x 19 mm (3/4 in) - INSIDE face shown.  "
-           "Drill 6.4 mm (1/4 in) x 12 mm (1/2 in) deep for E-Z LOK 400-008 #8-32 brass inserts (8-32 x 1 in screws).", 2.9, "#111", anchor="start", weight="bold")
+           "Drill 6.4 mm (1/4 in) x 12 mm (1/2 in) deep for E-Z LOK 400-008 #8-32 brass inserts (8-32 x 1/2 in screws).", 2.9, "#111", anchor="start", weight="bold")
     s.rect(ox, oy3, G.CHEEK_L, G.CHEEK_H, "#f3e6d3", "#000", 0.35, rx=6)
     fx, tz = 8.0, G.DECK_T + 8.0     # chassis front face / top plate relative to the cheek's front / top edges
     s.rect(ox + fx, oy3 + tz, G.D, G.H + 1.3, "none", "#888", 0.15, dash="2 1")
@@ -371,8 +375,13 @@ def top_view(path):
     wood(s, ox, oy + G.D - G.DECK_D, G.W, G.DECK_D + G.FASCIA_T, seed=3)
     for xx, sd in ((ox - ch, 5), (ox + G.W, 7)):
         wood(s, xx, oy - 8, ch, G.CHEEK_L, seed=sd, vertical=True, rx=3)
-    # iron
-    for d, nm in ((G.OT, "T2 125DSE"), (G.CHOKE, "L1 158M")):
+    # iron (the lead holes are hidden underneath)
+    cx, cy = P(G.OT["x"], G.OT["y"])
+    ow, od = G.OT["core_w"], G.OT["depth"]
+    s.rect(cx - ow / 2, cy - od / 2, ow, od, s.lingrad([(0, "#c9ced2"), (0.5, "#eef0f2"), (1, "#a4abb1")]), "#4c545a", 0.3, rx=5)
+    s.rect(cx - ow / 2, cy - 12.7, ow, 25.4, s.lingrad([(0, "#3a3e43"), (0.5, "#565b61"), (1, "#24272a")], 0, 0, 1, 0), "#111", 0.3)
+    s.text(cx, cy + 1, "T2 OT10SE", 2.8, "#e8e8e8", weight="bold")
+    for d, nm in ((G.CHOKE, "L1 158M"),):
         cx, cy = P(d["x"], d["y"])
         s.rect(cx - d["overall"] / 2, cy - 8, d["overall"], 16, "#2c2f33", "#111", 0.3, rx=7)
         for sx in (-1, 1):
@@ -390,10 +399,12 @@ def top_view(path):
     s.text(cx, cy + 1, "C14-17", 2.6, "#fff", weight="bold")
     # toroid bolt
     cx, cy = P(G.PT["x"], G.PT["y"])
-    s.circle(cx, cy, 5.5, s.radgrad([(0, "#fff"), (1, "#8d959b")]), "#333", 0.25)
-    s.poly([S.polar(cx, cy, 2.6, a) for a in range(0, 360, 60)], "#59626a", "#222", 0.15)
-    s.circle(cx, cy, G.PT["dia"] / 2, "none", "#7b848c", 0.15, dash="2 1.5")
-    s.text(cx, cy + 12, "T1 toroid underneath", 2.2, "#6a737a")
+    s.rect(cx - G.PT["plate"] / 2, cy - G.PT["plate"] / 2, G.PT["plate"], G.PT["plate"], "#26282a", "#000", 0.3, rx=6)
+    for xb, y in G.iron_mounts(G.PT):
+        s.circle(*P(xb, y), 3.4, s.radgrad([(0, "#fff"), (1, "#8d959b")]), "#333", 0.2)
+    s.circle(cx, cy, G.PT["cover"] / 2, s.radgrad([(0, "#6a6e72"), (0.75, "#2e3134"), (1, "#151617")], 0.4, 0.35, 0.75), "#000", 0.3)
+    s.poly([S.polar(cx, cy, 5.5, a) for a in range(0, 360, 60)], "#1a1b1c", "#000", 0.2)
+    s.text(cx, cy + 14, "T1 (CA-003)", 2.8, "#d8d8d8", weight="bold")
     # tubes
     for name, t in G.TUBES.items():
         cx, cy = P(t["x"], t["y"])
@@ -405,11 +416,6 @@ def top_view(path):
             s.circle(cx + sx * geo["mount"] / 2, cy, 1.7, "#eee", "#333", 0.2)
         glass(s, cx, cy, r)
         s.text(cx, cy + r + 5, f"{name} {t['type']}", 2.6, "#222", weight="bold", halo="#dfe2e5")
-    # grommets
-    for k, (x, y) in G.GROMMETS.items():
-        cx, cy = P(x, y)
-        s.circle(cx, cy, 7.2, "#222", "#000", 0.2)
-        s.circle(cx, cy, 3.8, "#555", "#000", 0.15)
     # knobs seen from above
     for ref, d in G.FRONT.items():
         cx = ox + (G.W - d["x"])
@@ -438,9 +444,12 @@ def front_view(path):
     for d, col in ((G.OT, "#2c2f33"), (G.CHOKE, "#2c2f33")):
         cx = ox + (G.W - d["x"])
         s.rect(cx - d["core_w"] / 2, deck_y - d["height"], d["core_w"], d["height"], s.lingrad([(0, "#4a4f55"), (1, "#1f2225")]), "#111", 0.3, rx=2)
-        s.rect(cx - d["overall"] / 2, deck_y - 3, d["overall"], 3, "#2c2f33", "#111", 0.2)
+        s.rect(cx - d.get("overall", d["core_w"]) / 2, deck_y - 3, d.get("overall", d["core_w"]), 3, "#2c2f33", "#111", 0.2)
     cx = ox + (G.W - G.CAN["x"])
     s.rect(cx - 20, deck_y - 50, 40, 50, s.lingrad([(0, "#173a6b"), (0.4, "#4c86d0"), (1, "#173a6b")], 0, 0, 1, 0), "#0f2748", 0.3, rx=3)
+    cx, cr = ox + (G.W - G.PT["x"]), G.PT["cover"] / 2
+    s.rect(cx - cr, deck_y - G.PT["cover_h"], 2 * cr, G.PT["cover_h"], s.lingrad([(0, "#151617"), (0.35, "#5a5e62"), (1, "#151617")], 0, 0, 1, 0), "#000", 0.3, rx=8)
+    s.rect(cx - 5, deck_y - G.PT["cover_h"] - 8, 10, 8, "#1a1b1c", "#000", 0.2, rx=2)
     # tubes
     for name, t in G.TUBES.items():
         cx = ox + (G.W - t["x"])
@@ -457,7 +466,7 @@ def front_view(path):
         pw = w_ * 0.55
         s.rect(cx - pw / 2, deck_y - base - h_ * 0.62, pw, h_ * 0.45, s.lingrad([(0, "#6d7377"), (0.5, "#a4abb0"), (1, "#5c6165")], 0, 0, 1, 0), "#3c4043", 0.2, rx=1.5, extra='opacity="0.9"')
         s.rect(cx - 1.2, deck_y - base - h_ * 0.5, 2.4, h_ * 0.3, "#ff9a3c", "none", 0, extra='opacity="0.8"')
-        s.text(cx, deck_y - h_ - 6, name, 2.6, "#333", weight="bold")
+        s.text(cx, deck_y - max(h_, G.OT["height"]) - 6, name, 2.6, "#333", weight="bold")
     # chassis hidden behind fascia; fascia + deck edge + cheeks
     fas_h = G.H + 1.3 + G.DECK_T
     wood(s, ox, deck_y - G.DECK_T, G.W, fas_h, seed=11)
@@ -486,9 +495,9 @@ def front_view(path):
             s.text(cx, zc + 24, d["label"], 3.0, "#f1e3c8", weight="bold")
     if True:
         cx = ox + (G.W - G.FRONT["SW2"]["x"])
-        s.text(cx - 9, zc - 6.5, "LO", 1.9, "#f1e3c8", weight="bold")
+        s.text(cx - 9, zc - 6.5, "HI", 1.9, "#f1e3c8", weight="bold")
         s.text(cx - 9, zc + 0.8, "MID", 1.9, "#f1e3c8", weight="bold")
-        s.text(cx - 9, zc + 8.0, "HI", 1.9, "#f1e3c8", weight="bold")
+        s.text(cx - 9, zc + 8.0, "LO", 1.9, "#f1e3c8", weight="bold")
     # feet
     for xx in (ox + 30, ox + G.W - 30):
         s.rect(xx - 8, deck_y + G.H + 1.3, 16, 12.7, "#1c1c1c", "#000", 0.2, rx=2)

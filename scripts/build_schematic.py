@@ -28,7 +28,7 @@ def build():
     # ---------------- symbol library ------------------------------------------------
     for lib, name in (("Device", "R_US"), ("Device", "C"), ("Device", "C_Polarized_US"), ("Device", "R_Potentiometer_US"),
                       ("Device", "L_Iron"), ("Device", "Fuse"), ("Device", "Lamp"),
-                      ("Connector_Audio", "AudioJack2"), ("Connector_Audio", "AudioJack2_SwitchT"), ("Switch", "SW_SPST"),
+                      ("Connector_Audio", "AudioJack2"), ("Connector_Audio", "AudioJack2_SwitchT"), ("Switch", "SW_DPST_x2"),
                       ("Switch", "SW_DPDT_x2"), ("Connector", "IEC_60320_C14_Receptacle"),
                       ("power", "GND"), ("power", "Earth"), ("power", "PWR_FLAG")):
         s.add_lib(K.fetch(lib, name), libname=lib)
@@ -50,9 +50,12 @@ def build():
         [("6", "YEL 250V", 12.7), ("8", "WHT 0", 7.62)], [("9", "YEL 0", 2.54), ("7", "WHT 250V", -2.54)],
         [("10", "BRN 6.3V", -7.62), ("11", "BRN 6.3V", -12.7)], [("13", "BLU 0", -17.78), ("14", "ORG 5V", -22.86), ("12", "GRN 6.3V", -27.94)]],
         17.78, "Antek AS-05TC250"))
-    s.add_lib(K.transformer("OT_125DSE", "T", [[("1", "BLU", 5.08), ("2", "BRN", -5.08)]], [
-        [("3", "WHT 16R", 7.62), ("4", "YEL 8R", 2.54), ("5", "GRN 4R", -2.54), ("6", "BLK COM", -7.62)], [("7", "ORG n/c", -12.7)]],
-        13.97, "Hammond 125DSE 5k"))
+    ot = K.transformer("OT_OT10SE", "T", [[("7", "BLU 7k n/c", 7.62), ("1", "BRN 5k", 5.08), ("2", "RED", -5.08)]], [
+        [("3", "ORG 16R", 7.62), ("4", "YEL 8R", 2.54), ("5", "GRN 4R", -2.54), ("6", "BLK COM", -7.62)]],
+        13.97, "MPS OT10SE 5k")
+    # phase dots from the maker's drawing (RED and BLK): BRN on the plate puts YEL in phase with it, as the feedback needs
+    ot[-2] += [K.circle(-1.27, -6.35, 0.4, fill="outline"), K.circle(1.27, -8.89, 0.4, fill="outline")]
+    s.add_lib(ot)
     # Switchcraft 11D1049X slide switch drawn as the single-pole selector it is wired as (A2 is linked to B3)
     s.add_lib(K.fetch("Switch", "SW_SP3T", "SW_SP3T_11D1049X", pin_map={"1": "B4", "2": "B2", "4": "A1", "3": "A2"}))
 
@@ -262,7 +265,7 @@ def build():
     s.wire(v4["4"], r28a)
     s.wire(r28b, (270.51, 149.86), (270.51, 157.48))
     s.label("B+2", (270.51, 157.48), 270)
-    t2 = s.place("OT_125DSE", "T2", "Hammond 125DSE 5k:4/8/16", 292.1, 139.7, 0, ref_at=(0, -12.5, "center"), val_at=(0, 18.5, "center"))
+    t2 = s.place("OT_OT10SE", "T2", "MPS OT10SE 5k:4/8/16", 292.1, 139.7, 0, ref_at=(0, -12.5, "center"), val_at=(0, 18.5, "center"))
     s.wire(v4["3"], (248.92, 134.62), t2["1"])
     s.wire(t2["2"], (275.59, 144.78), (275.59, 157.48))
     s.label("B+1", (275.59, 157.48), 270)
@@ -297,7 +300,9 @@ def build():
     YR = 236.22
     j7 = s.place("IEC_60320_C14_Receptacle", "J7", "IEC C14", 25.4, 254.0, 0, ref_at=(0, -9.6, "center"), val_at=(0, 10.6, "center"))
     f1 = s.place("Fuse", "F1", "T1A", 43.18, 248.92, 90, ref_at=(0, -2.6, "center"), val_at=(0, 3.4, "center"))
-    sw1 = s.place("SW_SPST", "SW1", "POWER", 57.15, 248.92, 0, ref_at=(0, -4.2, "center"), val_at=(0, 3.0, "center"))
+    # SW1 is a DPST: one pole in the live, the other in the neutral
+    sw1 = s.place("SW_DPST_x2", "SW1", "POWER", 57.15, 248.92, 0, unit=1, ref_at=(0, -4.2, "center"), val_at=(0, 3.0, "center"))
+    sw1n = s.place("SW_DPST_x2", "SW1", "POWER", 57.15, 259.08, 0, unit=2, ref_at=(0, -4.2, "center"), val_at=(0, 3.0, "center"))
     t1 = s.place("PT_AS-05TC250", "T1", "Antek AS-05TC250", 88.9, 254.0, 0, ref_at=(-14, -17.2, "center"), val_at=(1, -17.2, "center"))
     s.wire(j7["L"], (36.83, 248.92), f1["1"])
     s.place("PWR_FLAG", "#FLG03", "PWR_FLAG", 36.83, 248.92, hide_val=True)     # IEC L / N pins are power inputs
@@ -306,7 +311,8 @@ def build():
     s.wire(sw1["2"], t1["1"])
     s.wire((68.58, 248.92), (68.58, 269.24), t1["2"])
     s.wire(t1["3"], t1["4"])
-    s.wire(j7["N"], (39.37, 259.08), (71.12, 259.08))
+    s.wire(j7["N"], (39.37, 259.08), sw1n["3"])
+    s.wire(sw1n["4"], (71.12, 259.08))
     s.wire(j7["PE"], (36.83, 254.0), (36.83, 274.32), t1["5"])
     s.wire((45.72, 274.32), (45.72, 276.86))
     s.place("Earth", "#PWR901", "Earth", 45.72, 276.86, hide_val=True)

@@ -2,7 +2,7 @@
 
 Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.amplifiedparts.com) (same SKUs as Antique Electronic Supply). Lines marked *no* under *Verified* carry a manufacturer part number taken from a datasheet or search snippet; their prices are estimates and are included in the total.
 
-**Estimated total: $652** (of which $142 is from unverified prices), excluding the power transformer you already own, shipping, tax, solder and finish.
+**Estimated total: $583** (of which $159 is from unverified prices), excluding the power and output transformers you already own, shipping, tax, solder and finish.
 
 
 ## Tubes
@@ -18,7 +18,8 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
 |---|---|---|---|---|---|---|---|
 | T1 | 0 | Antek AS-05TC250 toroid (already owned) | Antek | [AS-05TC250](https://www.antekinc.com/as-05tc250-50va-250vx2-transformer/) | 32.00 | owned - not in total | yes |
-| T2 | 1 | Hammond 125DSE SE output transformer, 10 W, 70 mA | AP | [P-T125DSE](https://www.amplifiedparts.com/products/transformer-hammond-universal-single-ended) | 75.95 |  | yes |
+| T1 | 0 | Antek CA-003 cover for T1, 4.25 in dia x 2.1 in, with base plate, centre screw and nylon insulator (supplied by the builder) | Antek | [CA-003](https://www.antekinc.com/content/cae-xxx.pdf) | 0.00 | owned - not in total | yes |
+| T2 | 0 | MPS OT10SE HC87 SE output transformer, 5k / 7k : 4/8/16, 12 VA, 60 mA (supplied by the builder) | MPS | [OT10SE HC87](https://www.ebay.com/itm/158155178124) | 0.00 | owned - not in total | yes |
 | L1 | 1 | Hammond 158M choke 10 H 100 mA | AP | [Hammond 158M](https://www.amplifiedparts.com/products/filter-choke-hammond-open-bracket) | 29.79 |  | yes |
 
 ## Chassis
@@ -43,7 +44,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | P1 P5 | 2 | CTS 450 pot 1M audio, 3/8 in bushing, solid shaft | AP | [R-VC1MA-M](https://www.amplifiedparts.com/products/potentiometer-cts-audio-solid-shaft) | 5.25 |  | yes |
 | P2 P3 | 2 | CTS 450 pot 250k audio | AP | [R-VC250KA-M](https://www.amplifiedparts.com/products/potentiometer-cts-audio-solid-shaft) | 5.25 |  | yes |
 | P4 | 1 | CTS 450 pot 25k linear | AP | [R-VC25KL-M](https://www.amplifiedparts.com/products/potentiometer-cts-linear-solid-shaft) | 5.25 |  | yes |
-| SW1 | 1 | Carling 110-63 SPST toggle 3 A 250 VAC | AP | [P-H495](https://www.amplifiedparts.com/products/toggle-switch-carling-spst-replacement-fender) | 6.45 |  | yes |
+| SW1 | 0 | DPST toggle, mains-rated: at least 3 A at 125 VAC (supplied by the builder) | any | - | 0.00 | owned - not in total | no |
 | SW2 | 1 | Carling 2M1-DP6 mini toggle DPDT ON-ON-ON | AP | [P-H542](https://www.amplifiedparts.com/products/mini-toggle-switch-carling-dpdt-solder-lug-0) | 5.69 |  | yes |
 | SW3 | 1 | Switchcraft 11D1049X slide switch DP3T on-on-on, 3 A 125 VAC (impedance 4/8/16 ohm) | AP | [Switchcraft 11D1049X](https://www.amplifiedparts.com/products/slide-switch-switchcraft-dptt-3-position) | 15.00 | price estimated | no |
 | PL1 | 1 | Fender-style pilot lamp holder | AP | [P-L124-P](https://www.amplifiedparts.com/products/dial-lamp-fender-style-premium-pilot-assembly) | 7.89 |  | yes |
@@ -135,8 +136,8 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 |---|---|---|---|---|---|---|---|
 | - | 4 | 6-32 x 1/4 in pan-head screws, pack of 5 (20 used: stand-offs both ends) | AP | [S-HS632-14](https://www.amplifiedparts.com/products/screw-6-32-phillips-pan-head-machine-zinc) | 0.85 | pack of 5 | yes |
 | - | 1 | 4-40 x 3/8 in screws, pack of 5 (SW3, 2 used) | AP | [S-HS440-38](https://www.amplifiedparts.com/products/screw-4-40-phillips-pan-head-machine-zinc) | 0.85 | pack of 5 | yes |
-| - | 2 | 8-32 x 1 in screws, pack of 5 (cheeks, 6 used) | AP | [S-HS832-1](https://www.amplifiedparts.com/products/screw-8-32-phillips-pan-head-machine-zinc) | 1.45 | pack of 5 | yes |
-| - | 0 | From metric kit: 12x M3 x 10 + nuts (sockets, can clamp); 5x M4 x 10 + nuts (T2, L1, earth); M4 toothed lock washer on the earth bolt | - | - | 0.00 | owned - not in total | yes |
+| - | 2 | 8-32 x 1/2 in pan-head screws, pack of 5 (cheeks, 6 used; no longer than 1/2 in) | AP | [-](https://www.amplifiedparts.com/products/screw-8-32-phillips-pan-head-machine-zinc) | 1.45 | price approx. | no |
+| - | 0 | From metric kit: 12x M3 x 10 + nuts (sockets, can clamp); 11x M4 x 10 + nuts and 8 extra M4 washers (4 T1 cover plate, 4 T2, 2 L1, 1 earth); M4 toothed lock washer on the earth bolt | - | - | 0.00 | owned - not in total | yes |
 | - | 1 | M3 x 8 screws + nuts for IEC inlet | AP | [S-HS-M3-8 / S-HHN-M3](https://www.amplifiedparts.com/products/screw-m3-phillips-pan-head-machine) | 1.65 | packs of 5 | yes |
 | - | 1 | #8 locking solder lugs, pack of 10 (earth + grounds) | AP | [S-H113](https://www.amplifiedparts.com/products/solder-lug-6-or-8-hole-locking) | 1.95 | pack of 10 | yes |
 | - | 1 | Rubber grommets 3/8 in ID for 1/2 in hole, pack of 5 | AP | [P-GROM-38](https://www.amplifiedparts.com/products/grommet-rubber-chassis-holes) | 2.85 | pack of 5 | yes |
@@ -146,8 +147,20 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
 |---|---|---|---|---|---|---|---|
 | - | 1 | 22 AWG 600 V PVC hook-up wire, 9 colours x 10 ft | AP | [S-W22V9C](https://www.amplifiedparts.com/products/wire-22-awg-stranded-core-pvc-600v-variety-pack) | 14.95 |  | yes |
+| - | 1 | 18 AWG 600 V stranded hook-up wire, about 2 m each of black, white and green (mains, safety earth, can ground, speaker) | any | UL1015 18 AWG | 10.00 | price approx. | no |
 | - | 4 | 20 AWG tinned bus wire, per ft (ground bus, links) | AP | [S-W3817](https://www.amplifiedparts.com/products/wire-bus-20-awg-solid-tinned-copper) | 0.65 | per ft | yes |
 | - | 1 | Single-conductor shielded cable, 2 m (RG-174 or similar) for the 6 shielded runs | any | RG-174/U | 6.00 | price approx. | no |
+
+## Hardware
+
+| Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
+|---|---|---|---|---|---|---|---|
+| - | 1 | Slit nylon grommet edging for 1-1.5 mm panel, about 0.2 m (the two T1 lead holes) | any | - | 4.00 | price approx. | no |
+
+## Wire
+
+| Refs | Buy | Description | Vendor | SKU / MPN | Unit $ | Note | Verified |
+|---|---|---|---|---|---|---|---|
 | - | 1 | Heat-shrink assortment, cable ties | any | - | 5.00 | price approx. | no |
 
 ## Wood
@@ -231,7 +244,7 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | P3 | 250k audio | | BASS | front panel |
 | P4 | 25k linear | | MIDDLE | front panel |
 | P5 | 1M audio | | MASTER | front panel |
-| SW1 | SPST toggle 3 A 250 VAC | | POWER | front panel |
+| SW1 | DPST toggle, at least 3 A 125 VAC | | POWER | front panel |
 | SW2 | DPDT ON-ON-ON mini toggle | | SHIFT (HI / MID / LO) | front panel |
 | SW3 | Slide switch DP3T on-on-on, 3 A 125 VAC | | SPEAKER IMPEDANCE 4 / 8 / 16 ohm | rear panel |
 | PL1 | 6.3 V #47 jewel lamp | | Pilot | front panel |
@@ -242,8 +255,8 @@ Prices and stock read on 2026-11-10. **AP** = [amplifiedparts.com](https://www.a
 | J5 | 1/4 in mono | | SPEAKER (parallel with J4) | rear panel (insulated) |
 | F1 | T 1 A 250 V 5x20 | | Mains fuse (in IEC inlet) | rear panel |
 | F2 | T 250 mA 250 V 5x20 | | HT fuse (rectifier centre tap) | rear panel |
-| T1 | Antek AS-05TC250 | | Power transformer | inside, on top plate |
-| T2 | Hammond 125DSE | | Output transformer 5k : 4/8/16 | top deck |
+| T1 | Antek AS-05TC250 | | Power transformer | top deck, in CA-003 cover |
+| T2 | MPS OT10SE HC87 | | Output transformer, 5k tap : 4/8/16 | top deck |
 | L1 | Hammond 158M 10 H 100 mA | | Filter choke | top deck |
 | V1 | 12AX7 / ECC83 | | Input + drive 1 | top deck |
 | V2 | 12AX7 / ECC83 | | Drive 2 / tone-stack driver + FX send follower | top deck |

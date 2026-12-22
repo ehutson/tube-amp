@@ -28,11 +28,11 @@ CHEEK_SCREWS = [(30.0, 58.0), (127.0, 58.0), (224.0, 58.0)]   # (y, z) on each e
 # ---- tubes (xb, y) ----------------------------------------------------------
 TUBE_Y = 152.0
 TUBES = {
-    "V1": dict(x=48.0, y=TUBE_Y, kind="noval", type="12AX7", gap=180.0),
-    "V2": dict(x=110.0, y=TUBE_Y, kind="noval", type="12AX7", gap=180.0),
-    "V3": dict(x=172.0, y=TUBE_Y, kind="noval", type="12AX7", gap=180.0),
-    "V4": dict(x=248.0, y=TUBE_Y, kind="octal", type="6V6GT", gap=270.0),
-    "V5": dict(x=318.0, y=TUBE_Y, kind="octal", type="5Y3GT", gap=157.5),
+    "V1": dict(x=44.0, y=TUBE_Y, kind="noval", type="12AX7", gap=180.0),
+    "V2": dict(x=98.0, y=TUBE_Y, kind="noval", type="12AX7", gap=180.0),
+    "V3": dict(x=152.0, y=TUBE_Y, kind="noval", type="12AX7", gap=180.0),
+    "V4": dict(x=222.0, y=TUBE_Y, kind="octal", type="6V6GT", gap=270.0),
+    "V5": dict(x=288.0, y=TUBE_Y, kind="octal", type="5Y3GT", gap=157.5),
 }
 NOVAL = dict(hole=19.05, pin_r=5.95, lug_r=9.0, mount=28.0, mount_hole=3.5, body=22.5)
 OCTAL = dict(hole=30.2, pin_r=8.73, lug_r=13.0, mount=40.0, mount_hole=3.5, body=34.0)
@@ -56,17 +56,31 @@ def pin_xy(tube, n, r=None):
 
 
 # ---- iron and can on the deck (xb, y = centre) ------------------------------
-OT = dict(x=151.0, y=220.0, core_w=68.8, depth=55.9, height=66.8, mount=90.4, overall=101.6, hole=4.8,
-          name="Hammond 125DSE")
-CHOKE = dict(x=262.0, y=215.0, core_w=57.0, depth=47.9, height=50.7, mount=71.4, overall=82.6, hole=4.8,
+# T2: 4 feet, 2.12 in (across) x 1.75 in (front-back); one bundle of leads leaves the middle of each cover, between its two feet
+OT = dict(x=142.0, y=215.0, core_w=63.5, depth=63.5, height=57.2, mount=53.8, mount_y=44.5, hole=4.8,
+          name="MPS OT10SE HC87")
+CHOKE = dict(x=250.0, y=215.0, core_w=57.0, depth=47.9, height=50.7, mount=71.4, overall=82.6, hole=4.8,
              name="Hammond 158M")
-PT = dict(x=374.0, y=190.0, dia=94.0, height=40.6, bolt_hole=6.5, name="Antek AS-05TC250")
+# T1 stands on the deck in an Antek CA-003 cover: 4.25 in dia x 2.1 in high on a 4.3 in square plate, four 0.2 in holes 3.5 in apart.
+# The plate has two opposite curved lead slots, 43 to 49.5 mm from the centre (scaled from Antek's drawing, not dimensioned there);
+# lead holes centred lead_r from the middle open fully under a slot and stay hidden by the plate.
+PT = dict(x=371.2, y=193.4, dia=94.0, height=40.6, bolt_hole=6.5, cover=108.0, cover_h=53.3, plate=109.2, mount=88.9, mount_y=88.9,
+          hole=4.8, lead_r=42.0, lead_hole=19.05, name="Antek AS-05TC250 in CA-003 cover")
+PT_LEADS = {"PRI": (PT["x"] + PT["lead_r"], PT["y"]), "SEC": (PT["x"] - PT["lead_r"], PT["y"])}      # mains side next to the end wall
 CAN = dict(x=45.0, y=212.0, dia=40.0, height=50.0, hole=41.3, clamp=50.8, clamp_hole=4.0,
            name="JJ 40/20/20/20 uF 500 V")
-GROMMETS = {  # 3/8 in holes with rubber grommets for flying leads
-    "OT_PRI": (206.0, 201.0), "OT_SEC": (200.0, 241.0), "CHOKE": (262.0, 181.0),
+CHOKE_LEAD = 18.0     # both 158M leads leave the same coil side, about this far in front of the bolt line
+GROMMETS = {  # 1/2 in holes with rubber grommets, straight below the lead exits (primary at the front, secondary at the rear)
+    "OT_PRI": (OT["x"], OT["y"] - OT["mount_y"] / 2), "OT_SEC": (OT["x"], OT["y"] + OT["mount_y"] / 2),
+    "CHOKE": (CHOKE["x"], CHOKE["y"] - CHOKE_LEAD),
 }
 GROMMET_HOLE = 12.7
+
+
+def iron_mounts(d):
+    """bolt centres (xb, y) of a transformer or choke: two ears, or four feet if it has a mount_y"""
+    ys = (-d["mount_y"] / 2, d["mount_y"] / 2) if "mount_y" in d else (0.0,)
+    return [(d["x"] + sx * d["mount"] / 2, d["y"] + dy) for dy in ys for sx in (-1, 1)]
 
 # ---- front wall (xb, z) -----------------------------------------------------
 FRONT = {

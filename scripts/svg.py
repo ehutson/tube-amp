@@ -135,12 +135,12 @@ def _axial_frame(s, p1, p2):
     return L, ang
 
 
-def _label(s, L, ang, txt, size, fill="#111", dy=0.0, halo=None):
-    # keep text upright
+def _label(s, L, ang, txt, size, fill="#111", dy=0.0, halo=None, off=0.0):
+    # keep text upright; off = the body's sideways offset, which the flip must not mirror
     flip = ang > 90.01 or ang < -90.01 or abs(ang - 90) < 0.01
     if flip:
         s.add(f'<g transform="rotate(180 {L/2:.3f} 0)">')
-    s.text(L / 2, dy + size * 0.36, txt, size, fill, weight="bold", halo=halo)
+    s.text(L / 2, dy + (-off if flip else off) + size * 0.36, txt, size, fill, weight="bold", halo=halo)
     if flip:
         s.add("</g>")
 
@@ -193,9 +193,9 @@ def film_cap(s, p1, p2, ref, val, bl=18.0, bd=8.0, color=("#f3c623", "#ffe680", 
     s.rect(x0, off - bd / 2, bl, bd, g, "#6b5200", 0.15, rx=bd * 0.28)
     s.line(x0 + 1.4, off - bd / 2 + 0.3, x0 + 1.4, off + bd / 2 - 0.3, "#3a2c00", 0.35)
     fs = min(2.3, bd * 0.34)
-    _label(s, L, ang, val, fs, ink, dy=off - (fs * 0.55 if bd > 6 else 0))
+    _label(s, L, ang, val, fs, ink, dy=-(fs * 0.55 if bd > 6 else 0), off=off)
     if bd > 6:
-        _label(s, L, ang, ref, fs * 0.85, ink, dy=off + fs * 0.7)
+        _label(s, L, ang, ref, fs * 0.85, ink, dy=fs * 0.7, off=off)
     s.group_close()
 
 
@@ -229,10 +229,10 @@ def elko(s, p1, p2, ref, val, bl=30.0, bd=16.0, plus_at_start=True, color=("#5f6
     mx = x0 + (bl * 0.955 if plus_at_start else bl * 0.045)
     s.text(mx, off + fs * 0.3, "–", fs * 1.1, "#111", weight="bold")
     if bd >= 9:
-        _label(s, L, ang, val, fs, "#fff", dy=off - fs * 0.6)
-        _label(s, L, ang, ref, fs * 0.85, "#e8eef2", dy=off + fs * 0.75)
+        _label(s, L, ang, val, fs, "#fff", dy=-fs * 0.6, off=off)
+        _label(s, L, ang, ref, fs * 0.85, "#e8eef2", dy=fs * 0.75, off=off)
     else:
-        _label(s, L, ang, val, min(fs, bd * 0.42), "#fff", dy=off)
+        _label(s, L, ang, val, min(fs, bd * 0.42), "#fff", off=off)
     s.group_close()
 
 

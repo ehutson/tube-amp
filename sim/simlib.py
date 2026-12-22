@@ -43,8 +43,9 @@ VALUES = dict(
     R29="1k", C14="40u", R30="2.2k", C15="20u",
     R31="2.2k", C16="20u", R32="4.7k", C17="20u",
     R33="220k", R34="47k", C18="22u",
-    # output transformer (5k : 8 ohm)
-    LP="14", RPRI="127", RSEC="0.44", RSPK="8", ZPRI="5000",
+    # output transformer (5k : 8 ohm).  LP is estimated from the OT10SE's +/-1 dB at 82 Hz; the winding resistances are
+    # not published, so the Hammond 125DSE figures stand in (200 ohm of RPRI costs about 2 % of the power)
+    LP="9", RPRI="127", RSEC="0.44", RSPK="8", ZPRI="5000",
 )
 
 # knob positions 0..1 (electrical fraction of the track from the CCW end)

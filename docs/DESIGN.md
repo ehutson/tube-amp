@@ -20,7 +20,7 @@ it is flagged **unverified**.
 | Smooth, Fender-like drive; little clean headroom needed | Warm-biased 100 k / 1.5–1.8 k stages, large grid stoppers, bass trimmed before clipping | No cold clippers, no blocking distortion. |
 | Bass / Middle / Treble + adjustable mid scoop | Blackface-value FMV stack, 25 k mid pot, 3-position SHIFT switch on the mid capacitor | Scoop centre 375 / 565 / 895 Hz. |
 | Gain + master | GAIN between stages 1 and 2, MASTER after the loop return | |
-| Tubes centre stage, wood wrap | Five tubes in a row on a bare aluminium "hot deck", toroid hidden inside, wood deck / fascia / cheeks everywhere else | |
+| Tubes centre stage, wood wrap | Five tubes in a row on a bare aluminium "hot deck", toroid on the deck under a black steel cover, wood deck / fascia / cheeks everywhere else | |
 
 Tube complement: 3 × 12AX7, 1 × 6V6GT, 1 × 5Y3GT.
 
@@ -28,7 +28,7 @@ Tube complement: 3 × 12AX7, 1 × 6V6GT, 1 × 5Y3GT.
 
 ```
 INPUT -> V1a -> GAIN -> V1b -> /22 -> V2a -> BASS/MID/TREBLE + SHIFT -> V2b (cathode follower) -> /32 -> FX SEND
-FX RETURN -> V3a -> MASTER -> V3b -> 6V6GT -> 125DSE -> 4 / 8 / 16 ohm selector -> 2 speaker jacks
+FX RETURN -> V3a -> MASTER -> V3b -> 6V6GT -> OT10SE -> 4 / 8 / 16 ohm selector -> 2 speaker jacks
 ```
 
 Everything that shapes the sound (three gain stages and the tone stack) sits ahead of the loop; the return side is a
@@ -128,6 +128,10 @@ R37/R38 (100 Ω each, on the pilot lamp lugs) form the artificial centre tap of 
 **Fuses.** F1 (mains, in the IEC inlet): 50 VA / 120 V = 0.42 A; T 1 A slow-blow rides through the toroid's inrush.
 F2 (T 250 mA slow) is in the high-voltage centre tap and protects the transformer if the rectifier or a filter cap shorts.
 
+**Power switch.** SW1 is a DPST that opens live and neutral together, so T1 is fully disconnected when it is off, even on an outlet wired with
+live and neutral swapped. F1 stays in the live, ahead of the switch. The safety earth is never switched. The inlet itself is still live while the
+cord is plugged in, and the filter capacitors still need time to drain.
+
 **No standby switch.** With under 400 V on 500 V capacitors it has nothing to protect, and standby switches cause more
 failures than they prevent.
 
@@ -140,7 +144,7 @@ failures than they prevent.
 | Plate to cathode | 237 V | 315 V (6V6GT design centre) |
 | Screen to cathode | 234 V | 285 V |
 | Cathode voltage / R27 | 11.7 V / 270 Ω | |
-| Cathode current | 43.3 mA | OT rated 70 mA |
+| Cathode current | 43.3 mA | OT rated 60 mA |
 | Plate current / screen current | 41.1 mA / 2.2 mA | |
 | Plate dissipation | **9.75 W** | 12 W (6V6GT), 14 W (6V6GTA, JJ 6V6S) |
 | Screen dissipation | 0.5 W | 2 W |
@@ -167,20 +171,36 @@ with about 3 % second harmonic from the load line alone. Driving further, the fu
 
 | Condition (8 Ω load, 440 Hz) | Output |
 |---|---|
-| 5 % THD | 2.9 W |
+| 5 % THD | 2.8 W |
 | 10 % THD | 3.9 W |
-| Everything on 10 (square wave) | 5.1 W |
+| Everything on 10 (square wave) | 5.2 W |
 
 So this is honestly a "3 W clean, 4 W clean-ish, 5 W flat-out" amplifier at 120 V mains. That is what a 250 V winding and a 5Y3 give.
 If you want the full 5 W, see §12.
 
-**Output transformer.** Hammond 125DSE: 10 W, 70 mA maximum DC, primary 126.5 Ω, universal secondary. For a 5 k primary the
-connections are BLU–BRN primary, BLK common, GRN 4 Ω, YEL 8 Ω, WHT 16 Ω (ORG unused). The three taps go to a slide switch
-(SW3) whose common feeds two speaker jacks wired in parallel, so a 2×12 can be wired any way and two cabinets can be connected
-(see "Speaker outputs" below). The smaller 125CSE (60 mA) would also work; the DSE has more margin over the
-43 mA idle current and a bigger core. Hammond rates the series 100 Hz–15 kHz ±1 dB; the low-E fundamental (82 Hz) is therefore
-slightly rolled off, as in every small single-ended amp. The simulation assumes 14 H primary inductance, back-calculated
-from that rating (**assumption**; Hammond's own 1 kHz small-signal figure is 4.5 H).
+**Output transformer.** Musical Power Supplies OT10SE in HC87 covers: 12 VA, 60 mA maximum DC, 450 V DC maximum, primary taps for 5 k and 7 k,
+secondary taps for 4, 8 and 16 Ω. It runs here at 43 mA and 254 V. The first version of the design used a Hammond 125DSE (10 W, 70 mA).
+
+| Lead | Use |
+|---|---|
+| Brown (5 k tap) | V4 plate |
+| Red (end of the primary) | B+1 |
+| Blue (7 k tap) | not used; insulated, because it swings about 1.2 times as far as the plate (to roughly 500 V) |
+| Black | secondary common, grounded |
+| Green / yellow / orange | 4 / 8 / 16 Ω, to SW3 |
+
+- **5 k, not 7 k.** With the 7 k tap 3.5 W comes with 10.5 % distortion instead of 7 %, and the flat-out power is lower.
+- **Red and brown are swapped on purpose.** The maker's drawing labels red as the plate lead and puts phase dots on red and black. Wired that way
+  the yellow tap would be in opposite phase to the plate and the feedback through R24 would be positive: the simulation then howls at about 1 kHz with
+  MASTER at 0. With brown on the plate the yellow tap follows the plate and the feedback is negative. The drawing is of the standard OT10SE and
+  the dots are **unverified** on the HC87, so BUILD.md connects the feedback last.
+- **Bass.** The maker rates it ±1 dB from 82 Hz. That works out to roughly 9 H of primary inductance, which the simulation uses (**estimate**; the winding
+  resistances are not published either, so the Hammond's stand in). Feedback keeps the low E (82 Hz) level with the midrange, but the 6V6 has to
+  supply the magnetising current, so low notes distort sooner: at 82 Hz the simulation gives 1.5 W at 9 % THD and 2.3 W at 14 %. The 440 Hz figures above do
+  not show this. It is normal for a small single-ended amp.
+
+The three secondary taps go to a slide switch (SW3) whose common feeds two speaker jacks wired in parallel, so a 2×12 can be wired any way and two
+cabinets can be connected (see "Speaker outputs" below).
 
 **Grid and screen.** R25 (220 k) is the grid leak, well under the 500 k maximum for cathode bias. R26 (5.6 k) at the socket stops
 parasitic oscillation and limits grid current when the stage is overdriven. R28 (470 Ω, 2 W) does the same for the screen.
@@ -203,7 +223,7 @@ power figures above are without it.
 **Negative feedback.** R24 (22 k) from the 8 Ω tap to V3b's unbypassed cathode gives 6.8 dB of feedback (simulated), as in a 5F1
 Champ. It is taken from the yellow lead at SW3 lug B2, not from the jacks, so the feedback is the same whichever
 impedance is selected. R24 sits on V3's socket (pin 8) so the wire from the selector does not have to cross the board. It lowers the output impedance a little and roughly halves residual hum. Lift one end of R24 for a looser,
-louder amp. If the amp howls at first switch-on the feedback is positive: swap the BLU and BRN primary leads.
+louder amp. If the amp howls when R24 is connected, at any MASTER setting, the feedback is positive: swap T2's red and brown leads.
 
 ## 6. Preamp stages
 
@@ -324,9 +344,9 @@ Send signal for a 330 Hz input, tone controls at 5 (simulated):
 
 | GAIN | 20 mV in | 50 mV in | 150 mV in | 400 mV in |
 |---|---|---|---|---|
-| 3 | 12 mV, 0.1 % THD | 29 mV, 0.2 % | 88 mV, 0.6 % | 0.22 V, 2.8 % |
-| 6 | 79 mV, 0.5 % | 0.19 V, 1.8 % | 0.41 V, 26 % | 0.47 V, 53 % |
-| 10 | 0.34 V, 12 % | 0.45 V, 42 % | 0.55 V, 71 % | 0.77 V, 80 % |
+| 3 | 13 mV, 0.1 % THD | 31 mV, 0.2 % | 94 mV, 0.6 % | 0.24 V, 2.6 % |
+| 6 | 84 mV, 0.5 % | 0.20 V, 1.7 % | 0.43 V, 25 % | 0.50 V, 49 % |
+| 10 | 0.36 V, 11 % | 0.48 V, 39 % | 0.52 V, 65 % | 0.73 V, 73 % |
 
 The THD figures at high drive are larger than a listener would expect because the tone stack, which now sits ahead of the send,
 attenuates the 330 Hz fundamental more than its harmonics.
@@ -414,8 +434,8 @@ ceramic would work just as well.
   All rear-panel jacks are insulated from the chassis so they cannot form a second bond.
 - Safety earth: the IEC earth pin goes to its own bolt on the rear panel, with only the transformer's static shield under the
   same bolt.
-- The toroid sits at the far end of the chassis from V1 and inside the chassis, where its (already small) stray field is
-  shielded from the tubes by the aluminium deck.
+- The toroid sits at the far end of the chassis from V1, on the deck in an Antek CA-003 steel cover, which adds some shielding to its
+  (already small) stray field. The cover and its plate are earthed; the centre screw is insulated from the cover (no shorted turn).
 - Six high-impedance runs are shielded cable with the shield grounded at one end only: input jack to V1a, GAIN to V1b,
   TREBLE wiper to C22, V2 pin 7 to the board (follower grid), RETURN to V3a, MASTER to V3b. With three in-phase gain stages
   in a row, and a loop return with 45 dB of gain behind it, this is what keeps the amplifier stable.
@@ -427,23 +447,24 @@ below full output before feedback. This is an estimate, not a measurement.
 ## 11. Mechanical and thermal
 
 - Chassis: Hammond 1444-32, 17 × 10 × 3 in aluminium (431.8 × 254 × 76.2 mm, 1.3 mm wall), with 1434-30 bottom plate.
-- Finished head: about 470 mm wide, 270 mm deep, 105 mm to the top of the cheeks plus the tubes (about 85 mm above the deck).
+- Finished head: about 470 mm wide, 270 mm deep, 105 mm to the top of the cheeks plus the tubes (about 85 mm above the deck; the T1 cover is 53 mm high plus its nut).
+- T1, T2 and L1 leads all drop through holes hidden under the parts, so no wiring shows from above.
 - The front 114 mm of the top is covered by a 6.4 mm wood deck; it hides the board stand-off screws. The tubes stand 38 mm behind
   its edge on bare aluminium; the nearest glass (6V6, 5Y3) is about 20 mm from the wood. Chamfer that edge. If your finish is
   heat-sensitive, increase the gap by trimming the deck.
 - Wood on the front is a 3.2 mm fascia so that standard 3/8 in pot bushings still reach through (9.5 mm bushing, 4.5 mm of
   panel). That is why the pots are CTS 450 series (9.5 mm bushing) and the input jack is the long-bushing Switchcraft L12A;
   Alpha pots (6.5 mm bushing) would not reach.
-- The 1.3 mm aluminium top carries about 3 kg of iron. The wood deck and cheeks stiffen it; if the top flexes when you press
+- The 1.3 mm aluminium top carries about 3.5 kg of iron. The wood deck and cheeks stiffen it; if the top flexes when you press
   between the transformers, add a strip of aluminium angle underneath, behind the socket row.
-- 6V6 dissipation 9.75 W + 2.8 W heater, 5Y3 10 W heater + about 2 W, all above the deck in free air. Nothing inside the chassis
-  dissipates more than 0.5 W except the toroid.
+- 6V6 dissipation 9.75 W + 2.8 W heater, 5Y3 10 W heater + about 2 W, all above the deck in free air. The toroid is outside
+  too, so nothing inside the chassis dissipates more than about 0.5 W apart from R27.
 
 ## 12. Options
 
 | Option | Effect | Check |
 |---|---|---|
-| GZ34 / 5AR4 in place of the 5Y3 (plug-in) | B+0 rises to about 304 V, 4.5 W at 5 % THD, 6.3 W flat-out (simulated) | Plate dissipation becomes about 13 W: use a 14 W tube (JJ 6V6S) and change R27 to 330 Ω. HV winding current rises to about 65 mA rms of 70. Not the baseline. |
+| GZ34 / 5AR4 in place of the 5Y3 (plug-in) | B+0 rises to about 304 V, 4.5 W at 5 % THD, 6.3 W flat-out (simulated) | Plate dissipation becomes about 13 W: use a 14 W tube (JJ 6V6S) and change R27 to 330 Ω. HV winding current rises to about 65 mA rms of 70, and the 6V6 draws about 50 mA of the output transformer's 60. Not the baseline. |
 | Lift R24 | No feedback: about 7 dB more gain after the loop, looser bass, more hum | – |
 | C3 22 µF | Full-range gain in V1b: fatter, flabbier overdrive | – |
 | Remove C19 | Darker at low GAIN settings | – |
@@ -451,13 +472,14 @@ below full output before feedback. This is an estimate, not a measurement.
 
 ## 13. Verification done, and what is not verified
 
-- The KiCad schematic passes ERC with no violations, and `python3 scripts/check_netlist.py` compares its netlist with the
+- The KiCad schematic passes ERC with no errors (7 warnings: six four-way wire junctions and the earth flag), and `python3 scripts/check_netlist.py` compares its netlist with the
   simulated netlist: every resistor, capacitor and tube electrode that both contain (82 of them) sits on the same net in both.
   Parts only one side has (pots, jacks, switches, transformers, heater wiring, R41) are outside that check. An earlier version
   of the check found and removed a short between the 8 Ω and 16 Ω taps in a draft of the selector drawing.
 - Both turret-board layouts were checked the same way: all 39 board-mounted parts sit between the two nets they have in the simulation.
 - The 6V6 model reproduces the datasheet point (250 V, 250 V, −12.5 V → 44.8 mA vs 45 mA).
 - **Not verified:** nothing has been built or measured. The tube models are behavioural; grid-current and overdrive behaviour in
-  particular are approximations. The output transformer's inductance is assumed. Sound is a matter of taste and of the speaker.
+  particular are approximations. The output transformer's inductance is estimated and its phase
+  has to be checked at first power-up. Sound is a matter of taste and of the speaker.
 - **Mechanical dimensions** come from manufacturer drawings, except those listed as unverified in `BUILD.md` §2; check each
   template against the part in your hand before cutting.
